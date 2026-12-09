@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>window.AN_API = "https://script.google.com/macros/s/AKfycbzKEIhq52mgOIqCCPe-DhuUiCsf-xGsz9BLAiW-uY4GKOxAYRvEwnnbmgxXl0GOy2AL/exec";</script>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alianza Navarra 2030 · Planificación, seguimiento y evaluación</title>
+<style>
+   
+  :root { --rojo:#BE1A33; --menu:#233E33; --menu-b:#2C4A3E; --menu-on:#3D6650; --verde:#2F5D48; --verde2:#3E7358; --fondo:#F2F4F3;
+          --tinta:#1F2A24; --suave:#5F6B64; --borde:#DDE3DF; --cab:#E6EBD5; --ambar:#8A5300; --rojo-t:#B00020; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Helvetica Neue',Arial,system-ui,sans-serif; color:var(--tinta); background:var(--fondo); font-size:14px; }
+  .top { background:var(--rojo); color:#fff; height:56px; padding:0 28px; display:flex; justify-content:space-between; align-items:center; font-weight:700; font-size:18px; box-shadow:0 2px 4px rgba(0,0,0,.15); }
+  .top .der { letter-spacing:.3px; }
+   
+  #login { display:grid; grid-template-columns:46% 54%; min-height:calc(100vh - 56px); }
+  #login .izq { background:#223D32; color:#fff; padding:12vh 7% 5vh; display:flex; flex-direction:column; }
+  #login .izq h1 { font-size:48px; line-height:1.15; margin:0 0 30px; } #login .izq p { font-size:24px; margin:0; line-height:1.4; max-width:440px; }
+  #login .izq .logos { margin-top:36px; background:#fff; border-radius:10px; padding:12px 16px; display:flex; gap:18px; align-items:center; width:max-content; max-width:100%; flex-wrap:wrap; }
+  #login .izq .logos img { max-height:54px; max-width:200px; }
+  #login .izq small { margin-top:auto; font-size:15px; opacity:.9; }
+  #login .der { padding:12vh 8% 5vh; } #login h2 { font-size:34px; margin:0 0 10px; } #login .der > p { color:var(--suave); font-size:16px; margin:0 0 34px; }
+  #login label { display:block; font-weight:700; font-size:13px; color:var(--suave); margin:16px 0 6px; } #login input { width:100%; max-width:560px; padding:12px 14px; font-size:15px; }
+  #login .btn { width:100%; max-width:560px; margin-top:26px; padding:14px; font-size:15px; } #login .nota { margin-top:28px; }
+   
+  #app { display:flex; min-height:calc(100vh - 56px); }
+  #menu { width:270px; flex:none; background:var(--menu); padding:22px 14px; display:flex; flex-direction:column; gap:8px; }
+  #menu .marca { color:#fff; font-weight:700; font-size:21px; line-height:1.3; padding:0 10px 10px; }
+  #menu button { text-align:left; background:var(--menu-b); color:#E9EFEA; border:0; border-radius:6px; padding:11px 18px; font-size:14.5px; cursor:pointer; box-shadow:0 2px 3px rgba(0,0,0,.25); }
+  #menu button:hover { background:#355848; } #menu button.on { background:var(--menu-on); color:#fff; font-weight:700; }
+  #menu .pie { margin-top:auto; color:#fff; font-weight:700; padding:24px 12px 12px; font-size:14px; }
+   
+  .creditos { display:flex; gap:16px; align-items:center; flex-wrap:wrap; background:#fff; border-radius:10px; padding:10px 14px; width:max-content; max-width:100%; }
+  .creditos img { max-height:46px; max-width:170px; } .creditos span { font-weight:700; font-size:13px; color:var(--menu); }
+  .creditos.mini { gap:10px; padding:8px 10px; margin-top:10px; } .creditos.mini img { max-height:30px; max-width:100px; } .creditos.mini span { font-size:11.5px; }
+  #login .izq .creditos { margin-top:14px; }
+   
+  .objs { display:grid; gap:16px; margin-bottom:18px; }
+  .obj { background:#fff; border-radius:12px; box-shadow:0 1px 4px rgba(0,0,0,.18); padding:16px 20px; margin-bottom:16px; }
+  .objs .obj { margin-bottom:0; }
+  .obj .cab { display:flex; justify-content:space-between; gap:14px; align-items:flex-start; cursor:pointer; }
+  .obj .cab b, .oe b { color:var(--verde); }
+  .obj .avs { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:12px 0 6px; }
+  .obj .barra { height:8px; margin-bottom:4px; }
+  .oe { display:grid; grid-template-columns:minmax(0,2.2fr) 1fr 1fr; gap:16px; align-items:center; padding:10px 6px; border-top:1px solid #EEF1EF; cursor:pointer; font-size:14px; }
+  .oe:hover { background:#F7F9F8; }
+  a.enl { color:var(--verde); cursor:pointer; text-decoration:none; } a.enl:hover { text-decoration:underline; }
+  .miga { font-size:13.5px; color:var(--suave); margin-bottom:14px; } .miga a { color:var(--verde); cursor:pointer; text-decoration:underline; }
+  @media (max-width:800px) { .oe, .obj .avs { grid-template-columns:1fr; } }
+  #menu .salir { background:#fff; color:var(--menu); text-align:center; font-weight:700; margin:12px 8px 0; }
+  main { flex:1; padding:26px 34px 30px; min-width:0; position:relative; }
+  .cabeza { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; margin-bottom:22px; }
+  .cabeza h1 { font-size:36px; margin:0 0 8px; } .cabeza p { margin:0; color:var(--suave); font-size:16px; }
+  .cabeza .acciones { display:flex; gap:8px; }
+   
+  .btn, button.btn { background:var(--verde); color:#fff; border:0; border-radius:6px; padding:11px 20px; font-weight:700; font-size:14.5px; cursor:pointer; box-shadow:0 2px 3px rgba(0,0,0,.2); }
+  .btn:hover { background:var(--verde2); } .btn.sec { background:#fff; color:var(--verde); box-shadow:0 1px 3px rgba(0,0,0,.25); }
+  .btn.peq { padding:6px 12px; font-size:13px; } .btn.no { background:#fff; color:var(--rojo-t); box-shadow:0 1px 3px rgba(0,0,0,.25); }
+  .btn:disabled { opacity:.5; cursor:default; }
+  .tabs { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px; }
+  .tabs button { background:#fff; color:var(--verde); border:0; border-radius:6px; padding:11px 26px; font-weight:700; font-size:14.5px; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,.25); }
+  .tabs button.on { background:var(--verde); color:#fff; }
+  .tarjetas { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-bottom:22px; }
+  .tarjeta { background:#fff; border-radius:12px; padding:18px 20px; box-shadow:0 1px 4px rgba(0,0,0,.18); }
+  .tarjeta span { color:var(--suave); font-size:15px; } .tarjeta b { display:block; font-size:38px; color:var(--verde); margin:10px 0 6px; } .tarjeta small { color:var(--suave); font-size:12.5px; }
+  .caja { background:#fff; border-radius:10px; box-shadow:0 1px 4px rgba(0,0,0,.18); overflow:auto; margin-bottom:18px; }
+  .caja.pad { padding:20px 22px; } .caja h3 { margin:0 0 12px; font-size:17px; }
+  table { width:100%; border-collapse:collapse; font-size:14.5px; }
+  th { background:var(--cab); color:var(--verde); text-align:left; padding:13px 16px; font-weight:700; position:sticky; top:0; }
+  td { padding:12px 16px; border-bottom:1px solid #EEF1EF; vertical-align:top; } tr:nth-child(even) td { background:#F7F8F7; }
+  tr.clic:hover td { background:#EEF3EF; cursor:pointer; }
+  .fila { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:16px; }
+  .filtros { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:16px; }
+  input, select, textarea { font:inherit; padding:10px 12px; border:1px solid var(--borde); border-radius:6px; background:#fff; color:var(--tinta); box-shadow:0 1px 2px rgba(0,0,0,.12); }
+  textarea { min-height:70px; resize:vertical; }
+  .form { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px 22px; }
+  .form label { display:flex; flex-direction:column; gap:7px; font-size:13px; font-weight:700; color:var(--suave); }
+  .form label.ancho { grid-column:1 / -1; } .form label.doble { grid-column:span 2; }
+  .form .botones { grid-column:1 / -1; display:flex; gap:12px; justify-content:flex-end; margin-top:6px; }
+  .nota { color:var(--suave); font-size:13.5px; } .nota.pie { margin-top:18px; }
+  .err { color:var(--rojo-t); } .ok-t { color:var(--verde); }
+  .chip { display:inline-block; padding:3px 10px; border-radius:12px; font-size:12.5px; background:#EEF1EF; white-space:nowrap; }
+  .chip.ok { background:#E3F1E6; color:var(--verde); } .chip.pend { background:#FFF3DC; color:var(--ambar); } .chip.mal { background:#FDE7EA; color:var(--rojo-t); } .chip.sin { background:#EEE; color:#666; }
+  .barra { height:10px; background:#E5EAE6; border-radius:5px; overflow:hidden; } .barra i { display:block; height:100%; background:var(--verde); }
+  .sector { display:grid; grid-template-columns:240px 1fr 50px; gap:14px; align-items:center; margin:12px 0; font-size:15px; }
+  .rejilla { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .rejilla .btn { text-align:center; padding:18px; }
+  .catalogo { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:10px; }
+  .catalogo div { background:#fff; border-radius:8px; padding:12px 14px; box-shadow:0 1px 3px rgba(0,0,0,.15); display:flex; justify-content:space-between; gap:8px; align-items:center; }
+  .catalogo div.off { opacity:.55; }
+  .aviso-caja { background:#FFF8E5; border:1px solid #F1D58A; border-radius:8px; padding:12px 16px; margin-bottom:16px; }
+  .pie-validar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:22px; }
+  #msg { position:fixed; right:24px; bottom:24px; max-width:420px; z-index:20; } #msg:empty { display:none; }
+  #msg div { background:#fff; border-left:5px solid var(--verde); border-radius:8px; padding:12px 16px; box-shadow:0 3px 12px rgba(0,0,0,.25); }
+  #msg div.e { border-color:var(--rojo-t); }
+  .oculto { display:none !important; }
+  @media (max-width:1100px) { .form { grid-template-columns:repeat(2,minmax(0,1fr)); } .rejilla { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:800px) { #login { grid-template-columns:1fr; } #app { flex-direction:column; } #menu { width:auto; } .form { grid-template-columns:1fr; } .form label.doble { grid-column:auto; } main { padding:18px; } }
+</style>
+</head>
+<body>
+<header class="top"><span>Gobierno de Navarra / Nafarroako Gobernua</span><span class="der" id="topDer">ALIANZA NAVARRA 2030</span></header>
+
+
+<section id="login">
+  <div class="izq">
+    <h1>Alianza Navarra<br>2030</h1>
+    <p>Planificación, seguimiento y evaluación</p>
+    <div class="logos"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANAAAABcCAYAAAAf1jvXAAAAAXNSR0IArs4c6QAAAAlwSFlzAAASdAAAEnQB3mYfeAAAABl0RVh0U29mdHdhcmUATWljcm9zb2Z0IE9mZmljZX/tNXEAAFsrSURBVHhe7X0JgFVj//9z9rvOzJ1pn9YRSkmkkhpUhCKhiBApitRYivA2v0mvUJgUokKIQiSyZCnGW/Z1CGnVMjUzzZ25&#43;z3b//N97r3TlFIp3pf/Pdzm3rM85znPeT7Pd/9&#43;5aKiIpbe0iOQHoE/NgLyH7ssfVV6BNIjQCOQBlB6HqRH4BBGIA2gQxi89KXpEUgDKD0H0iNwCCOQBtAhDF760vQIpAGUngPpETiEEUgD6BAGL31pegTSAErPgfQIHMIIpAF0CIOXvjQ9AmkApedAegQOYQT&#43;ZwHUtl9JpmGwBhGD5TBZzKmKWOWhD/M/pWcNn/zZcbKiuMojkR1M9m7PXdk&#43;eAhjkL40PQJ/eAT&#43;JwCUlbVK7n5O&#43;XHRsNgtasmdo4bULmJIzS1TypZlSdKyNFYdjr2FpzybntTWrcmih50jB0QjHg&#43;Vrz3&#43;4w06E761FOvT6oixott3&#43;ev&#43;8IikL0yPwEGMwH8VQBMnFgrfrz5qiqypA8K6fLTXKzPFEJkQFZjJbGbaNjN0k8XDBhMZC6WeS2R2zNJtJokC4CU0lkWhsSAL3ZhbujYSCNyK8&#43;5r27ZQfNw49Yj8Nb3WHMR4pE9Nj8BBjcBfDqARA4sbG7Kc9&#43;SC0f&#43;ZNKnIHjRofoccn3h0cIvFwpE4i1sWi5kyA/VhzCJyIzHBZkyo81j4bgsAl43jpgWQ4Zo4AS4UZ5LM3qVTH2enNxbl6Derjlv2pWVZj25wVr445NMh8YManb/o5OLiKQ0cjKkjCyZs/otumb7NYRqBvwxAl/UrzGzQQB3NZPXGmoBgDx48P3fBgiFxRbAeDNXoZ4uWxCTQGQnAkIAcGd8N/j31ITQlNkCLiUJdSMErVsH50fjGZsdu&#43;o59h99WrLOaITsty&#43;huCqx7i5D3jpK2ix9496KvnkAIx67GDtNA7tlMYWGheFTCWdf&#43;Gf/guzCkqIgDeNbMqUerjDWxDFamMGWrm8mlosA82N9x5OhxdPpfulFf83w&#43;j1xVFSv3MbmgoCg0v7BQMXw&#43;F/ZF8dexrqqqBuOGpSy91R2BvwRA46&#43;460pBUgs1L2sZCposy2sxIVDVCx15yxLFFcFqc4PLIbXUQzZgA/DYAAP&#43;gvbgdwJQBJrURtABS1cLJAk7FE1iZlRcmbNgiE7nqSLrLeOkaMAAK2gwSWNtJYc4&#43;6yXOl5bEl14Z/7ai9/&#43;k6eCEM7yvCmKwhEtAKKwZb&#43;K&#43;xXQPWWDnSFJ4gyTWY&#43;zqqqxgs&#43;DvYLpBGH9k/u0r&#43;YFnen32TkZfT2WtQQnjS73&#43;RSvoM/Fvi6mFV&#43;AfbfRYvBf6t//7G3/VADdPvCu1swjTZddcl8rZrHqcrBceAcZmSbYM/EKAhCokD7ovPkLPQ771pqAxUQLoAFvJgJEBB6ZqBBemwRWLbURYBIfgSk4zyaA4bfMhPdS5&#43;DBThHiaIcDEG8&#43;ajEzAnC6hBNFl/LWyjYvzTbXh8bnx4b6/4y3k5fHFL2KHY87&#43;wT0UxTsI&#43;vc5xMLz4UuW&#43;inhdG42DDsnE07g2vpnFlTpmQzp3yUJjNHLGB8P3LChPIElXA0w&#43;qQofiia9hWRwbzym1YwPhp6IQJ2&#43;l4Y5&#43;jIeEzeR9b1mWHs0nw1yFDimJzpk7Nk5ysOe4VHD563Od1nxmUxXyieOoP6Oa16NTRdKygoCA8d/rUUvT9QoHZ3xHVLi4u9niYfgzWpQYWMzYOL5jw3aziKU1lqEINGa82YFRsi0b9zTyePMXJBD3CbGcwuDHic7QRmdrcYlbF8IJxn1D7xVOmNPA5GfU3EMEgoY2mRsT4WXayRkyXQ4ZixLGvNc5fMa&#43;4OAMAb4cZkY3FdO3QgnE//hnv7I&#43;0&#43;acB6LaB9w4RneoMUWO&#43;SCXkE0xloho0pUM1BBLWb8TAWTmzXxpZaQvG/GC1cKsi4C1gESYASfThYEoAiShTalPwJUWBiMVTgB4jZEAJxz6ic3488v08KBaOsQAggIr/B5qHI/gbwhTCzR0eeYTR0nNaSWjh1fmbLy75I4P3e9foOxztRFXwmTZ7xratHrh35/nzCzWazCBBmEv0FMzASq9ipX9YlFnLxg5Hc0z0TNkp/wQWlQgvU5xK5RMP3XsJzn3fYPK/sX&#43;IXiUvZC52nmwJDtMl78A1PcCClWGSbcK4yLgsAjAItsLWl5ezTrOL77tH1sRbqT1aTOY8OPWdoBA8n1i11DNYIqthWKSgwjl9zvSpdw0fO&#43;5fwPgmG/9gwKroPC/TPwdF5QAT0fic4ql3YpK/zAThM8W0nbZTPpVF2X9w6GnLglJHsc&#43;PZLvvlAVpKCRWzlHMfnDqS5v9wYua&#43;TytDEH4GK1/odj2kfjrxXP3xFtahutXo90meIb6AGgLiSkf4n0SIefzY85D944bPubWaYf7nf2R9v4UAN0&#43;4IGpslu6BZI9i5ZjpQUJoQmPycSZMl0XWHaWmLFjpzEAu&#43;e&#43;tHjodxeePf9Tj0voEovjXCgF&#43;AeDlQASAaEOBUrKSQr20X8K&#43;LVw2P7pdPbWmtWsG8PEPVl1y3IkEE2yfnTXBHckgK8zMX8NP6ajUzxS9Mjvf9Jq8Q1d1w&#43;Y9UcGcJ/XaOKpdE/LtuYwARKewIZGyh0dcP5nHMnY8EQqVvogJuIOTJa2TqdTN8VYnm1LT1px/TGmoH&#43;C9Bwm4z2gAJ3mFN/7mSTIQ0C9OkBmGqtbrL8iif2wclyg6/rLgmK/hYXiCUz6CbIodca9xwMkEbSfgXG6FvIg7i2PV2RxcIbpuhBdeDrVf4w3vSj0F1RfFO&#43;cXTy1ITq5mUbdEi2juLjQ7Wbez2zLHsZ0I8pUeQGo02THzsC0cLZ7gSJKV5umlUVy0twHpx4B5c4voB6Lce8z0Y9zgV2YFuwHFEkaCPB0x7GPcKwGzR&#43;Pvt2Lttx2nG2xFbsM2D8OQzTVtixRFuSOOP62GTNmG4osKwJbJFjiv0Gl54Iyc2D/N7fDCqCJXQq1eE72c7JXvMDEoxkEGOK/&#43;OTnurPEJMZyZ8bwxRAvJwDRPslgzzgk1kUEykjDlgAQqA8AJCcpUmqgiFtQsE/BkkotS6rEjIj10erVCeUAHqq3TCwe3Q9tcI0d9ouYxaZhV6tOJTMehWwUNgEoRVY92qMft3y75UkbziQ&#43;//BslnimKVigM8rXuq1/KYriUJPJpyUBtMc9hDDtiLBIxsgxE97BqvuDqqi9MHEbYsJWY3Ll0nG0EU5Az7pv2Jhbn5pVPPVbGZQcoKkXVOTtAOO5s6ZOPUpVxROgmXwek/R1OttZFRwb8XnATsrdQS0iBBKMLvQauzYMnEAsMUSxWwxL6KCI4gjSbnIKZIsaUStM2gIsTL2YIucB1H7gjaHdPGhJH8dpV1u2cNq84infiZLSAACaQa0HWfCWTDEjH&#43;&#43;T&#43;hlLLoN0b84toHGwguNvp29LCgudO3weBeeUDS&#43;4ZTztW1VYKH/jcKxSnWIfKF6aAuZ&#43;jEcTUKtGOPzPAdDEk4tdhqPeEtUt9I5vg6QjguYQeOh/gegP3g0mNP/gv3C1wDRb6HHZqbOOevaDkT9bVmBRTWXGfZqgODHJuczDqQ9RIbxICZxXauNKhSSwiDWj46pgc/mntG2plGGLPQQAlDR5NN9I7lKcKouH9O/cptgvHDZvkBVpLDqpmrrCDFNkWqbz1k9afpjVdcMpI&#43;tOrD/yHas1ZAXPiTTnia1CH1ykbkc3zsC&#43;qUCKxbTEklK3/Shz1jxRfO/lGIM56PN8nLUYJ4RJFKw9Dzswmnw0sDOhW8FQFdxYUAM5SGiW7XkNy8XWX6uCQ/BbhlzUTs72TMOYnwAw/AuI&#43;BkUkV&#43;055bAprgek/f&#43;ucX3bREFcQLtEkUrBA3hUapL&#43;Q8A/ROunIoXuQVtdmY68/waDH4GquLHA50JQ4LO10ydLQDgcjJc3o8AWA27bsf5PyWVp6mboyNCLRuZx1h8O14n5kitZ8n3Pk8PTRBeBZRXCbYFUIo70M9jODPzP7AdFgo0sct8Tbe11xSH0CsK8DAZ7xVyhgBqYtNo4jt/Xsg0ApdpILOACvmyJEmPssE4OOml90ZuG5g/f1lGBjsvFk2ARwZ4TFwjE4DwSW0K3YJYDRLEwctEA3pclKyVdLy&#43;XNUGVx9hgBVUkgAC3w6qR0oH67rW6/v&#43;itPGl7Za9KXqcD4fg73JMgEiAFrNcF/7cfMv7JM2dRp1KO/Gw1z5MPJmm6b9jihYb0DTSF0txOQ5BeByehQHmFgaEhvmH0xlTDBSyzsiEdVyyteBUKrgpe5HlxuAKjTCcT&#43;f2yC6EpnHRBGLMd9Id4J1AIOKDZN4MijHUbppPdwsx3UmM8URGIJvIXucblj2CpUpzxpMf4QmMd4MF8JSGygS5in/1YD&#43;uRpUASxWK7Bzg/GuorDMnSNLSr24od8DHu97wRDAemFTmIvYttnF015DZy7Hc7YBYFYPHzfuF1w/ANe3iZnGsyYzP4Rcg3EleRTPxx8cy4hgkwqSb9&#43;QdQL7iGNIbfg9RJTEDN3Un8PM2YD97RPHoLb4H9gOSycikeDzznpyr0gZzWzAg1ZbgMYCeAhEXADiA4YvSbaKMBULkHbMvhQeCZNhVLVE03paMuzzJFzDKQ/XwAEoJAPZu0iQjPaV5Ecl9XXc&#43;E75Jp&#43;AwTRDPEXJUIWaaghg0O2QtVX2KixUFZ3RZm3fJNtAffEMgDyRwDbNV&#43;jDdL/NVG/GyJWNftp5ctnRd/yR90OyAqjPeNK8YXJ8Nqzg1mJqB5PpJgC5scdyjcZ4QB&#43;JzWJtwa41gZCdR1RZdYsd0ZGXgYuTAKhSjOP76OgqfD8Z1x&#43;DKzrw7lpCG/oDIo&#43;/tChZeXNmTgHFkycYJl9orhdt6Xo&#43;3JZ9L6jZIAjhpxm2vg3AedHEeOKqk2DrUck2RRq8ZtnuzhhqmMxYL&#43;x/EvuJyX4Mn4vR32PQr&#43;WGbeqSIE3DwnANWv4IbbTA8a74fIClDn2VLsNzY7GwV/Dn09m3cWaWA0SXCZbQF31fBFHrFHTruDnFUzqAfwa2hYZzpk7pNHzchC8iHsexuMqNzrnwvCQn/QfT4E2wksMh083Ds3yN48sxtINwbRd8//aPvKPDec0hA&#43;jGvDn3O13q&#43;eHtBqgNxgMTm6iOQO4DWC2xOiaYhcSSS8tnAkT4PxyD9VATj/71rWbdcbCkIat8a0tFw&#43;1OTWpIFIQ0b0SvRAj9BKrUxqkTsXikpcKyhzf9ATf&#43;YIMxtpeEexD7RoBVHCLZgjbEVYWzI7T92GL5Za4M78WRGtiHOKBJlweeChKLHgAlqF/v9hK2ZWV&#43;We7Sgx9sHxrUxxsmpCxdpknISP3rYMbZUFpz/T3&#43;6hitY7G68KUF0tgAZpuQn1nN0IIJ70Dr9rVli26nP/im4XM0xkJQH5qooM4ijximPBNXCJxd83jesZT4cQCOySJyTFGME3SyMuE4qQRoPybh92Cleopu&#43;RTbNjZB9fwZZKdZ6EGtVwapqCG73BmxzX/RS7o6AR6SnVYFfI7mURatJGUEPCaaws7aqpoFaeIKHst3P9Mjfjp3eAHJZFOWgT2Ne6NRLI3YN27cOuw7AQTzOBazfxpBVGnmlFnoa8BQWNTJWDt4ZAn4zlk2RWFb8R75ImEwg8uF6P/L1IZqq01AwUhbKuhWZIrCnDsP/t0c/isOCUAFTZ68xKspN4XLoZUliZKWc&#43;LKASAMBvzYAB4OIFgSeN9TioQE929j8joVidXEDFImlMxYWRAe1GH&#43;Iq9bui4EdTNviuQdokiJlZVvJA/J2Af1JyNbj2zY7xOAtEYljqildmNgAWWAgm5HVAZTZVT79V05r/1Lq5IGkuQptgBe0vMK3FWIkK5hRXcw0eFmMb/xGHM6Pv4jw01aNVxHmrbaLbkPHMo&#43;t611j0BB8E6d3xvwnT4MK7UsKFCLMzkOeeHsoePGrT&#43;QPpIdCectSp07smBc7bMREFv4PFdgNHthMmRgyFZjwr4It6Kv4BIRb4EFSWXeo6HadnmZFNFFttYT81QSi4b2vuL9emjqxZBbBkJhojEn&#43;z7ilN/E7g/pWNI9qdZFafjoCV/uq89YPMpwjD67bdSX1L2SB/h9/xe2Pwygm7Lmt5JM5fF4AL5oWPNAuDmrRoBxOaEkCFlBlyZ6ojCg8kWe/4NH5vJrUjuGPyE/JrIhD7ih7bybZqweGpRs&#43;ZlYjXUdrdXkysOpEMAj1lEiEPvGqQ&#43;E4UjQDIaZ&#43;ikRuKjP0cEhSblRUC8JrkHODAcLVMWezl3flTy5k5t3usPtzAn7aQFOQJRTKtUFuUxlepjd1G1zwwf/6MuhCflnubz8GoxugpzTPoH43Tdiw/blorSvY2A3XVA6LIay4AzSzOElwUFXBDVUJkBlPgztPQlj6hFg/24H&#43;0QLIZhiQcAwEUt6A6jDTIDnaixBcxL6UBbA9edC3hqB7/X&#43;6Bj&#43;na77wwCK62xOtlP2&#43;ANQBUNIB83l4Mn0iiwYMH9wKkr/cNQc581QriVqwnUASb1JQg9HP8B&#43;Ydx9Xrl&#43;ZdDohx0Lj7rgh0&#43;&#43;e7bt9y631C4Gr2zCm0h0vg4LB34aABGZA9RLj1tfCj915jKFaImnOtwai8V05lBVsG72dndYvTH1Qja2&#43;LG/y&#43;UdHKkhGcDFFRrEUWkuD64R/LClXN51a0Ou&#43;i0sLZV69zlxPrzBd/Yq16870JcK/ayKyTUNfPrx4GLvwVpRgGfNM23rxc1VodvJ6g92qZEhyP&#43;HOdcXY2DgnJeDdqCoqoqFm/rckzGhewi2uQiK5VGY2NMxUR&#43;h&#43;&#43;NaA0ZQrNBCfZLuaB/udR5G8iYAqy0m&#43;88QYqZfM2bci3TsiYemXoSF62YcO3Lu9GmbTducek3Brc&#43;kngWy2u1QOpxhmPZKW9fHgJUqA3Xri/7CJiY&#43;DtZvieqUP&#43;fYsthMRVDu0FnsZIz&#43;C5DLZsBDAGNlXwjRn7B3Kvr5IfrTHj27GseyhhYU&#43;A903P6u5/0hAF0vPT80W1V6VVWRVR9&#43;AiTSkHVfA&#43;UJ2OsC8fApD/hHVmJQRhY0eC6a4dbGBmMmtwvxrdblKyELwWDI7LhErj0LJ0GjM1BfON9pi3f7QUlI4wobEf&#43;kNqI&#43;ImaKJkosYlkrUvtlS&#43;olIBwCQRHwytYQBqGPcZW14bzylralGUrc9bBgqByMBB5ayB0eL4uFzR/iYXZR14rs7&#43;nckiyr4Rl9uj4nejJ6wcOBLatnP9mnomI3tmxfL5yEbxgSHdDCdTds6yE867e4kRvqs/G5OZ7PQA0WY0K/KwtiO8hBX2DmOSBk3&#43;y2PMcXFI3rDRDEoXnrYdjiEZDMsHQwyDi7NgCT66joPnC/OQf3WQwVOe0qwcTtpgjCC6T9gltMieKCxwLkKhx7Hp8TAczz8ZcDiFTczX3eyyCgm7bOroAQz92IsM2ePX1qe1USx1hOsS&#43;GfXNCZSbEAAhq6y2wc9PJ2Ar71hlgEL4G4M5Gt6YAsI8Hq4IvFBQV3Yj2f0Ml9zVmf&#43;f9Bw2gG&#43;yFDQRDui8ShDoSMjA3KSRFG65wE20nC/lIY8TdY4p3XFpQkLHQn&#43;FSC4PwR4sTK5akRPy14PoQAAGhv/eIRgubzi67eLMRlhfWWHYRFAQKZw&#43;h9IVBpXYTCSSgQlHIP5IhLacD2sklXmF7ZmcTjlUe2MxrqmOLPevbvJC6SAp6pzp8nqYBvw5RDVMTspHmzQDg42&#43;EA87LOvsT7iqr6kmdFC1roa25jgjvhCztyoIHRZRYOrjjHNiG9WEDaeEwHAtHFIybAKXAGSDPy8CGdm/mc4XgPdCOVM1YsUdTi5jwi0EJzsPfdiC5PyTH54mrxo67kwyje2ELLa4587nvhLeGBc&#43;ArgDA57T6A0pfgsu6Q5blSxIuTLYfbPCSeNjiWsVUW3D9ceks3hADUQM7DrwEdm3Q6iHyl6tvmmEv125iS&#43;lSycD9E99jsZZBpk72WMbxAPJZpC30&#43;rz3g/0DhoqePbDR&#43;nufddAAsmJsYI5PaxCFJR9qSgrMSZnzWATrpVuTGvs09u71kRcvedgeBJUsQFRz8f/hd3WmQ3kAhh0W4y4KyYEj7g&#43;UxpepaDsCxkXY&#43;8DiigvXnZfz0ocer9Q7BhmKwCPUkYGIhVOgtNBDVqXVJPYFgyjt3JIJJ1EtJw7ZJxa0qmXmuT71aiqbbunpdHmviRLrZqugTg5EVbhZJBCf3uZXZ0HqvM8auQcqsvMpS3K4wwEdAHDCWwEgddfv/rrgOe&#43;cip9ePcDXzQ34kilwZUA8Jm7SyJQIBR/mYevEbLTqyGXsPeDtPMzIFtz2yim1tZr&#43;HTlur&#43;ENls&#43;HzjGhOYIO/SMAHjoXgCyFC84OfG2zGaAAWK8C1ZkCd6ClqkuqgqbvxqIJRfPoXIQnhADAbZj0LRrX95BnQAIUfBNJK0p92IjRT7wpinFMbrDptKPgE2zRKoQ7AC1nQy19PMxUl4ATGQO2eB4UER9A&#43;E&#43;Bb1fT/7BvBw0g0Yo&#43;U1Up&#43;uGOP86nyh0xv1kI7FkKECGAyKVKqksQFo3SFw17VL7wSRqzh/VBD46KLar2KOJcByZImJiThC6BAzAWxhsyxSH49QB/X6bwtGSKvQVi3UBxSMZKbRJ&#43;OyQAwYp9UrYyn6tMYW49zQG2TYSYG4nEbxE25XLN1pZGWxxe0fGYAC2bDXKmam4E7Yk2vBJGH7lZ4bIFbd82qne7rGr/1gmAYQjMtovbkcgJwLY08mmbiNMOFEC8Tch9UfqrKuwCMpTCHkMr/eeEDzCRIyEnwC4VcQiCcgVxYQjh&#43;B6eoD0gyRMpTxlLd5ty5GtLjhXkWgNvga8gtPfFij8kyMIve0xPX1kWcnGfd0kmQg&#43;2I5q3A9xgukAdswj3fAQ2nufJ9kOyGBQAT4FdLFIM&#43;zlQrwIsiGUwsJ0DwI2CPSkG96g34C&#43;Yn&#43;iA7YZMVA8uND3wLGNxnAC1CGzgU7j/m86q6Es/s&#43;gE3Lc3qNEJUODXx/E0gHZ7e/gxwzWUJuxzbUsLF57e8vjLwQyNy9aUY6Lg30IGAUkAoMBSAZqZivzEqOjizEcdA4qpnUfFC58YEVhck6Gw59yCqATBgtmw45BOCaFATFOkEwZLi45fYF74lR5Rlvgt5lcUNQtaOq5ISG2CDqsIDJ&#43;CoXP2jTYoFXo64UNfvSP8nrk5b05qf5aoTXJ6M470&#43;2PM6c4C28cqzKg5JK9MXkbnrMpapWa4zntcdmYOjYXj3K2HgUoRqjl48LHAekrOeicsrtfjjAEVH9VVMe85PPx3wn6J/srsqbnFU0MwoHaErBHBBH0Z6t&#43;1mKxLEIveH9Z1KD/AbGHMcHwWVuyNoCA3k08ahrIr2K2n6mr0KMwBExgOpgIjRQTuMMGG25IkSs96LHdIUuCQadsRxTbG6bqsS5r0BnOKFVjjtmJSa5CVPoFqupaSOCuD98KXrRPkmf5YMj6kx4bTBBYym3iEK8lZE33twm3CgjBKccqj0A45nGJhsK66uuDWH6DUaKTKynNo5zni99AW&#43;m5/HlSinIL&#43;07cDpkA3bFni0gXjfigyn380t/&#43;Hq9sXmRihpwavmv9co6O8V0EouSlHUY4Kw&#43;gZBptGqmQ4Q7JsTXpwlB8gyhpQRIM52zXgpavLF9VkuORFbknxVMOlmDR0ZObJBOpChnEZyMlXS2P9/X2FN17zOtTLozA&#43;CHXsQHBGFaNBMBdx6QNqs1GjUqx2zhODO&#43;NxFhVrfdmsRts7O1TvLbEak7m9Pnhsm98YceOiFmUij/os1bTcbPfABYIzo0cwEAPVwQzCh5yAEsZVGh6aMEC45IIspJPMsl8AkdcQZ3AEuObbrDGerxQTciaBh3bDT&#43;182F5G4PiZmJtwDjcWwxCJaIdCBcF1P&#43;qmfRdUijU&#43;RInidE5haQN4GgKc/yYlDAymzcGyfQoftS6qKVwjCOLRmNhrcb/ZwwomlJKXQUzzXIvJfzr2ZaIPb8Jg&#43;xBRnlR7SW&#43;D85J2nLPhQpNpmmw1wDSfDLCkCGiW49mgW9Zd5G&#43;HpY48ojbEbWMZwL6Bt2Ow6&#43;KCeRHucwINHN7mF0bUeKRgQhGk0X/&#43;dsAAisb1/MaZ2kgYPUeO2fbKi2B17gOQPl/QjecZeKzfliXP5KnW1XgJN9XTlJZBACMC/s7E6p3jlP7vuu2vZD7S8PybaEjn1r9w2VVblvSBx&#43;USr6rUq9LB9kOuCZPt2RQHDa43//YF/iEx2xSfNmLC5QK8rWFcr30bgilp/p3xkM&#43;McVcOxJ2dhMnm/LUsMD5U0YIMfNyptJ2/xeOq4hIkTWPBoL44bASH5pa5SJPENtbLOsntzFhoq&#43;7mwZo45jJRnQSAyMErEb2C6cpvS/fHXndO/yVKvzb9y5buL6CrEVhcPJP5wbCkSrnuVEraa8hNhj61GyY0qUpq2co9px8mNa3qd9bdjxBwkl1u3vPcZPj449hPn9/dho8ZtxAn0Ge3LQm2Wmq&#43;t0aSBtW793ePf&#43;rxAwYQ1MOXxqEuiwIYWZo8KGhYA2/49dXn4Po&#43;9dEW/b9Zmtufpv&#43;MG7bMe6oqlnktXO/H1lOUpgGcX1ENELm0G0dteS3z0dxzr6bBfDK3/6rLtizphRig1zM1tXklsu/QkuVxq81qKny9gYo3MssqP6hs2HBdjqrmIYho1zswEVfKxI8/rT6Bu5zYunRh1Y7wmrGjnpiWKll5bHnz2zIb5nQkdjIW0Kd6tlrj4eTJ2/i1Qb0hsuaeY0pORygA/AsJ4EA1AR4G3ynYDVo6QVYZzgP7QvkWgjvhnvQBIolqtVF7mxTzCgsdLNsL72vrY7j8dwFZWcKD6NLbP3IEDghAN5QscUVy7D5B8AHESVXG4EMGRjxLk4YEDfPi0WtfeQY2lakzWvdfPSOXy0jTRvyycC4znKNAWcb4FKVhDXIh&#43;DRl2MiNr2f6PdWXLMgZoj&#43;b2/&#43;7wVveOM1jsTd8Tq3NDniICRDi8WcoAYjOOcNYsdApqhP4jVObQZohEc6LjFFOOcHKPZ5FzatS8oKUVdPG7XZPhurWiIT0UdoOoXYVrWhcv8jpyJgYg2o8jnggJjgSwOEf0tC54JecCdojsWgkXGXF4&#43;/BKfYVwOudPptfTTiB/s4GLUG8aOwtw/Z3Xvr4P2MEDghAQS87MYNJjYglIyUBifOkFKuAUQfO1zJkl6tAaS69bvWSJyMKu//J1v1/md36YrKr3D2idMls5jBHgw&#43;/HlfnNFDUC83qzKWXbZt3wbPthwYX5PZdD/avZ31BfC3HoZ1YBSqHaOa&#43;/eySekuF/Aorbj9XE7QmgG3btfIbQhVcP7mdycOaHw9n05c2BZr/J/VKXJr6gixpVdX&#43;6AXyTnkF7Q9rYaeR02qu05V5SSCkA4/kCAxqg48I&#43;UZFigEJAIqE41VmVH9fl6yXtaj2br7/JVIL126FbduKZ23zit38n9bRC&#43;46Xtedxq15hyBT0IqYENtCZ0iSu5Mqs9MhJ2AIrVdjsdhPiuI83&#43;HQmsOoZsUNC&#43;cZb4gWPNv10Bt0jSZpJ2Axgewkt4Sw3ht2Tz1uGAG3W3veT5oRfo7zIqhZvg6Zod0y&#43;kCpcpbb7T0&#43;EAr9FNNDL2ua5oJgOkxVNS/CEj6IxUIrNc3d26kqbbFoYRhj/lgs8jTu2VFW1b6GYUSj8fCTUCBwG1l6&#43;&#43;0IHBCAZJ2d4oB2JqQTu4NGaCqTVzUQQaJJBYAFrxotU5VGwjXgiuu/e31OXLEenN2m/4bZ7fvTql0IIM2qNq0xdsQa1TjLfcY2W1rR75clZy1t3b8C7F8ZQHR6li2/4nWqPR2y4KkImecDHbPfU3uWnur/eI0tid5aU54lro7E7e&#43;pL04dtlAjZ0bq0TKyQpNkW82o2FLTWYy5uNBe45ZaqlmtFjpcmV1qaqAsAHsmQWMnOkBpQIEiEd1vxM33LSH&#43;itvhXtZ&#43;/e6goTaWNx14kiGL5/VgGf2rM/y3Mf&#43;nr/3ehNJsrTHsJdeJDvCEMfakJEl5smQNEWVxFrR68FqVhofD4buys1xdLUufj8lKshkBAk7Z9kOY/NGIHnkfarHTWNQKMdXqApBthQ7&#43;S1lmZ0ZCsRtw7jSEEmVBvB8Br4e3oV&#43;rzRPgltyd4axxOtMtyFTW5QDKGvw9CdeE4NXxJsmq6OOWaDRY6nM2XhOPB0lN/y76lOHIcl6rWFIx2NVjXA7PDZFYaFIaPHsfgQMCkBWzT&#43;LLLdCSCN0iT2YCUbJRTGQdlKkiglBrSXBlatKYQJhded2XSx/TTWX67M59tgBI23D2hMtKlzxqwvamKfKNuYL8zeAf38hf0KbvOoCoukvlqrNbhmIvNM7x9N8RCpNrz2x&#43;B1t5BuFApxOA2sJHTThWLlktJFx01oRyufsNbVnumi5gvY6s3F5zvCjk8FUznuU&#43;xeN2Pc9UV5NQMAbXHVAaZDoJh41qI6KvMAXx5UzDuyy3bOlvvIBLWg3uAjXxebZtngve7lgVPnOCwwXlSJAm4u8CSFTlfpZhTEQOhs5tQbXWrdvQDovOylAo9HNWVpYWiUTu7dSpU2j92o1R8t13MqeBkG4SA2FyteF6I/QDxfgYY1ydGGkxGo/Hf46ZsZ/bHtX2F1zHJzX8gPogVP1ByzDb4vx6oGoVtF8xlE1Bo&#43;rf0Xioyqm4t6EBH1rBimE97I/5I5ri/hgXHyXEhHeqQtVjELTmj0UjC7ze&#43;p3ALXznj/tJOfGTQ3Udj/4qoHZ1hNA0nFIjsF8AdVm1SrbjQts4eePCRpIBUkN2CwpR1ikrKIBkAE3cSkNAwp9yeCmospiRocrjqi1z&#43;LWfvPlwSNRnPtu5//Zn2/ffhFNuGvD1soebeMRCVVbfG/zL&#43;1csaN2r5NOcbrGzCwsHfDumz7P13K5Le9esavteRjeoVa1FyFR6NBdTBg2yXeve/ZCv1XU2vGQszDXQNuQO3SlwV2smZSvDXKpjrurxsSDU6gBCjR7VV8CM9DIzvctalq0kUO&#43;2fX3kwC5QjPQ3bOlcBI91kJweeJvH4LSKeR7y49nRrsg6/t4UQl/UWEg/Mu&#43;ovCcAnLx1P6/rDKVKCJOXTZw4Ubh3ytQRsLe0Wbdu3d3wFICI57gQSoeoGBe/DsfDXzkcrq2SIXyOlBqkcNkBli91Ox5Fum3bNsQZ2jFyy7nv7mnHWZneu6zKardsib1BxLg2zS/4ER0N6Q5sHK5v5nRqT4BqkVGUL4EI09ZhcUiqNq1KDTHvMBZfi2iiL2HQrR1d3EcH2EkrnwbQXl76fgF0XHl5I1NjuXEgBdICq4mbT6EdBEDzaMjm&#43;N6Y9AkeWD7g9s5vQWwdlGrMD9ZOlgQfPBPutA3xmhGfLJuJeMOHZ7fvs3Nxxz7EXl1x2Y/vd4E4MnjgL&#43;/Hjnn6AzhsFtmvwFfy3J0fi5ItjsE5o06b/PrqZbed/zqt5KtXr8ZsyuXBVnW3sWPHmpA/PqpgflaInNvTZt73iLdeg5EV/lCkpqrmHUt2viJH2bIM/4&#43;7xd5QG7&#43;06neiKcn9oRo5F57GHVW3Fw&#43;AbAYwKxnhau77SmHhNPfInwDAOqKw7USxaPWkOpqNXb2JBCKdRIkAsvlmVXU0NFi8MajR2xAX8yZNmkRrzUxM2NuZKPuQdnhbILCzOHW1w&#43;HIBV6yIc98ponuzrjtZTj2IYxlsK4i8AzdiEQcEAFjbPLkya1gmenAqkI3uByOrHg0lgNQvVCrTJG0U2CUPRlyzL9AdOCh7nJGolEVMk0ICW&#43;yYfOsBNU6ElRrfkyPwZDtLDJkazPulUX9IYBOnTLV3SIvL45x38v0Se/aL4DAuuU6DUmjxBy0qYJ896N9&#43;4KfZmwiBnhbp071dFlqHI2bLWDfbG1SAkFByMPMaoErGpuikEne09ma2gDh15O2hKK3Xfnpu9PKBWvm0s59yp9t04tKlnw68JeSFm&#43;dfZaErFScW3wt&#43;6RLzqj8ZGi/LSXeSZOKAl0iq14ZNOgiG9/3&#43;tZSk8Yt2S3vf2Dy3bJbza3yB4Yh3OFt2V/BQVPXN2b7kad00g2pf1yU&#43;9uC0FFBuJgN87&#43;JOI0EaMhRFh/ydqUkawQf&#43;gu/fiSyb3g620aTjLORv9kgt2C63&#43;Z0SmsaN25kbVi34TZEU1ZjbJq6nVlXQOZx0zWfffHJjyd26jIsy1tvOHzVw/E4UjEy4xtQq4SxU/QiRVX1pfCggzVXFNwZ7gtVS&#43;0Q16s74/dSWVR7op//xn0&#43;p/us&#43;2XDTfdMvuc4sHlfAxgdZEkttkxjRnZW9sWhqtBHkHs&#43;dmruW12a47twLJIHyr4A7Vzv1LzJRcWKZTLvB36hprvb6b1yypSpLdHnHxKLVnrb2wjsF0CijokPJMQwcWKWVe0OlNeu4BR6gEZJSUAfbtRMbQlwda8HT5UmQWa0DJr6EVZUbw0e6Bjkbbu2viSff&#43;nX7z8j6sr8Zzvnb32pdf5Gxt0sd23v5HSdRzIPywXCwN59Oqnb777FUpzbtdMx9aD0uMe/vZr3p47jN4s3OrZTFJRGF5VzwXseT5SGMgBRBYhY0I&#43;5hOFAiATlNARrhShbAlAqdokcZ4kUkVlV8sKPKGdfAHLGtSeIhYqBEYLsANZRe8Tn06CgZFP0iN4Ls3ELNGDvtW/fHir72MMOp6sZMuqTW20QueF2IC5oNt0qFiuLAgj9sC8Cp80lXre3HdhJGe5Gs0xo3DRDaxQTImWp&#43;zTSGs2qildRLkm4ebKtik&#43;7NhKBIx&#43;UpQBhLBKLvA5NILGtjUC5ikB5AmA3p0CJ0pPgunXrpqcjOTk67gnSKvXGs/8ci4VXpqGz7xHYL4CQAD2HJ4dKZNQJGnL9I8YvXLb5vov77H31Td5rD3B9U7cLbeGK32PQ6c1syzgy5NRzJrZtWzZpH6vc6vbt6/hh//6rxIQ0YTiFZ/KuS6R6TU/QBek8Q1TPNWT7eM3lhjILrjAATjxQA8cHhHUDOBQUWPvhQKH8SuQERr6bCerDVfg0ORVVisWNrH31hsBT95ggxFIaZ9pN4c61m2ma6/z&#43;CnIy5RsmNd2GYqlSv6sT&#43;4R4hb8Mzqe7NqjHd1N8lMXKOIvH2xFiFVBKc4UCwFrnfqEvdgZ2/UbHiOJz96ScHFoTeB/g6xb7A/kg6vbu/4/v&#43;wUQvBw95OEcgyETUyw3LrBvKi1z59XPvbkFM2sj3uxa/P2F8olBYbvBB8dFgOt37QarkcQCHPVGDDF9EIV/ePlrGFFPsEBlDFmFMsA&#43;QSXQYAFA6Bi8EgIMHCmlhOOAIdmGKA39teuAiABDmnrKG8UzbCdzPpEWUoB7NTzKIYekt//fR2C/AOIZpTBKNlZtWn3JQwzKgmys2dmIqjw2sUpjRYcmLgTDKpa8ymHz39mCcwEOYS3m7VpcsBaa442yw9g2u8/vg&#43;uPvhDNtrO9qniFIalXIqX6cVqGj0XQ5yDYsyhCvKEgQP&#43;hTOJASPS59kN6Ke7ckPzw07BcJClRQgJKXZagVHGSS/axIetNNyhcjoAd5YCp5x997vR1h38EoOyRUKmqhLzj99f6fgEE1y9SO3EWjjaaEfDYBYtA8TzkmUATK5G4kMKkAawcqLlz4NbegcBFl8F0iYkMGcpWKge/sXyrrYgb4Hr2C4C1BlEJ6yKi8WuUebZtdTprBr34Ir/TQSfmgK6VOZxv41ZfhsKhhtVho5Upq62Re&#43;AIyDzNLFltJCiaV4WyAKlnmQFQ1QUNz6FGylqiMESNkiBKKRDoQVOqeuTA5cmj9rU5mbE&#43;IsMHgvTW6e3gRgBZWxVFMZGfApmrDu7Sw3V2HLxH1DiwtFn7BRBSHYSh8kx4HqTWXPqbyrKTXNAp6w45qJC2jkecUl5lzh4lVnUBeQ9Q9wfyFD6ieCwJ6dDQgZ2CrQIsFc608lj001UX95/3eWb4aTDgv1FV/94AxVyuCEQF8IKxJD&#43;Y8KYn4rKmbVspbxurD3tIrh6LtDRF4wxJc11Lmf5rPSvQj11yEKmtac1I9J3aoPAejgZ6lsS3fdpF9pWe6XC94H96O5SvgRKo/B2ec78AAv/vJz9OnrYiqc5NarQpqjLxjKmlGX8TJlWs1nQN/cVKzrO6gGpZoFoWrHfEKcGXhauIA5YRBUX6D1b1JRDs38uJ6GsWHJN/0KUYyUCZtLH8Ztzbr15NhDOVc&#43;yL7c1PthXVcS2Xletu9DhcDko&#43;K/&#43;byGuXiGwgtg7aOcSgIwqOh0Xsue0trdWeaaUOJPUVAtnaUhUE5DpY/9&#43;aSJTbGhpAuLBHRCwK&#43;2VnDqafqTHAPXxOJ7nJOxUkLdmAAMTHWuZ4z0EJk2EoYfL2wbT53zh3vwACE7KD5BtKCs9BwTFTlxTt0W06j4BDoOGASgjnoDrMhayARHn8ph4NG&#43;aHqF6wWBfEN5d2P2lD3VbI&#43;0H2eo/Dvp9Wtj&#43;wEvb3FhXlwFh1rqh4GsFn7ad43FrtcHi3QhVcvefAgjZ2TKRiSnpQJE/gsh4tABxIiYxASewkKRBVAKHUxWbYNqL70kJKc4rvm4RQ667w1vgYMTx3IH&#43;BA4B4AB7sRyLojTRp5IazV/kokSzEswBKjUGWIseRW6AVePHfGH//ismCUPCTLdFYaFryJ7hfz0O5J57/DihmemHMifknVfqV&#43;OgIEmwDUfU9y9YpjqsDlDWdJEFsgqjYIw7lfnQtZSeC6eDHP7Mg134BBD5lG7grcFtCIrvungCq3ZcETGIWcuBgEjE3NHikBq8GpQmZ5kfIR/UyMou&#43;teCcHr9ZWXuvWtVec3sHhzyeU2FCmf5j48a72ZZ&#43;b0BjglChxe03DclCgnO12JHpaRaM6UHdmfuLJWvrTUVdazBlraFqP4HXPNGgID5iy7AqUFJA&#43;iTglPq7a51ILAnJhQMeF7ahV&#43;Q1y6tke7GQ8NxtxVP9ePZeJkgVXYX8BWHkL6hG6HUvXLskFRWaWH2dGVBZ7kT20gCBp0WOqxfY3EFITvgWaN1zEAM40BDC3QCrtBPJQLbies4&#43;ImWw2wc3bapfiuJcRC2MKlYV9zGfgn0B7MNhZqXq6FAiRRyjXAVVyRRVtUOKthCzy7IhSgZwPl8cIAug&#43;JXoxKioRDFQdU9bt46ZaNeL9L1BCtr7vTZ3f192VyyevWgBxsLipywmtKH8ydcey0O6KVdy8bgSObi7IMvpotT1FMqOZ/Pi2SpSRcGSzy6ihmucImsxPs2rmNOPcayhaFykJG4I4/UjGKhL0Mdf6TpqH22SpMt5Jixsav0qplMgI4/jSlT4Q/ouniH1gLb9AsgXjG4JuJ3bAYMm3BuB2P&#43;ky07iDhgR3h3qFqXUFRGGD29nwMaPZRoCVAmm5GKoit9cMCj/N6AZsOyzdjoSWeiqOMDt9JwUMMxKXbQHfNyx4242jwN5mphLwINHpm6RrBlNItJwpN4Z782q1zHOxI4xUlUjEQmBBplsWDQURIpqKoJAIKIKein2M7UQoNcUa54szZJcF&#43;BTiiGL2xtyFkz6Hd8wa4uBZRX/nQEwXQkq9BSoMEq4AKimuJmeBbnVXlZcyvnwQGCoflWOxBw34YUi&#43;br4UKIsuQ0tnnAqsiQvQxtfIGf7CeTL0zzbuwa/RyAs/EMkYfwXGOJhoFgvQ2N4rW4ZD3gEzwZQjTux7xW8meG41QJ8LkP7473MO84UjHpoHQlJpj2yqSpwG4VfIK/BgxmCcD26rKBPIVSRu3/EjeMKEeGoI0kZtwImKzA83jKH9UGSyKXlTjYabd6MNm/b1eZ9aDM0oW7YOD0ryTToTyfkfSD5tBx9PQU5FAhD32MCWxG4KkI6MLBDguB7Axbc0xBwQpP4jTnF095Efruz&#43;DgxTxmNE8Lfn0epySvgnDExkuV&#43;E&#43;ORKwpKH1TQ24rvFzCfpwkKcc3E9Y3xaqdjTLajit8o9GEx9rXCB65oAnlHhg2f0h0h7ReK2d5i7PeCQlrgIJ51VoVGpIpC/97c2y&#43;AZhT0jwyd/e4aVZCaIMY60RaBiKuBEwCCOhvsGezz0J/5od&#43;K2naJZRuvAERvPnnVb0EzcOGqYwyNwU4jnBeVhZO8skPQNIVtjkWXbw&#43;YF6/uk8g0uudWV3bI2lLThqEIqL9hTmnqvJQclJswBM7cITZ6wuf3D9cl5SbJk9UiisJqGDUG7VxCm4jR5cWmiJUjZ1mS0bg6MSXD8certQHx5yUA2XbtPfcxuAmpEFQba82TeOnZgC&#43;cSbmjQzyx2nla2KJ5C7LlVOG29&#43;LIk1gTX0G/kZlUno8&#43;LTDC5kOoldqGRhor9zWAeSZy2k1Fdx/HJD0a7X6Lxaw&#43;HuAcnLMI/Y9C8YeYIKkB&#43;oqMpcJiPM0OqjkkS/K9MNquBxcxF831QeLEcZhQtCrf1dznOQ6dvRfvDPV7xDvhvzgRE/HFaDS61gNnWrQVpVVd9Hn6wp5WhVxwYz3ISCqL8jQk59mwq01pHFIFk2A5se644D5tMBBNsB4hr7e9EWaQU8CiUZ697yntH51LWYWJEiCp4zaM21GgvhLVWfIyTyMkEy7AQhHGIEzDgjZn3rzCV5ju&#43;NRWlUZ4/sFYwOdhvBZD8zsAjrCTnfWC50TLvV/hNTYBn3GDE8&#43;F1a4pXh4th9NQCOwcyLAn6rY5buiYgmqUZjkN4/s8nI0/gPf9MFWWroj4XGRcfvb3wEPH9gsg3oDNvlBt8VReDjepdaOqBm7E1VCXqm2AxjI/wkAuhnLgjUeH59da1lMdGDinpB0mTz9DEQfostDVbasiSqXxhCLkFVARjDx66vIlo1MBafBOEFPeCSdv2eLYFjKuxqx8pDYwxaGXozjWG9KWypvN3BxOrR566CHJiCp4MeiXI7IiN1ZGmryHSsONnmooa9caojJW8WTmmibiBzg1oMQnmJb0F8AhYyn5wBGQUv9xapCUhRIpbmHd4YkHf3&#43;j9QVG3IfQbBeU5rgf9yOfHlJmqpDGY76qYL7H42kCR4g2GIJSTDBE5upwzhV58B0ELT9YqQpM3M9Qev4Un&#43;U4AolE4L9GxmvWmq/qOa7KxOsQnhs29pbxvPYQc53K7Va2/cqwgluuo7qskXLP5&#43;i3iVW9J9k2cN4k0fRswkNSkpS7A0zp57AjOTJTj8UC/CUmMOqgmseCtfwB8CHdj4SK4/OxGLgDYb1dwYRbghD2bwYlMpHDpydYng1os4i3yRjd8997hLHzPqEE5DLI1BtpzDF9qNjYY7Qc1SXlqOHkxySmMVeqKqGJ9QV7&#43;ERPUxCgo/CGfoAocZIe8FACoJQM&#43;hYo/Kj58&#43;er0fKtQYxPfbo3&#43;uenkUFCp61DR0/YMau42AFi2oP5qmKs2ns9Igk&#43;GT42UWc1hLpFjnDESeVlsJB&#43;ATD2hrB7wmEDEFbPD5Ap5iYCjQsooMJV8ByLh0z7PyA7r6iWBdD05MFrdbfBs5YfA7f9c5A9G640rJtbUIUoZI4gJmwl8kuplPsKMw2&#43;KjcuP6trcdFpnfjlJ6z6tu&#43;LJaUfsPz23Odk087o7ZIsnQb3oIdT7ftzciod2wKfZniy3925PXyG0NBVQm4pcavRl0wMFsaMnBtNSbk9Qyj7vr2rrIb5y6aW2m3nZoqRUQbS1ipeX4MYRBSqp0O5ZuAVzcHDgUSKj8QsTuShoQlJfnGQf&#43;I1fpiuzFX7BRDJgMihsHFn8Cas8M/DJjaI2sQEikOGyEa1t1fxOwcvaz7uAqDzhRiiE&#43;XrIqNUIuwArE7HDFF4GsrLHZAfXwUCaUwsYndSaW&#43;QzJBHzVIJEmRBTTqiMu5OxCt0F091gTWJpwyDJJNhXzUWh4boS5Ys6LPAR6A&#43;kPUM3gdqW/CN3582YijxmlQyRnhAEbFrOyCQicEy1vmjXDvHa7E&#43;iDZR56u83EdhF7sCTgTWmxYkTJ3HwdvHuPLGZt0pCxHIpUFo2HPD&#43;4iiKnkDQ1BeRQVzksMWYPolTBsQZulfbhO3BQ6k8vJyBdFakDlJ1cX7TJEnsNcl5NCRBQUEbmKdl0EIykKtpEH0m6qMewT5ZsGlXIZ&#43;zcfbj1CREaorspdu/WbXAVEg8NarqrFia8i1GbatEqyOr0CP&#43;&#43;YTw/O5V3bd7apZJW0xF/sBIwPgw3iSx1akKJYwkEtWiSqyZIQ1EQfuoeTvhl0VMa3Ll5/blftdZa1apeXpzqcwyAtW53fg4GlV&#43;ksLTdHuCJjGbj5kdAwU7BHEIY9WVefboW3xQWpjdamLwIIsNdWGcr8oK6XlrMXjcUO8L1dYv7a9sHonXCX&#43;Xaq1na1IymhDlK&#43;XvVnZcZTJw&#43;rIwZIAT&#43;qDd0HyHreBwSUDUQRQhXz/1pl5v3Qu2vfw4mwSiolgN0jKAxch5/V70C71AlUKoM4o2B&#43;xe9wwExUOpk9DGEftxl8cEuXzzFjYJgB8RyEN72WK5fwRFeZuxz46BtRjIPEN96l1K0KPeew7VlJe/Y42DP/7siwNn/PgffcDCmAVrb5gv/KojqrsFo8He35B3DRnkcYQwHqB0JK0&#43;nHMY&#43;KaIVu5JIMZ63DsFSSEbAU4vKTKwrhmWZTKd&#43;oTaPNssIlHYEF6J1nOhd&#43;blAxgw3qCXS4HalaQzxQWDQcoSR4WhxOLCsatwvVk7OBzkUY8IWKLYWQzu1QVxS4otDQUSfGfxnmXJrU5KambgMid7KEAEcCukcmfjxsVviGAQSbvgRzigXjEWIVx741xRzJ96zFw/woUO1PAqwSxNBZAmfQJarUW4B4TuYuXeRgB9OzIPuVXPLL8fFu0fpo7stdvHNdGzVx&#43;dFQUz0ECkfPAjZ3shSsElhkWxGJQAV0O&#43;RlTmWpeDAF/MyGDQFnwfdDSL/5wSD6PKG20pKTREZ7Mt0OC8cPXp5zwaurlWzFrltvpEKv0EF9wKSZo27sf5fhzc8qF3IzVgc2Bla4M38mCJi&#43;pKTcuy6gvIJoTOebkqpu3x6RNruwmxfFIZOh6dvSjZjxe3FpYv7F9bPUOtpVN/Czr5FmyUD3WkpWRckZWRjwGMziARF5/HER8haOwhgR7JyuQnULBN4qKeEzPXjeS08Dzn0RBhxiC3vg9l7RmAOd9pIXCRW2wwMAwRbkfhBlYEcfgZttIzY/qFidBidAA/DnFdJxEWqOm2Z6v0c55mAorEaH0Lbq0AZPg&#43;Eh9yC2GhchbclFiPbGaT&#43;N53iyxMxVTRq9PIVlraFERxEzjTsNSjkcyx5uwst6EJyFNGLSSxngofNzI003OsiMxec7FvXjKLih9OjXzOH4gTSqC/ToAFES1XoF8MFI3dJSLZJfAUak75KUbMRg3JttchwoPFGrONxoL5L8bI0tiFnwpvxpx43hSajDIHK9jXx5AOw557SYgQCkT63MmaRqhxzgepbnptB4gxl/SOGHhmYeEkxOwt4L7LppmR1QWiPDwEsE&#43;hu6D9MRNkB/PAXAeCYB7MfovA1OXg31&#43;jmRdLBRnQn6bS0UQsF1LEQG0UCCABfvFTWR2wPNV4F18ScoeaNu7pSr47etd0/4DokB04tPX9Vxct6ERM5eDJ0XYsm0PiNgSgUaO4cYhLIcV4GoTlvsEK8SBgx0UX5MFTVi1YSwt0wOXfzky4RfXZdGqTm5X5stIyuhxRUO1MQstVv1whdvlPssfxbyA5EfnDrpokH3vkBWXZFVWPgY2Lmba0jMx3TyZ7LOy4nquvNzIqF8fJeKxNZQrpq&#43;vkCtFl/cZ1ZNREBRDV/0gd3hMNeTprWNfbu3sX7kVvOitnzXq/YguBgpsURoheTPdZjQMigSdI19/Ew9A7juxYA1VFn3x9waUrgAbthhJV5cRhpCvjqgDFI3aKlPUz4fA9yuVM8TLOh/D0Q5rzHJM5A2ioPbE0CEXNVsbt1CxDrlYiU37eWdwMpIbbsK5jREn&#43;gLur6E7x/IwWSZ/SOeSmc7w&#43;YjiENv0Ydym65kYQWgr/kYho2zHZOgey/EAiOxITI/NkHteLSi4xU/Pgr70BNd4MiqifxuPWv&#43;RnOo56MdmZPeyUJuW2hJIvnLInmLJMN8GPN0R1N3cVh7o0SLHMxDHj6ptc/RuJU0QCmZ9Q9wIpn0cfdCIZYOqfjoCNHm4PlyiMrE8nU&#43;I10U5U7TMeQD3S3AgCwy7&#43;eb3H79/6iBZYUcLSOaIRWU7xglRteIvSIECsU4eQJVE0QzKtBsReNWfj994YxE3KvEthpKlH4BxHC0KYNs3QAd7NaVmp/MT9ZCY&#43;WtV&#43;N08n&#43;dM9IHGZntQUF7y2Po5pDgp9/kIH79r1D9gANHDXlVc0hYv8iwCjc6kkzMECaE3oDQEGoioHDRJrwVelJp4XfKHA1ElZQNSujN/XC9&#43;c3T3G1OT8ORnVg1CNPGTqi25y6KxM1f3z&#43;d8btuSXxpEFOnBMBVDpETyyQsmYfWXfhZPC5SjCkEO&#43;wjT6OUYi0yzkcCNVJ2K5pr1a3k0q1n9GDRbYAHVsmd/DIo14CBfEJ3uTEHWxgeZPvwLrfPD4VhwZj6oUeey94iPv3F5q34zxWDwZqich8meLA254Gi1S6jnncipHQl&#43;2evrF774PQAlWbbfZC9N2l0Wp64Fu0Tfa3/j&#43;/zfaRcs0m7bPrWAaPeDvbWTzEJaW62i7jm4ZgV&#43;0ye1PVPn&#43;9d1vvM8CXu0v88FJemO8xvWG9f/ZnzqtLmbWHDNzeNe2uN&#43;dccJoSu126/4Rp/aDepuymzEsxslt92yFtXZT1S3brJMUv0f0HZQAEJq2BtbMfeIHQBlmGQaKwEaEtu4PSUJngT1SexDRCNzkNgN&#43;XwnUuO&#43;Mzb/0VTPesxZdYfiUCY7kVrq13Bo3uqBXXi&#43;atqCLDIDmWWyK5EQXoM/eN20cPBLzUH7l6DzH7lau3ZUboy8pUnqhSFEk1LaZjiM3rOuUsnMywmSvMDaOLYu&#43;Vpvcha0youB9UysZNmS0/svVE&#43;5psR7ygzwk4/mx1bu7Ll&#43;KSlCrlt2ZL&#43;H7FDgFvjCDRXdmbIeQZgNbFt4XE7Z/n/ciJ2hvNqwVWmkhKg7BqQMwG8B2kLYNZEX72/ix3Y43uNBAQjlnh7aJEWvBnMDCktJRtAFAkvykwIScT4Jx1JYpuC&#43;ExHs8ohpDHln/Kl85ekyf5XqrLJnOzXtCiTyYWWR6HZFEWqpUvN3S89zOtSLkKSMSrqD1ScP8F1iB4hSCNXpLzq2tO2Y1e1Xm3FUckDRrAt5ghMKyw5DMenOnPDDTjnzmGz/9XTPjvLWFSVRrTdSJ75ua85GoaqdTHS5Gwqyc7LujY5altl7elSMPNa/bGVNnzU8de/wNwAkIcTGCZrzsvDOiuoM5nruQAcdfLkKWegacOln4RrIuPZ6sF7LkUZ3LuWiho3sVMgWpFC/Z1tVdBvOnQDeLxfapzLFF7xv6NCiKM9N7fNch/1tYW&#43;pRgTTPAhTw6EVcFKYK5gVjA4KYNr20iRFO9DuHfR5AZ/nhOaC8DS4im3o12l1veXBPiK7mDEvQ2SdPT77UjT&#43;4UHf4G96wUEB6NlxPUsHT13xYj1BvbgCy3EqWQz3kUuBKPWXzxqV1Qj6N1XMuOjDf/Xi5POEKSVN3aq4wKWo3SuRZ06SFB1avpHfXdaNy0ONlpRmCg77kShQw6uakAaZgFFngDGZwk53Rr1VsVX5WSxrhaVlLgtEg1sF1dGEZwoCiKKhAJM9vuu&#43;8CsZlz1Yb&#43;jqotVWvrr&#43;i&#43;XRpj1hZ1jKnJ68SCQMIwSyoTrduQiFuM&#43;KC9cvanTGAwoLzQGQwn3XLCVXosuXtB042zL07Pw1zwYP5D1DiM2E6voNCMonU/YiTHAddp6TMUZDMPnm5fpcQRTZGoW1YxPAcyP3Biie2lQRhZFQvjxF4KH78BIkxfcqMpV6ZMJ/1lUFycOgD5QIx0KDRirDODRGDgx&#43;Jk5fnOobAY&#43;WtpRNbU9nVjpvfw6tRFWSubp5s1GmfC/bCMlntmPPUBNiT2EA3QhhfwBWut0CDfds50DG7&#43;90zkEBKDGSdmFANS&#43;UkZ1QJ8MggYc&#43;9MaSrBsZzTKhqq&#43;29FcM2z/0w6L&#43;lO6XnXLX8m6yrC7UTLlZOWQ51Nxk4bj&#43;83cju9W&#43;fMWKT3MKriYVmNgwuiZyypOxlWv3ExuKikJJgtS7pnUFfq7IzY1F16xlL6owlOrILoMkm9y&#43;E0bINkB02ZyCqkxri3ZRPs7rqW7&#43;cYlpnAYdzlLm8hwbjwFECCWykYHHdrpb2A73dFSDuGF&#43;0373s2D5k0P8n8b6r37poFbUuKBPgvr1ZGi3SqA0KEBqqbW6pedCmLs6Dz5rqJG3noAF2b80xe6AlHxJgi10xntqOX/kAq9g/0iAojqouPJY8Ezd4ST5Ma9JCrU0jQv5jMHt5V6AdwDZEKGmfYZca5r5HO1QI3UmqMcWKDg&#43;wQIyvkW2twbgvIuqQtSdsFRrCKzurfCUaIlrylBX9RGokIu7VlVFSrM95fAGqLV74txbYe0aif548JrwuJxL4P&#43;gongXQZUnowBuF7SzFe3ci3bm/Z3AcSB9PWgALfhXz58G3f3BzHpMLdhhkd0qARzOvoFUkBccqYl22rH7Xi867dZUJ04p&#43;mAIJvgcvADHTlxHsTZhyDd4Wcd0mP3Jp/CFGxH1sExJVodXYzJbBB5i3bgWLJF/LmUY0XGzUBy52qDe3VK6JTO3fW41VJXPhmKxsUh5jeSdVKyK1DOoEAEQiV7fuVFBerNkizkgP7esur9Y9utC09lTDLPXbHdmtzhyBnD3M1Ak&#43;FQw2&#43;VpLWmOR21P/RuedJ0xQw3nzB3iX3BAedFI08SyPIOhI4pjCRgyclxtlTYyMt6cnFy5cEOhB2sMG8W5ybWnc7LmcZ2lAkeoTDk2jFvCQEhue3hGqHePRE3SJlhONqO41YNEdZpmeRaBCpyGyfoGVhgXVLjj4K2w/dfK8IPNsqVOcNPJR6mWI7H8/Ih2eyIA8lFQy9dSjqVElaA2H4bm/fDKegJKxIsUUXoQEbafjCwqWlX64NSkvZdr7oYpknwPagFtxHlzAcqe6FdjSxLDAHJ9&#43;NS9i956Aa4X0PcuoKIoxDV1NZVkOZCJ&#43;Xc556ABRA&#43;mxcSJlXJ8oMuWmgZJECJKhAnoRPAP1nF4BMdHvlnUEz5Xia130YdFqqBMJC8E5HvnM4DkI0rIaKJaMFLMdoYm7xMzLoQQ4sCznFL&#43;eMg53OWGtHlgWWoBBBUxYnIQpK04ssOmeA6amt&#43;mtfr5Zz/HvxEc7uPgVpQEEBW3AysY8DPRk31a0KO/t7Ay65yLc/xlF4vrK4s3N&#43;qT2VR6yXJnnGlC4waLByxYaBsylAGbkNKg6TGWf8c1aL/2Wfb3YgMOhwdmjBwMx/ZUiUM4MrYSFHs6ZJkMGDifRK8&#43;sqlgPGMoi8iWpNpMUJp93KE2&#43;CpF6cV5cPBFqSR5OFitT6nEIrkDwb3m/UDEvAoeA/XRXikmNg4XkbGzDIaAhkFbPo0MnXB1WYl7ddPjOmUSIeMzbbAfGpdvroqWoYZqc&#43;SziwJ0t8qi3R3HUt4XCYDbwrV4N4hCsHsPHzd&#43;LRaCMbDLdIE/XRAhChfB380L75X/Q7HjGTIMxyjJ&#43;bhumEQp0wB6tig/cG7R8msdTFpK6yLJJxlg2WCG3BZi5iVvF/XkqtS2hUucTZlvLuKALqkC5ScFPI0&#43;6QO4bIBljr7XQAWOmathNmhQNgBU0NpxqpP40MSiAnUp5poyDZCxK4abw5uB2DjOhkQtYT6EauRFw9pP98HdODtH7QSR682d1UmXfCvmb/f0HdJw87qC3LJgYUX03Byr5XO6N3ugEQkwF&#43;5DJSjhyc1ilTsiqhAffKDUh/oAN/&#43;aiNNThjWgIRUIphqnqKGzfnbxfSggJ54aF80ZCuJ8TFLv2/YH6CkJ3ZAW5asBgEn0rHDVd5Hhkk9URBeTZaOOawlP1YAdAwQoHKDfT2pX5OP56TbLAXiK8ZVyz6EOq/AN7QdbTdlMq&#43;p4CcD9h9yvecqL1AZ9qXw52LthqMD9JZV25sVek9Z&#43;fhK6nTAWu3NB5apTRcPwXhukfF9AkVpwYySzu0gu&#43;TF0SjME600Q0T1V4HVu/ff8&#43;ocoED3qa4U93&#43;hfuHx6faaNpclaw4zPdjLj4g&#43;Keq2n46cULm/pYFkLnUzqQi48xP8QeCC/cNV2igoRgHh9UFANUgCQBwWf/EmQGRTYBsAQJUptNGcIuBETvmyi1LO0NNyifXvXxogsvmBGwpNNuAwghx3uSSmp0CbuBy9dFk&#43;A6GhBEz&#43;Yt71Rv6ENy74tyqGcz18Purfm&#43;Dkxr&#43;/qaCyIUHwUS6Yw81DNDSMiH&#43;3LdrDXN06CN1b7eRD0b7cV6yVEVo5jMXGdoCAbKMk4zPKDVhNtpeujqWA5XFOZTMlQ4xH1IWDPGsdFthDhDAM4YJhILCBN4AQnK1qxKitc6lE8LSHAF&#43;OUFTRE5IapM2UCfL82os1jQMv5uoNxoOtkYvUStiqe9SFxKLlBVuqIfoMts94ZfuO4SyDj3JYs&#43;Zi4Na/PaiukRAAFo7CEDqB8HYIs&#43;oubeS6khsi7GgbL78hjQLSELQFbuRE57SJQfvTAO1i310H7G&#43;/8wwCiZ17D6oOnr&#43;wGx6/y7cx/0coiXmSLnVq4/BQnkxeAxWjMXXlo2SJQ4EOqIw4ezscnciiQjcekzLWkbQPASPZJUB8CDjljEbB2jTKFJICPhxIBV6tupVqPXYyj9/VpLW5c9IOx3FKVM/1g8SJkyAXbaJAqnEMJ9w/VoFpjRlNR874/pVLuPyFnMw&#43;Lu1X8avhdwROqTU/WTSHNAafRqjl3xlcdMOtWdw4gSGyy2/R2QOl6sJfiWxZlpkxuBoKdLCXWBhleIXXbx8E138G1bmB/yDUFSYSOxTT9CDLD4xiUIkokRIsH2N0XuL3F5&#43;nAMwbZ0ltewUNuLhgnM0p&#43;XADSQ7gnXIP0DQRIgCHHYPIIyDlrcAnc&#43;RmDEiMbIKpo6vO0VjHJUae1JXaTIRmbjFK3WJzgKQ2AfJEgWrzvx1GBYTjA1sPPehR8By/tJ&#43;Cj95Bly994mHsDYYf6DwrWQ6oKzjV8npvgBTACVv0rvD4PWEEhE8FU5Ij6j9oOCUCri9qbvsKS3iuL8mvVuz0Llw&#43;D0&#43;ksjJKCYL&#43;EQRXLYgIspBRIZOqhD/eRw4c0bSmqQ8AhUNFvmvT0lwT8ulo41Ozk6yaVKzKgCo9Y1hACEL0ZFMN7GjLSmQFMOlI2EAtHrFwiqQHXdCBdCbrr9OQIsntZYWWrC4ty1vPY&#43;38JX95cGOgEzUOwq57BRv2&#43;E8e&#43;5wF5JuPoubD3XAARDPWAoJRkwlYKURAlo1zUxQamgppHeIpIlcOHCb0DPmOrQIVJuK80Qsb7opONwVRGdW0WFgzzhZE33/oxCefwQXscGmwQpkQBV3iPIzrA5p7GI8aOGwvKVQJ4nY1By8AC9KMRNl7GmY0QNsGNyghqdR2F/NgR0Xqc&#43;wfXkbqohCSuvwjr23lgwTYptvI4WLkR6NNG2cnysBrdTmyaQ9abDB89bgbijMB1il1BWV&#43;HOmgdmMG&#43;WKu2k/8dQHZKBjOvxjOeRK8Z5/xnW3nwNx77f3c0HRKA6OFT4OlXWJIRReCiGxXYw6T9Sk5bTmmS1KYWSKl9tLqSrYey89BfDpqEcoE&#43;JPfQhxiNug5J/DvJQABbGKHZUUXrMP/rms5DOmZ8tpHFX/dGQzsRxp1NQXJJBTtdwEMSKNcBVxvC383W3Oiu4/XCyiMuLcpZy11SisQvxhUe3RaJ4w89HzSMpi&#43;jSfrsbXtvj517ejnM2PMixAdRoCFUYfveUJOVXF/2dH/ZiX1T9rjqwb21kqzpWtc954465&#43;2mABgG9fYebdSGeVCIOo7tefzvjpff9P&#43;QAZRqERMfFaSF60hZRACiqUsq6FrwcGoD1o0cSwlABJ5aAKWAlDifVNEkM6UARfOd2LnURiwcyRMhfAKgRhEsr7ppXo7jnxW1d9X8&#43;ztjsSApw2yAi3IeJMIR6CKiRARHrhsHCQPHqTkRR6a9UOg/ooB1U2cCOObhAM8/bqakH2ivI3DYAPR2Uf6akwuXdwWbtgQauWY7oXXjrBpuSx&#43;eTIK&#43;E7uWVFFzcNF3okAErhQrx2WgxPlcyURauJTbA/ZFubLBhoxDyePwF8ZT7BtYWBq&#43;FQCKwBX/adswhnFnVk6FktQnYe5N9ogL0CBtMPo7ka9D1y9j71bNRiL7g8pHt695hTKJ3dyZ3qOrqyMfIhH8ukTNoBi8jlGBtcq7uAxxSzinp&#43;pQfZKiQAEY2kRVFZD8vXWmy9kjFA78it97UimGSnNdnFuVb/w5ifKOqHzX0uVwnRqNG2GUfVxCSbglSevuUJ1NaJ0wopFNTq/z60BARyRuiAvxdM1RRx3166afN7USXVpHpBqDT4O&#43;ASVVah1lkWD&#43;RJz6EyWgT2Nn3yNw2ABEt1hZ1PPrEwpL8l3MfDFLUDtXcgVCUgbiYElSH06ZErIQB1CSpeOyUB15iMBDMhFNemontREFIpmIgESsHwKuWFR1NxZjJoUJLzFYu49YvHQNvEqP3OUenpSDEgkdEk1RzJrDy1ig6kUWV4cV5fIQ8EPeMMnPAOk7C7LKMpR1HG0Y2iSURhiOO9NkLPdn1dyZ5cq6A1URUBEWAQNxYwKytD6cZWRti0qxm0EoX0YpyF4aNB2o27M41SFM6kbo&#43;ZxIg8hYDMhyAoIsOcagjTeh3WuEAloTw2Ftsi9TpFKSi9GyjZDmMDLt1Fck6XX0AxUXYttQFuWSH374YQ7qBaFcilWJaipb4hK73Ck7m6KCw6u8zKPmehTxXfBoj&#43;3JDh7y&#43;PyTGjisAKKB&#43;bIof6NWuOTUjkLmwy6mXBWGDjoM4Z0AwykMD6pLsGpc9kkCi8CVkoUS35OKBQ6fhDauFkAAAaULRvKSxIeAxAmVSTahJUVwMC38BtloROlfqF&#43;CA3TTFC2kVnBTldLNkEIhMLGo8aa7DudLhQJwp2GE7onp4XLU4znW4RBJ&#43;&#43;RCoV8eg49CVm0jVZHmqKDwqWi5h8NI/LJuRl5DHdQLRFtc4Q9VvAOwfA8VMgLQdgHIMkQkw7Dus0WxMwFIFh3dYUp9LxTycyddXNMc8UeISK3egqJdtZ7toGp5imR/7lDF4chofBcEfRo&#43;iuELx43IW6Aym0GtvwSgRqOZV3My65&#43;N4ZqJQTtiV1GzwzlC/5y2DjuAaGhiRf0jyMQ37NiiDz6EmmaaR9ByqmCdSLBsSbkoCRIOlrqUCL8RypvYR8DBh7gw0sjtAhDVKwLXgQ8F8ZGtyAYbB5JyVuFnVsOizuJ2gOY5BPDcwaP4eJg8GqS/UB9zqmPGf4TD3PVFrXa8f7hfJ1glpKESqMJ2b7TtqKry/uDLrO6Zug9mbk1chuBmwttcsNqrKinFUETYEEmxyFkzZMTRMaFrfWgBDgfWjVxQiCJU5R6LCd8QhhaknrOqec3VkD6aMtlYrOpRREe39LqzJkKNbEfiseUotr3VFtR3AU7U/nH2QzukVEhtZHBlqIxHXHKCAovsaJREmaQo2tUoT0ms3D/Ke&#43;Bwvu8/BUCpDn5XeOpTraaULHcw425Y4S&#43;VEMJfgxLRCc3bHmCqBdcuG1FKiUAqibqOaOTrRtq5lB2Ja9Uo8M2BOiax8AWMeR4t6ij8WPiNsZJp7h7QdRPjD6qDAE0TP2LBYhYKTipqD6vpn7RBDumGJCRnoML1bU2aKEosIlJ0KN/A2jllWdRkuZEDmVML8tq2lFA0&#43;F8I5PsWIEjyqz7gTN/1fgzWWVYpU4xztKJqHVhchN0aEfOy6Ca5ByCaHg3HJ8tw1IX70s&#43;BkL9WWwfwocAxkibqoWKA8m6sIh6H0/EKukKrEg&#43;Vj0adtkONGcQWYudJoJKjVc1xdDwWbwqgpwG0j3nypwKI7rl&#43;AirPITlMi3tLnkRugTs1UTlVQnh0AOlJSRNHH67ergsoTn0S/nWpuKK6MlCCMiUUCQm6RLpuOpns4DZp4xJBe7b9DNi4HojII0stLoq8yEx9clHr2Ld/Em54s6A8pyqq&#43;m/Yq0AttK5Y3b&#43;JIPU9StdfgsNQRYs5VtTwi2qgyK25X1n3yzo4hYohlMn8wqlJ4&#43;tl1dsaikQgRyWiP5OFiftgMO4xrPg2p6ItNXR7hC2bz8Eh9Eq3O6saMhayagpRQ0biD1tqmeXO6o40WHAZDJBNGcXCKf80uUwLT4Odew1fxwPIXtXhzpdl50ZTj5&#43;FIVwJtrAvXsn0qBX/ySlrS4S4NQa&#43;ik3Abv5X0gv/me/pcLT9pwMo1cmNt&#43;bDO5e922hmST94BoyG/HGmS4Z/CyyNMcrNlmTbUqxbreGVVmwiMHXU2AmjawJA5AFOmRe4xRxGVQDmpMJV4fZF3VylTJeWsGigCHHey3GD4qI24b9qJQ05NOdjdixUD5l/mrB1qBrhy5yGivVDQHmOVMLKA34htF0T2VOiqJ6W8HezZkHAD9iC&#43;3FAvbtlGaUpBcKLL74oQE5aFNMjX9N4UtlIKCqeQbrbtdCuzVEUsSfGBN4M5v1UXQ7HliBDRGue&#43;8lgW5ELEt4W1iK6FuwlggXdF&#43;3YsdVs0qDJUk1RO4JKHoH6T8ujZvg9XHtcKBb6JnUfUKRZsgOZC3YlqToc8&#43;4f08ZfBqDUiJWNzqcUVkvds0qOi5vSYJScPw/5O9s6FAWse6JQF88QmvTYJumFwFQHP0mXoIRbUCrvAmfRUPeHOTIEFvJfiUtuKeoslBWWsnZFbfW6PP&#43;f/vKgfv485t/xee0zu5ChKzEB51JZopQSEJN9day2HEvibMge39CnbieTRX45eFIbzllNtVGx/RgIESh2O/Z23bKOSRVmrSMnQPQVlXNEP7&#43;N7SzbjRrveW8kV/mFEqykt72PwF8OoFQ3QiPzaZJ8U1pYeme7YyKdUMS4Nxyx8lEvqB2oTTMJ1AmxKBCLAQwF8rMZguSf2GDbganJSbFE9IvIETQUBrmzfMvC1R/gAFE7vhW1TyTeS2/pEfgzRuC/BqDUw7SHPx2&#43;f4qcTPSZEl5S6qyyjBYR08xDMsbmMVtuCMasAShSae0A2Ox5S4&#43;uYkZ8C5SxG2zRAQPhERuLuvhrtVZ/xmCl20yPwJ4j8F8H0J4dcvVvH4G0u2eaod1OG96z1VO/fZX&#43;9NtNj8BfPgL/cwD6y0cgfcP0CBzCCKQBdAiDl740PQJpAKXnQHoEDmEE0gA6hMFLX5oegTSA0nMgPQKHMAJpAB3C4KUvTY9AGkDpOZAegUMYgTSADmHw0pemRyANoPQcSI/AIYzA/wMXHDo2&#43;Hy/dAAAAABJRU5ErkJggg==" alt="Alianza Navarra por los ODS"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAT4AAABECAYAAAAY9lkjAAAAAXNSR0IArs4c6QAAAAlwSFlzAAASdAAAEnQB3mYfeAAAABl0RVh0U29mdHdhcmUATWljcm9zb2Z0IE9mZmljZX/tNXEAAEtoSURBVHhe7V0HYBTV1j47W7LZ9ISS0EEsCCKIgKAUFbFg4dmxEOyioliflbhYsKGoPMWKUVT8RUXsHQRBBJQqglKkhxDSSLJ19v&#43;&#43;ydw42YQQAoi8twduZnbunVvP/e4555ZxeL1eiVGsBmI1EKuB/6UacPwvFTZW1lgNxGqg9hrIyclJgY8DglDB/qyjHnPmOBrnh1yyWiS/pyPwU69eoX2Rnxjw7YtajcUZq4EDrwY6I8sZcFP/rqxPmFeQJrr0iGh6L5vd2Xmz5rl/029l6Xluz5s7GockcXXQd&#43;LqmQU2m6yNRGSphGTCN9l9tu6N/MWAb2/UYiyOWA0c&#43;DUQRhHo9inlztzoLnM5BoimDbFF5CRxOBrbNKdozjiRUPnkLH9g5bb4xGYum4Z82MRuk3Zuzd69XA&#43;fVyz6Mxf2m/vvlDhX5zK/b8KkGb1mNjSzMeBraM3F3ovVQKwGdqsGvizIPKhQNhbEie09m8vjigQqJBIKSMSMxaGHs6Qwf0ZJUpLxRMc/emoAwIpQ6NvZ2f2KWgR&#43;HJqU7jg8EHRdNLTvvO9Cuj7mrVk9v9qtjCBwDPh2t8Zi4WM1EKuB3aqBTzc2OsTu9jwXCQWP3v7VC2lNTr7G64joD0X06gJmvB5uKb7Vhbq0rXDYbPG6iYhOSH&#43;RUpk2YtTSlIKvtUM35VWIDt03OdF5fDisHT&#43;03/y3AxVB7&#43;Sfeq2ob8ZiwFffmjpAww3KGRfPrH/iHVlxgBYhlu0DuAa&#43;zGt2qcPtGK85XMmaK16OG/HqyPwvX3y06aAbbrdp9tQq8Ivo4ozYmo32egPHv/l9EaQ88G0Esp5IuR6S0rzwtIKlZQOTk1z2wuKAUSNFpUFxQBdukekZsmFj8BM8igHfAcwrey3rfb0Tryi1p1/CCPt6cyd/n5P9wl6LPBZRrAbqqIGcnFG23te9&#43;AAkvXv0kF9CvlIB&#43;EFSC92DmeOnxs/Z&#43;KgjPnlMxF9uxBKBBAe5LpP3tkikwK7Zsqjm0tbn0/X1P3tPWHPI1rkPRTyWROGfluKSPzeUTXhnbq83t7ec/17EFlmUsa776F01Tkzi21UNHdD&#43;2sFgnh9gLaGl5OADuiixzB9QNdDr2pfvdKdl3uMryjNAjRMVeigoTk9yxpf5jpvzP895LHPQ9XdA6kszpD4CX0SaspCaTbbaDVlPBBMb4gvo3/JeD8rxFb5K9ZhRpiY5ZXuRf/E7c3sO39xs3vWN0uLP1sORs4taLIikbuj2QF0VFgO&#43;A4qddi&#43;zEYnQLnyMDWMoRtElu/d2LHSsBhpWA&#43;WZ85r9Nu&#43;miR2cf57piE86JlheUhVRGBMaeiR8L8BwXObJ1zyiJSQ/akh9UHVtEkk3gC8S2aJhDYsiPT/8wVW3zDkk&#43;LMz0&#43;evBD53HCTBgF7RUrRBvzWa17m5x/FseQlUYCBifIprdIHMK8nY0P3pnZUgBnwNa9t/xFu9c3LdaSKNfRgMj5XVW2AfqWYtLtNtjydpchEzG9Tl7ehMj8rJ0RZIO6oXdpHCbTE74D&#43;iWQ/oTNiOWHpFVkbGI/9u9fS5/p&#43;69/oiv8XHTk/KoGB5sVEuU&#43;pL7zvi5VvyvnzxiaaDrr/LsPVVljozp8eFcWe8Pn1bqt1pPCgNhyR/h&#43;PrFku061LddqHER0z0xDukpDgwLP7kTzfeknvWLA1IGQqB/eHnLw&#43;K2&#43;McV9RqwYrUdd0&#43;r61CY8B3ALIZAK9Loma7KaTZTiiTSBMUITJLDtowwPv69HI9cit&#43;N3VocgOMJptdYrsZK6IiES3igp2vWUiXV9KkcJVfS3viB63diVgw0BLObpf0rQO9uTP8ujwzw5s97wCslliW93MN2I9a2t5hdz6j6xGPZkv&#43;xnn04gtOni&#43;nf761&#43;WsuT3J2oKLUkMjCfkp9chdsfWOf&#43;WHjo&#43;7UxmPC8IvYbBvls7dTnJHQV0Xh4EEBPdwkHIlsXe7tW3Zk2dxhkeRKFbdRWpxs2&#43;6HXa/n/930qv09d4KzdVmx3wBEUigYljiPQ4K&#43;0AcFHea1yljePT&#43;6amLAt5&#43;ZZXeTP8478QaP5ngqXmwOABZFNWMdVDxseHm2UJGm6VcniGMUVkclY/x7AmpuU4YBTzSC6ntDkma7tlTSRmMyrHPTiPNQsKBhTUHYlgDIS0TTLwZA3omJkMd2N2&#43;x8P/bNRAJay/FJTo8O4p94oxz2F2u&#43;Cna0YuHnzJfhn2W12ybKz7x1pC/DFJfQFyJaRlfbpWHCuZNezDr2GPjINh9EQoFF8szh/ve99o&#43;Rk3SCbQSW&#43;aF652y5uDPyipCma2bedI3bq1YZNr1RqSnuM8ut4CeDejnSY4TLG/Z4k9w3NV0eZcaoMd4Y8B3APEqZmmHporzWR/AKoh8g4UwfW/7CYDlLrWF04IR&#43;SBe7E8B6FzY4EiDB8a&#43;SgI4wlvKYTROdos8VB6J3JJnCxbDtOLHSLsDIY5OEO1wYmS62B8FwJbPyrls/AFUPbGs7scasHX57dzElLj&#43;lZKXTUKBMMx2EUheCc/L0UubnDpfbvt8c4utjvj4R8UFqcxfgTkN3e8deSaXWf11Ukqf5dVKAfNNRCYb7H7bJb3nPVlSFrwtwR5&#43;4c/Med3T4&#43;1P&#43;8voVUkuqL8knz/48pOXtL5hu&#43;0N5w8t8iYVh8Ovr7r2tC&#43;tEceAbz8yy&#43;4kDfW2qV2zj&#43;c6d0p4ftFvz9IdT0/2Xmy0fO&#43;ccR6nlr7SKTYXwU6T8C34ux2r5I2V7z4J/4F5tVtCor2M3zanRO7zhysOme291tiUTnvfTK39cIDms1hPb3OJfWzfnNyPv/dmr92dfMbC/u/VQFzvpYnhcu1pzKhWqh&#43;myhmGXcW3IwAJzOONdPu18SkLZMTH61sUulPct&#43;uBiqtPydo6fXdqa9Ls7psQHnwtktxi/q9x8U7bjkKf2J12cSc6xV8RWlLa1HZd89lHzXo//eNh37U49PEMu6NRqR5qhVdiwLc7lf1PCQubXXaKaEk8qgKS3mMzc7KfqDaCaSkXpYrWnKBXKuHnZuZc9h&#43;orBdV7ngk6fbvcy575Thv7sGpYv&#43;3W&#43;zphVr8FfAwVFqMrNSc8c7ElGRxPATJ0VWgha7Gs7v/KXUQy8c/swbiZVZcmb3vioAvmJWQ6rYFfCEJ&#43;isPVYG9TygFJqS4b7B1W575xaicoQed/&#43;9JIzt5GrygHifJ2G5&#43;6fTrfOXBaUkZ8Um&#43;smCgwh9&#43;MHVV1wdOv&#43;S9doXNN38dl&#43;g80Qd1ZnPIJ/GavU&#43;HCZ8es/za035UNRiT&#43;P6ZvFQzVxHbCREg2A7Rd7h0qQZ6DIzt3AN5BSgGwnolmEHCgwBH6OO9Ztyk6O7Hd2j&#43;6wiiGJ0HKOBTCSbpxeNKtbSbU8TWyGaLHH&#43;gVE8sn/uvBhYt&#43;jqpddmUE9oOysnaVHDOlRJ2XepOcB1MjvOXh4SSXwUkP6fbee5zH583BqD3857kFpMiEdkk0/Obzbvc6dav&#43;rO789pOkzut6fjcpzkFLTz3xOHUgxLs9lDkgurts0euxO8Y8O1Jxe&#43;Xd216UyqtsJysm&#43;7NrmGwxbqoLM5qhSSyeYCsXj97J5n8xHtBQR9v7joE7ajbKheMWglLWsr7jn79DywmbQSNtxGNy4adJUaxGqilBgpSz820u/zLNqeet2j9L1c8//JVzcd4vaMfiO/3ZR9fRcvhsKqcmZAGGHTZpWBz2ajIkk57BHrWLDTe1H0KAHDK0CHTTvBnrvvI43J03BHB9jaA3l&#43;rAGHzg&#43;SH/6dnjpvm2TLyTGOrSEziO1DYGQdUGAvgJZKamvOms8i07anso6Er9/5gNhdr8xJwg7UDNalDTo5dtHY8dJJGaPOd6uGwATzdRDpfDPQOFAbZP/n0ufx93IlpHj0c7OV0BHtd8&#43;LSpzfZLnj/j0V3T2hf9PBFvUfkJPyy4MzLyorjT3blpzzu38vZ7J0zLXlbc/u0JJs9oRhbOwy&#43;Nh1t2zjsQHjIQZrT2VSz&#43;/ptEfksBnx7uRH2aXQR2yI0aK8EsTfrpAVOmSXykTU9HXsU4T8wRRxpJVr4bPjlYhOQE8tcDDYoloixIrSx1uaMRNFa8B4r5BdG5xkTGn3cms3Y3ob4Yrs99mmjHviRw/zSh6UIVGBhAHnK4UxzuV1X2B2rr9jkOXvpO&#43;9dMnHtH&#43;1e7&#43;MZPX5fHPY323tmycEvfvwyAO4mt81uAB05PggpAZKeLxCJrMF6wMXBQGRuXl7ZYlXjMYnvQOE9TSb59ci1zG6c2J/FLO/y2d7sP1T2bbrt9RJNvxkNGrTbbCMg2U0SR7vF/oiOvboY8mz6Uoa12&#43;y3Y/KtArZAt67La9biI86WTs32Emd9OdOBDW&#43;vHyjVE8vn/qkB4MuRkPaqEufODN&#43;OIqoT4nTFd3K7XWPbtl04eqP/kkOaF03irOxeJ4emvVkRCV8WjOir/bptIbIw11/o&#43;GllKLDc4zWWy8gdqdOarlyU1mSqyEb&#43;jgHfXm&#43;GfRPh9/dl/4AZ2cmZ4rgQI1rrAi287Hhv7g3f5WS/xBSx7GRpb2/uhTjHNgn2ufgmWrureZJjkejvY24N2yC1w4/3vnGIQyK5AQk/HxatHO/MVbnt583Ndmi28Y3FkRjErMdWW&#43;jTmfdl17rdZ9&#43;UMBbrgVYDqak9HBts2PmD1cc1CIgYNE9ewXaLdQOy2m1ZDjzcJ7R&#43;7oIfpVumArkRcV82y/sj1KVrheOs8PLPuiMrHVc73a0qAqGFSL9rDPj2SSvsu0ghoV1VYA8B2DRsfIx8DwCMO9H7hhc2uSNxDsFhsMtxt0Y6JLa4RHP9Hsy6yJBmrOXjfQWuAD0f3t3W3/u6F9dfcerZQoTIB07eslVCxyFIs3C44tJ9V5JYzP8NNbBKWqXYJNg2zoMFUC4si682BVa53tSdmCrFeWtXLV8&#43;mkrEPqHlWIp13srPh7lXfnFeeSjcYbXNlulxOAT75sDrugSwpIYHl4ISR3XI0UYv9&#43;oxiW&#43;fNMW&#43;iRSqLQ0ppzN22OIOidNsKzw808LcpKhmstjEmP3lDC8P7zYIZ50Z29tg36PtDlwqLRCuBe474Xq&#43;n6CID7987x1qSJAxitXArmogviKrPJC4Y4jPpzkk5MB8qhbEEhYDYXRd0zXNEdB8qTanqy2&#43;mbZvKRTU/5WSEHc8QS4EVxKoLoXytD&#43;o354FX3dzS3MpjwHfvm2PfRZ7khSux57b0iSxJRXgmEfsyV2NJS0rMVP7B8ba9Ug4HxxYgvaunEjTxQ2Q42xuE1xb4UMv7aEAHwpuaJsBkzQ&#43;5ALGrdjnDLrPKiQW8d9eA83i04MrVzoWQLjCQjm3QxxOY60oQMUWErcxmYbTl20OX6i4qccwT&#43;9LwgFEPHkS3F8p3dUkHNWRVlhoA/DFbHz7siX2Zdw8Qqqfd&#43;LFUH/LWorMneQdWtaQ9E7MmZBWoSX14mG2avtaQ&#43;KJvfO/VwPzC89L8cRXLHa5sYzYA9ihymFuWeNWSVJcgkt2bC9/B7cX7ssacoQDM0r9WhaA76A4u5bsxlYnEqU/SoGY8KPE5w9lOoxz6/eaxIdtJEyJK/2PgsMxccI9oD9ilTVmFRtOiJdxdTBjWIn4ttUVG8LTeMnvTBQj7LKGp/zPeLPfA7l9EnX75TswjoX1CuzWLjK4yymp0F89Rdu0sI6KPqev93UXZzBM9jOsemG93AyPGTaEt2vxlV&#43;uAvGoKpzLEg5q8YGghCvAFlrvnOdODGP5nwal2IHwmhYnHijS5Vpkwoz7/poIqa1mUO/AX&#43;kHR47fiLo3Ts21EsIMwm8eNsk1htMQpkF2H8TDJRTcf8l4Pkc8lR9hOMAI5cB2fTkLjqaH1XvaV/7u4qdtzyopSF&#43;9FYcNtDLOwquNOKdqk7b7Om&#43;fdB7M3UqPYcG9fUc7ab&#43;pfcuu5QnpPUIOV9eITTs0zuXIwhqXwOSMyr3tewX40IAnIq6xcEfWwuwz8Gw4GrX6sQv1rwky&#43;Ydm8Gxcd7rEwgRfLlDkjgSuEO9W/2T&#43;mSEjut45TeKG6ZifdSamSWrfk3EglUOKZ88T/7ZN4tCovUaL9jgdQy&#43;RuEZZktIbWAOmLPx&#43;rgR3bEd4frqvpioQ1IulUcv2ktSts4R3lEnh9Dk4PsgnaVqilOkBtmHVDPBOaqoXnr&#43;h/NAWndHm0esAn4M/AavIbKPdAizEyYXZ78GdbMkDzyOs9eihf2aLVstVIn5RGuJgwXWZZx4Aea7KYkZGRrBAVm&#43;2abZWtbCUaHYN2i/OxfOHuy6NzGvcyVbzXLy9UV697yWH2Gyub3SbtvruWcN/DiQ1/mlTO/nl7UR51zt6tIHIo8bkNF98XEvjmx6kPQY&#43;MCON7dPMxmOcZOZCuEZwtKdTCpiOcD3REdY2oKBWqaA&#43;EgLtW7Qv7JM1Qw3I/56&#43;4isAKOlHdJBD3n9JPO3bGfH58/Jk2YXXy7bp36CS2X/&#43;ojB29Gb0P0EOm/ycuJpW7kprvGq1LPnXVbJtyS8IT/ywhi&#43;VrCFD5LCXnhB7QqVfxrxfEP5K2b4xH6sAnfVZcB8NYs8jmuOiCo/ZaIOKGlgpl&#43;E9BXoLcE&#43;Jvj55a2By&#43;/w1jkDsK5SCK1cAH2gUiSwHwPVU2aZG6XA5xA5VE4cVFJaVB6asCzieH&#43;iq/Vy8vVJcXftXQqOMFv7yshbxDmdfCRRLyqIKGRXwl4T7Xr5KtzsWjzp/1E9rm8q09s9Wfodoj4APYNYYcVACUxOK/8H9U3B5cNwdMAZuMBxHZUqE5zSgoFbxpM7F36bq1L0BafxzX8GHWLAaXjpMetYAvT8fe04iUE7b3HuTdAKwzT/uLNHLcAYaJtYM4j5FT3Pp9DZBr4ms8Y4VBz7Q3PKWq6Xjm&#43;Nl4WlDoOAibOWZBRIJ&#43;8XVrKMcnvsMpoLD8sc9D0t8q1bS/JpL5ND/PCyrB0PI5lkHu0/Hgj&#43;uRJu8vDuv4h1&#43;RyuA92pZHCaHmXERZE9AmJLouPE&#43;M4vljOKrryqNd9wIixP8a1JtfjwdBCHj8U6tW/6ssaiwdZRpl9XDOIyN&#43;RbCM5aRz2vN9y4j3WsBInMQ1TBKdzh8VMI4ATIU0n8sDdpeeG/UiZO83qLQvYd&#43;fcrG0q&#43;emLPtpNv2WrJmRHN6jHJ0j6y5hhMa/rK/dmnyTEDN7ki2O11d7U5nV49NsuWXtdvx2mS&#43;ukfAh/d5bBFtcKQpaIQbLAX7DY1zPn6vgcM8igzC7wyEMc5/I&#43;H3sbhQfe0Ix55IdfhthNnZl9EDeOdfCMPjlChRMvxTCG9sRTGZ7GbcZjBda6eDH8GXU0uUQKnvcQbzdYT51JKfU3DPE0tK8dyLd7iWbRgcG/c&#43;uPvhKBJRwuVIfSdcezhWKMv/iorLkh&#43;&#43;fwYcBwK2DE&#43;IeKm&#43;0m8AplJPu16S2PlwyXt7qiz79/VGEo70VGlxXbb0/p1Zq53WPfmi/Hr/bYa9L65Vc2ly7iA5bv3CnYZfde/jsuKxeyARupFeB2l01kmyMSVTdhQ3WHh&#43;DHX4Icpapypq8gEL1gOO7boDz/iN1LdYp7inmPs0XGcz8wS3KXj&#43;B/yvM&#43;t6MK6UCGnjxSHlsh3&#43;lAhfQJiPzTBse/IHQYTvUXrkUf3rCNK4jmfVwj1sXh/BtQVtiohjA660NTM8Jdk0/Ga5aMt8Av7rzLwZF/jR/EN&#43;OxqOEl0Rnv2Gay7CvmUNG32PcORB1gd5jSYGiimGbQp&#43;5&#43;FC/mefcbAOcGWfoRnhbyctok/n0VNYVbDd59PfWhF2PXem1mn5qA7vNPlh4vY7A0F9WKnNcVCTRpoco38558ftA2mq2GvU66fRoT/7jrqgVfGmZxJSM47xl&#43;/AIac&#43;o4HD2MJBZw86paKkaIe9IvK1SnhPgY8dWtHj0aVBYwTRMLSzseE5SlaN0Hh&#43;F36Twax0DH5cBj8y0u211I7XbHDlRRH7fDIKwhMBmMY9ZnoEQ0PagD87A8HK2KNqEiXDC&#43;D3AN4dZT5jRxgJV4bntAeoOXidIy6eqXA8AuqIqPydAv9khKPEyzSpf06FYwew0gn4MZwMjLDfRPnV8tMhekXloO7KagIdPt1YoedukQlpDVMRCxZhlgKCsLmWL4IpC3tcvCR1PULcLbMQniv34sWVSeEcDQAVNsKV9uoDBZzicLok&#43;agjxd2mBUAvTuKcSCcjVcJl5fikH4WrSulwN4jlMsABjpL&#43;0J29i3ogD7FtSORXDpS0A3KwPAH&#43;NFswPmP9okkEvpPgsBzHqOubcBln&#43;nF2mxoHwZJG9dPhfxbqmmnwGScTSDSbnG3eU8rkYKh&#43;Mx/Mlyp4BeIgb3JAttoVOJgSgMhHA5HGIjM//MDTm2bclFwJiswLyzUQYRMQNnq9pKE1EWRxYV45Qfcn3Aj2I9OPdXmLGa&#43;6kE&#43;Pw3sctM9G2Nok5ahX9t5PX8ekVbKk7Kx3Hzj5U0p3d7X98tSC4JbHvi3KODXJo9nDXFO3Iyh&#43;rHRxxGkTe2d&#43;&#43;/PsLSewjfeYhvd9r1NyE&#43;ejcaU5d4/&#43;wturtN/I61yaPORJy0itKC6sWtbi8iRIRWnRt7afJ1VNjDYY&#43;Nh4ZmOyAJR4qiYvTL9mZsk4r0PpiA3LWSyC4fG4KtD7Cff3w7HB/g1HoLgNYeahEf8vqnbIZA/CkQEZB98j076I8JxYIcMyL8YIy3fxnP7YtmWAHkdcHqxJqfMaODLofQgzHWlx5FZLQjjLRtDbAPcL3EyEYd75HqVJgh7jfBuuE9y9cOyM1yPcM4iLKvkTcAr0oEcaRnkyPwcIotD/IeyhCFvnLLUL2FG&#43;fpXkTZ4qTS8cLD1//MYAvJTe3SSQny8/H3euBILbTDsfV8sz6Ygc/f1H0uS8M7Ai&#43;WuxezyYtDhC8t75UBZdeCnCskrYHDYYZPOlUbeT5Oh5n0jz4UPFc2g7Q0X2HHKQrH34WQmUI25jQmS3iJ1&#43;IRylo0tRzldQTk6QKJMII1NmC2OgANH&#43;1w3hViF8Fu45OcVOTemGA9hBcGz7IXC061EqWouwBNdxZhycTOmPOCjtEai&#43;hyNwUkoimCg7JPmEIPc7HCfDVpl5IxgS7AiOHKSpFpF3qVayTAQ9SnmUDplWb7gJcATAXHOAZRkpnZI2w/UwpUVqBvPhUuC4tIPAZ1VfC/A&#43;VflP4Ah6DHsK3jU0JBPYFOh9jkd3wHFE5DPyKoF6JBz57m&#43;jTss7hUddkvP5rFYlDwTFNmSH5mwdh55Sjq&#43;hFZUaeF25gyPOLvhmxrrVvtBesWWOGPROCwm53olza4eXVnQ97dbTpoxLWJNzK1Y2vJXTNO8/cQlJF2FiEOcBVian6eFXrZXSYOAzG4cMQSKTWG0NffG7SoU0y85wZEACwI3me1T9BqNxySBsXC59IROS4TmKE/iszEHVlCon6XuEJ5BQVSb4dIXfAjyzlo/3VI3bwJGpKWUttbzPmUjGMQLOuvyCIMa8DEJ4dkjmTUmt/Pk7nit7JVUuqlD94dgB4vGb9cp8kT5DWJaFxDzTLsRyMT52AKpXOydsu9H0OPntyttF9/kla9gFRljf2vWQ0FpKp/cmyKIzs40NapqNzcHtOT5Zct41ctiER6Tx4FON8Jtz/09WjrgXelwywhHDMfMbgRG47VFyxPsvGt9J2LHsN0k7oXI&#43;Yt3Y52XNqMckyWYVcOrMqdWTHZftRNBKhXvOHJisEyAKBKnSEcj&#43;RD0pSYCgWNlrKu1YHBRXIw4OaiTyxG8cNPCMGeRsKNtpGUHPDMO01GRY9KQY06ZGcCzCGz2DgxDTMt9lXL3gZwzm8CMPUVo0fprSI&#43;/XmO&#43;xrBx4qYFwIKeEy3ZeRdAz32MZlDRmHQBMb0PN/wKOowzNISepvJkBOFCT2GcuUYCIe2oP/XElaF6Je5p&#43;1KCi4t6n16&#43;nD4Aa4r8z0WOX0rKaAmd6MtbylQdnnHD1zBPWvd7vuITm05/fsjFw3ZSigVsbmrFQwPlk40zn4Xkb/eKENJme4hpZ0rbrOf5wi1se&#43;eLqi/P6jno1Xds0Pr1568MKNqxZ1TjU/pMiS2J7AnyU5NSMGkcxMrtiVjIamVM5ZR1XDKjUxEUK9Jgn3Jej4aiyktEOwz0ZRMXJIFOjKuoD/FYAw4ZfUEtFUnVQ9LIZJ3&#43;zhQhUJEoH6pkKSxXYAD2TrADM0d5KtBf2h2M5WUbagig1kjiCW&#43;k7/GCnoNhFZt8l2bCeLly2Q5ZddqOkn9wXPBaWH488Xo58/zVpdMZATGRMkCVDrsR2XWxH05wANo8E8rbIsnOvkz4ly8S3fqMsHXYtoNED6a0yW2G9VOIym0mXLyaLu1ULWX3fE7L&#43;sRekX8VKqMM/y/LbboN43sicNNntfpSIuqN6SAn&#43;BbjD4SihWOuTdRVCuC9MUDzPHEAoGR1iqRQraFn5lfxGniFwfYR32c434UopjNJhG0sc1rZTj2n725n08bECPTNwF0tcs6IabDp&#43;q8H4KLxH0PoM&#43;aBtb6iZL5aJTlE0EPO5dVKOIxP7l5UMtR70qwX0lP9s3JD/qUrTRkpV/2&#43;j2Vv6bDmmyZd3O&#43;3OaNOVEPRKykLTZm4ecNaa1/SBLqftw0S33Z3W2NEtO/nbW3PXnUDNqd6UMHHusNIyfUXaJRWjirdpgzzxdk8Fvom6tSAkCfFaS3t85rs3D3r/kyTJGT76E2&#43;HkpNvegzLl5cUwRZoTaTBwIfKpx2M0hnBg&#43;pGZzjFFFQxOEKyx1wCpypENTgblvTXNMxfuaL0SGIYqh1Wpo1mVOtvJX1GV6JVZFGjuhpxqcZw1DHUiai0aJfZGUUjgYqPeWUZaQZQFJ1nSiKUjgl81nB1JEfjsVMcjsoich1fuKRMFp01VLp9TxX4LAkVlcivw28Sh54MsMJZozy8KoFJsFQRSHpMqrK5w3qZOFJSpMtnb4nn4Lay4T&#43;vye8P5khC6sGm7Q8HOELwwHH2UVVSRxarexltBh6hCWIYbilZExysndmoQ/iPw0VJxBwQFsFR/aUURwCrk/A&#43;K4VaxCAzIE0HlOrZoShxclCujTbVEXF02xvbr0yKFmmsA7MxwCNPE3EZZoYnP1O6pKpNNZ1q/M6IvMj&#43;dBQc60BpRgyvhIfoZUP0UwII&#43;4s1r3UktXe9iot94&#43;w27WqP296mrAIrEZCTtCSXFJcF35i1ecDQ7NZfnu92OyaDF20b8n3SorG7zaZCH1X093tMyOuHbW0LZo9svlM12PnqD6c7bc5b4zVX/5AnsNF50IpWW37qOLSRO34KJlCwN5jqNY64h0tLcQwqqejy&#43;22nvj3GMyfnntFFlTZSKzUY&#43;MxIyFxkahIZm5MDZHgy&#43;Fregwmo9ipSxmKqIy3hqGZGk2L2QorseF81OMNx1KR9T5F1FKXtpTZabz5kR&#43;sKtxGO&#43;VAMRMlBpWFlmtqkBBV/tKpi/c06ZRqKojsvR2TVGa3hdpJ9y2M1IcEMawkSKiuShadebIBf82svlVBxiay48x5xRjgOgVR441rpdOz&#43;0NwuOfKjNySpSyfZ8ub78tsNt1cCHdZfVb5X9WfXedp1iOEIQnsdRU0lBZNHQmhbIG0V6NFeehUHVEYJvwG7jtoIQaO&#43;Ar0HcI9DoysN/Ijj6jriULxYW5DotlcqOMOS56rs2bindK9ooVmmYeaDF1k&#43;5McwA8Hv3Drywzoi2FOLofQ3AuG5UoBCBInmIErC7fFcw3Or1Kg0KParOm3GdaS/R17L/WdWHBP&#43;erim2T5zOm2ShA96F5cGn52VN&#43;DGoa2/vSYxwTWBAOUL6OLAR52LdkBCO7hkxBFXlR&#43;bnpEwvSS&#43;YmP/Fwrnl2&#43;139Fq7Gc&#43;T3Hj88v94ayQrrfq/PDsCx988dSzM9xx/QtC5ZJgdzV/qOWp77/w2QWDhw&#43;c8mzjtLgRW7fBwgi&#43;ZcMVFCFujxYX7064P79b52mYGvslunB7Cnw00NK4ylGMs1UceWlc5WjKkYv2GzKmIgUwtP/RJkJ19mI0ojEDhnsCp1I7vzZfsuaRzDAZ4QtxTSVzmGGI6PN20nIf4fmdcAS1S/EuO4ea9HgDt2Sad&#43;E4G2yl2uwwO0mi2mMCKZdiUBom6GUjr1SrFMhR5VP1QCmggcTTVpLEv3WLLDxliHSb&#43;aG0xlIXgt&#43;qMWNQ2GhBh8dSQTDAprbO774qqX16yraPv5Zll16PUYB4ZHJNA3Ozs9dQ7kUo/5Pwv62WME0tzxZaQI8Sj1J36xqA&#43;DoHUEWzLaDHiasGGSgrK6MacQKEAyW1EE6G/YR08nDlwH2rGZJaA800nG1WxHAK9I7HQ85Uk2or02LyCOIcCX/al0k0zXAHDOOgXbgfHPsaHufcj&#43;cRXFlOqvekj1R6ljz8bbc/bhvweU/54umWmQk3bcz3jZ6TNyAnu&#43;23d6Ym2MfswJfXAiFoLqjZlASnbC8LfPLGF&#43;es6JGS92oQ/Iclz80TtbjmBaH4HK0irmejBOfjRQgb53RK/os9e&#43;QX2F9MzApexsKUhQOS7Iw7q2DCnFuel3NvvP7kD3qlp9iP3l4cNuKntAngk81bg7e99N05NUCPcewR8NEGhoo/H/Fwlom6FGfK6BSTqEamCkN/xVDsCBfD0SYxyWw8jtKnw3EkpgpqAJTlHd5zdF2O8FSp2TmUxDgBednCkRDPFKgYVzyfTbDELScSRpvgytGThmjVaZSdwSoF1AZ8qr6sUiiTUe/R38nRGOncjnvGyzL&#43;jN8cuZke0yV9gHAK3M1Hu3uBCosta2VrVwH8LpKjZr4vBz18l6H2rn1&#43;nDgiJvihJPwEOYGv8xuvSKPTT5SiGT/KknOvMOyC3JOr60pb2t08VIW31kk0X&#43;UgFPmEdUGKQ32wfn&#43;Do3bAwQLbLHM4a08ib6j4aOxXpCRyE6mNx7SpKeLMKgeTVDirdJVsBrDmMboNlVjMoNXyj3biGj7aK6l&#43;UhojD9KuS9ulYWsE3WhKsRz0FI1FuGPxg4DJMimymjiUFGyAtMmvnMW&#43;Eo4SMfvKdXB8RlWZs0&#43;j4LiEho1GExOJms39ljT2y63d4blz01bfzDlbB7w3tO3Xj2YkOe8ohHTHZS2sYMzVAQB1SW1VcccRl5f3SGrq7l0G3sM6QNkWLsOUebtNBwdcJxYGg1JYHpQ0j1N2bNTOe8b30a0P66cWO2xaSghLsMr1gMBWOHbzmHkzM0aVDCqZn/yHx60l0d7XKANgWRDIBeiN3Vkl7BHwmQ01y2zcR/B7IMtmNrRqDKobnIocCmeI52hczsadiNvn4ajSnGbJIA211yOMUi/4DtVUAuPTcJfDnWMJT2mRIKOIoMvwVlvIMPwuguOVjKiITDoSaalJEaah7HdWVUKFJ6PRP9pmoN6jv7JvfYAyktkfhCNAq47Ijv4607Xko1634WA51uwhWzhPKqzvMNbnGQcWaGlSsmyhLDr1Uun63bty6HNjJJi/XTZPgZDAL0z5g6i8Iuk4/nlpetFgKf15iWEf1P0BQ2VWc1DhkkoTSyQERgUeVS57qTdRRd1ihi62voX65aQVpX&#43;qfuR/dlKHyQesIwJKazjyCGkCHIGAvEGVOAlhaQ&#43;mGsc0KAEZ6iyez4c/tY674ahlEDDYPrQrc/KIM/7Kpkx7m8qjoVJbiO9QU1EDbzVPpDMO6bBc5DUOwN3MAJQoHoS/MXjiytlnlmMMHCU8Q0oBkXdbwJH/bAhD4GWaf8LRNmE11RBkqfnQLPIvhH0Z8XLwPBW/H4XjIK4mO1gOSqS3IQwH9P1KmOhg27yX3fbrW1tnee5YtxlrQS3ybTKArLDM/&#43;UbM878tXv61hlcKURvnp4CQCtfJv2LeoVfaa6GHh/U42DAdhq&#43;3HZL5GX53umwn0HgC9NujXcaNw1/aLOd3nbr/G8vSouL&#43;ygxBV9z2xaa1njDYuCEFSaqV8seA5/Z2ItwPRUNQ4ag6sgRlo0wE41Rguec4n/IfGbkAM//wOUk&#43;DE81Rp2CE7/R4um081GtvEdhCdDkykozvC0loWqSKakRfAlo1PKVGkRkDjtT3DmCEnEIJNTFbEC5Dg8IyixLZRtUEVDpmdHYp2xE1rpLvwgoxMUq6boEfdbSFPZbDLNPFGlWRf1/i5/4qN5knb0Mcb2M/bN9H79pGDGt8byFJJTy5Dtc2fJ4rMuw6TFJOn49nhJPbEX7HlcvNxUurz9lrEOsPx3SIenXQyVuNhcn8fzy3hmi08yzoKJCa3gymoqSe0Pl7I/fkfM7JP1Itpelc21hgEeZf4YdUF/tnMEv43BA1cOEF/glh2ZYPAnnhkggOdEZQKRmhShpDPazI21fZ9C2Fw8b2e2AfmIfMe24uSHkshp9mA&#43;SdEiLgdapV5HD2zGC4hzopkO80r&#43;K8AzVlI1wrM3EG6qJT7uIuLaQpadownzwzrgBOHRuOfzqkkTM2xXM&#43;&#43;sEyUwcGTiWlHa09vA0W89wiswj87KfvvtEn3yhryKgY1SXAO3FUPbAFAZnz8FCia29t1&#43;xBWBrklNXX0p7ZGM43GxLC7DOzkYCdqzdHslWvpxwIbTYTt01FHTMu8tb/peYortDFUoH7ZnJtpdWQ&#43;1/P2D5z8577ThA997Ls6ntc5Yf/DZo5f/qzbBpao&#43;9grwqdjQADT6Wg2/hhcbEhe6GgS/JXhIVyvBnwxOe5mKiwDEjrKz8DsFFcTF0ZVuZ&#43;/WlU9W5NqdlIFgVwV41jBIk51WGah3lnSdz0M4pCDznLPliCkvVYXrOh3r8m68R1Y/&#43;6Q5Y8uVfE7Z/NU7op2JyYtPXpcW1w7D2j&#43;fOBulGaAX2LJVFvQcLGWFK4xjpxgvMT4M0Dvs0Uel9R0UyjAqtG0tPX75ShaePETCs&#43;eDK5U2t/NsopwE/WgpqtoLZlvWiMR8XsMWQ2CIqkv2klp18tp4DM&#43;sa&#43;fIhzvNIwfNXeWfeTHD1eDx6EIhHAdHpUkY3njG3hxdpioAjyprtbxH&#43;e2UTxvEYPvgpZfWDNzYoUPOqb1K&#43;z6TnOC4nhMbADBIe8HvJs04c3H3jK3fcOWBEga5rRLaSSVGRKRp2IQtSoup2AP8xxLXWXMLEqaclLgDH3bDp&#43;4RiFBJe18jl&#43;fU/Jd/fOh5OaeSgetBexX46pFeLMhu1gBnYZ2J6XLY82MkVFIqvw69UfRAQA5/bZwcPPZ&#43;CWwukHBpGVih0mSl6z6Ja5ZlbGMrXbBEShYATzDapg/oL67GGTjWqqck&#43;7r8FT4SEHfzFgbola9cJcuvuQWHFLSVDhOflEPGPyS/HQ0rhPm90t3Meiz4/3gNLMe3LTBC3HBZ629nuuLkyaR4Z7NQo/Jbj7qi/IjEpq4TdsBOp8gOGAPGGZI&#43;UK2R&#43;Y0Mw5tSYoXPdnYfb6cXQq/MXhanOToFImGoujD2YN1qSdj/u6ZFFigbVX2qPQZ89aml/RiGKq6n9ZHibNxINr04SdZ/&#43;JqRm7RXe0nrO2&#43;QTu/SHFY7lf3&#43;uzQbdpEECwul&#43;Mf50uRfp8sRU2kjr53Wj31JtkyfZoykWdnnGrs4XCmNpbRww36sgVjSB3oNTPzzhHfOzZw23ef3nJM7/7RfemRsnZeAHUHlFjO8VrkWxdCasNQvg5Mhiipw4ktEjxw7alSOY/SEUz7K8LgM4IOqu71cDz4bKQ48ERzZp9JAXU&#43;KAV89K2p/BePCY3/eNongsIDUfr0kteVRxsEB6QP7Glla/8zLODh0R9WxVDqkM2daOo6VulTiGjeWre9/AgnRL4kdOxiHDmx4bqIxefGXhBjADo4saXb5EGl09smy&#43;d13Jb5Za&#43;M0GP/GTVgrSHVYzQ3sr1qIpXug18CULWfmoQzP9chJddmytn5ZpFekeGyug13QVLjewG1zSqkezCO4Lb67dxphj2DIWWBOfGSmxSesHdvz9IJ8xwcpLUODA3pwEs7Ze9Wf3b1B9s0Y8P3DOUrDrKtv23pZ88DT0m707XLM8pnGzK4jKVE2vviGLLvpBmOXRuX343noQKE06XqKcZ5e&#43;kn9pWLVWpjocOIK1F//xs2y&#43;o5HYNHbYixY5hBbeaiBDf6ZknHK8XLsynniSEsRm90uv2bfJKFAaUMOKfiH12ose/urBn7yFkG/bXJPj5w5Xi2rQ&#43;&#43;ySGBAxBbphY2Wh4VDjjWbF7jT4hwavgyJWV5yZyRSHglHthZXhFaU&#43;Bx6xn3d543Myelk2lobXIwY8DW46v6&#43;Fx22ZADfWAluLZBD/oPVMbBt/HHHg7LuiQkSZ2sK6Y3NiC&#43;c6oXSuPMJ0uXrt4xta9s&#43;&#43;gJ7eU82jpIvmjHHkBiPmv2B/DLgfAmX&#43;wBonGDEoQawtSw5&#43;0pp571NWt0&#43;HOsAi2X5VbdJ3pQPcfQ8Jy/rnCD7&#43;yoiltJ/TQ385O1FA99000nvceUJZYV2fdPXHWG3sx/jx9QOPtpW6raFikJp&#43;dteL7oYxujK4u8p6DGOOoEP0&#43;ZcGsL1DNuQ2Dd7WuuIj72IcdKMxMM&#43;uf6oGiEMV6FzoS9ntXiySa2zXnualwPqfQCdFomT9S&#43;8LK3vG4ETlG2y5vGnjHV2PJSAxBnahIMOliM/f0uc6WmY8R0l6559Xo7fsQYfjfxT5vU/TY58d5JxGGnnDybKwkEXG9/U0HBoARcwhyt2yJq7n5RWtw2Xsl9XyKYpb0GOtG6sqH&#43;NoQ25u4BrzbhmLQOO9pd5cNx1s7L&#43;MdXgDa5ryzafzkFcXPMZo/&#43;CGpg90mPMdmPrG9e2zK1mXSna&#43;wXclcRHyzkX33KFPdfo7Sm1QQTcemMQOgiPfeL2NSvdjx9q2w/XZamFzHua9gH&#43;Pg4OcEIF5X4cTOg7tdTKA0hBIeOklSzp&#43;vnbEoc1eGsffFrWPPuExCehugGaNncceMmFE1yukqPS/g/2wX7S6a0Jsvj8y8WmV57oYhyCABWXxEMQ1PrA3a00tOmleIe7DQhSVuKunLvgfyfanIt5G0JcAMwtkSSuyo8BX0NqcT&#43;8Y67JTEXSeeYyIyMX5kJutXuFj8LwN7b57YrMOLkecreFo10BH1e6k6IX7O4qTzvzj55xHo/MHx5VUDU7Q1E4pmPVWdPcwVEmTuOklbclvj1OWhk/UX6/737AWFolSJKwnIX7cfWQXxbhGxpHfTMFh5SeLoe/9LQsu&#43;oGnOjS0C2t1TOHtuS2NC4AV8RF6tzaxR0VXeDI4NwBQQ3C2J&#43;9m1S1yBfv1blmcDfjjQXfCzWAdn0W0fCzoWqRuBErnnM3DXfmFMFl4Tf3VL9vLmi/zeQRlQNuHHgbftyJswjhPlEeeMbtsNQYuI7ycThObNjxnDYbagDVhCg859aN7nh&#43;Z3TxagAfEdhc6MmwxnLquigq/K6CR/tTmuQ&#43;Tu58qDeZo4RxHHy9X6ojIOIzZgYs5d5VmVkvDF8rMDO&#43;aD9z1T6f785yozrywUMHeNJKnHnSSkfZMuk9&#43;W0ET1rhbo7oqiH4eQx7H9XcbjOmSrMrhxiHGvx2279rfHltd&#43;sV5UvHO9a1NWRcfkLA2AUBf241fMWM92n8ngq/GuBlxkP9neBYV10ZIIjwDMu0t6u0ass7wnFqmuHKEG6XAznCs28wPPNRo53h35iVDD9uo9tjQnwcFFLhWC6W5YAa9JF/bg1ke3EvcxXwmaBHVYIHuHIPO&#43;&#43;5W4tEkwgPjyVgRhN33PBg1aXwV5sOKPET7FhXbMfH&#43;BLCcFfUrbhya&#43;M75jO2H7VUHgx8EJ5XbYKgvwF8ZqXfg1tuB0lmYrg&#43;AFfr2hj4M&#43;Mj4WiPc&#43;M3R/VXGziK34738TWmuj/&#43;jTBUe2&#43;E62NWmN9Mdyp&#43;jzdrjfsYObIUwlm/VcBn3K7GVb78gM1UvMuKHQE3CI6bwbl/kgvWZsKxwxrT5Hh2By7cVsTdJePguPWOdsqH4Md1R1fAFZlx3YArbVA/wl1tgt1w3P8Ljtuc&#43;HEYbuXjKR5jkUbD1HjMePFQAcyGSecp5kkr076UZUM5wxtvqK4Ry&#43;JQlqOScKILvpMb2JZvHGrQbdZUaXXrNcahBisfvE/cOvmnwcQ9t2p/2/soG7fwVRF&#43;v4qy98eDE1gPcAfBLVYB4Mf9rdfCsQOxbfgBoGm4ch8s2zOaWJeUFm6Cox2RJ5u8iLCUBKrIBChudYPxyOhoPFhjOq73ISxNOOr05VfNl9jeDMd2ZnlaIzzbdTAcw78Axw5HnuBnFFiGWxEXtrgYcRHwyVME9fPxvMh8zm2WVM9JY/D8Y/M546FEQnsoG4DAtwbx0P49CuG4nuhAIJoy2ObnIu/HIN8/4pqK3x1xf7MqgFmeWebvGjtZLAXl8he25U2I5y68xx07ah8&#43;36vaVsi&#43;ijDc30wNEt/&#43;MAa2/nDcTkjT2mA4VfdGEmQeSjsUEY&#43;3JEpJjCBo3ThteCM8C/gunFUvb4Pf/DAMT6C91RJPXbdz4UnA4ajKwwoqF6bVQoi3Ix5z2xfDkrjPlsxppAvHb1fcgHBkVKpbJO7dJMCQCDw0tpOeRDh2vM/h&#43;pvPCGCsB&#43;7FpeMX4fgdYKr62LpgHAfUxUxLvUP1jaP&#43;eXC0MaSa94yyyIx3Cq4Uz0ncjsPGOsp03HzOb0zUcx0SPjEULDGWskQw5RVGkkfkvigZg07Ex79ny5LzK09g5kRF7acembkA&#43;PFEl4r1a2XhQILfB9LugdtxYnO&#43;bHppkqEWc50fF07bqw4eUe/WeT3Z4svDCGoQykpwq0GoBzI4QYykOkN73N8Cx4849cO70ZLVSPhRtKU9iLzI8PyqG0d9Ah15tTku000/PmJ70vZ4Lhz5lUfPE8wYDwdxkhfuRPOeF0pe5D/6s&#43;04sFVuk6kk8u00xHWYyS8UClRc1gWQ5BX1nJN3zB&#43;lox/gKLUS8DhgMhz7BV0bhOGnGfaKZmPJ8169RR5ZHn4SlEd1fWDWEctCgYMAZhD8yCNt4FinYDbjRO7TTIA0tCjWJeKhOst92j&#43;bV/IGB6KdEt6hNEnBhWlScGPd8vs33A&#43;dANfIykMEAAKFAr0PcX&#43;/GTuNyFYGYMY5zfcWHBntWziiLJmJiM7R&#43;haE&#43;QQJ0G9XxDAsPMXcPnjvckoFuK9NveZIokBvgJl2Kq7T4TrDXYj3Kb39B472BBKBWwGf2thMsZkj0SXw62&#43;GexjX&#43;&#43;HIXE/BcXQ/DI5MzviVWqSYkfnmSMIRnpVL4mZWAiBHfzb4XKTB&#43;BXoEQgomXDEus9MrxmulF45iNRNACOelpJ10YXiatTIOG2l68fvSKNBA7AtbTEOJsjGSSv4jF7VSSu7jBDglyqlK5biINNLpOu378phLz4mKcehOFgxGn9wO2l6ypmy7XNqLKm7ikz5G50ZRHWnauYW9UBQoQTEdmXnJtNzkFmEtlgBf9aBAj3uwb4OrgiOIMn2OByObXR1VEYY71Vw78HxcAHWI/NwD&#43;Lkx42oHj0DR0BkhxgCt8CMbyquVJvoT&#43;ndajskz6&#43;F48DJjsn8Kn/yPStlJBz55SU4SmochCnRfQmnDlRgv7ACljUN8gGJkh5Bj&#43;E40LKjs599h0t/OA7qVA2LzPD/1AuFCh41xklJlrO7OehwsKL9TRE1HJaFmEOAIv0CRwFBkRrgWCf8HO1XiOsIOPb7Ari6zG80VhN82X85WPXAPQepJDj2TwpYBhH4yDwkSj1DkJDRcHiBoyIzmmrJFNUZRkKx8wqEXWuGvR5XSoJkJgJgfYAvDe/fjXSovhJUOFpPxrWG3QfPOAvITOfjHaVSMJxSxdnZ&#43;FFonoDLEZwFp6TG&#43;DmC9jLL8L55ZWWfBcclNWQygxCWFavIKtGqZ48iPJlVhVcDAxuDnZaz1IZdCnGxTIPNNKrqIyoN1v8uiR8Fan3rDXLwExRkwA8ufA0DoOffhENIB2BLWkkxgIw4UF0w4MeJDAkOUqIOzKWN7y/icVbpUjj/B1lyxuXS5Zu3JWvoeQBQfGAc2&#43;N4LP3S86&#43;VsncxgEM9rgexA5NYftWx&#43;bsNHAfLaLoXDziKDzM9yFPXmIDFR5wEYRuyM/F7HByQrAcU8HTil813OdCwcibCEVT74vdUXNnGpNfgOAiyTRfBccBlOw5AOEruCqwYltoEv4xWpe0gjCobK5gnKhuHFOA5&#43;ZLAR6J0ubuUgxc4EJIPadRnnOxDivdYlyrt3Y37bwmP/FLLagVH0KeUxjqidsYPe7ENkwhElKxNSY5lPNIsF/l/A56vqyWzVoBjPdOEwLqhcKMG0arXECcHCdr983F/Oe6nw3HQIFG1PhnP&#43;RF4o62ZMG0MpAXqIX/gvggBf8UtxXPVo5SEw/f4xTAyGYkNxEyReuK5De/vSjynTkYiaLLSaKd5EI6qSzVCXN8gTkpIVHsoOdFeRklPxcG0lPpBCeAe&#43;iMs1RoypjpehH4s2zKzbPzmKkd9qic0hFoXrnGktxIrjFKwlaxhaBc0QM9Mg1Lh74ifFU77Ahub&#43;Vb1xGDRaURFz0MHysSd3lwOevAO8f25QRadfqmxZa3zB6/hu7nNjJNXfEWbsXi5cjDkshXu5AhhTEhud1Dl0pTEBGxfyxRf/gax6x7jQFIeTMpm5Xc1dBz6SCqaOVeWXnq1xDdvI0fiaKv2j90tS6d&#43;KWHTv0bmqj9Qtiiqd6z3jaY3BygORmwjtlc787lagsA6IfF4JUppVqL0TOBLhWP7V9l1cM/OFR1W/SYI0YaoeIKaCXlCkepUvHaCW23x4wGx0SYexcscaCkgKCqsJc6obO38J9JZCt5gn7oIV2pdlE4JxIqY7q76Ub3T20cBaUb6GmX5yBo/yvMUHCXh5&#43;DuwD0Hf4I725sSOm1v5IVe8LPWaTHimo3nxBijndivEGY8bimkUACiVMkj&#43;E/FlW3M&#43;JjWGDxjHfJjV7T3VxGeUwAaDPc2HzJyNaJYR1P1QvQzK9AQCKyoTDWCGaLNipmxivbWPKh7o0GRQYqyzAxVEaqr0UzHEeIaPCfSK0YmIHP2pgscAdBKFJvJ5MwbpVAF1ouQFlVRNeJ8gls1SrNBfoJjx1LqaXSeiSxK7a2tPNbGYxrseJ/BUfIjbYZj&#43;uywLGtdIntV/LqU2bg2T3O7peDz72Tb0umG37apn0vru0ZIj6VfS&#43;kvi3G46DK4pVK2ZIXsWLlcmvY7Szq&#43;OV60uDgAZAuE&#43;0qW4pOTpUt/leTDu0niEYdJ0lGdJPGojvj2Rmdj6cuW19&#43;X4j8XSwndvIWSfmIfcSWlibZ9fX3ySjWN6h7pFDhKVmzfVbhwUGGd0OQwLaryVNy1DQJVAwne4SBrDRMdPvq31Q63zKx/lTQlUoIY06Zqpfia/mynnRF52gpE1nqJBij&#43;riu/rA9KnTTjkAiilErJh33hKMEcCDQTmYwesJjvJ&#43;H4FT0O/jRl0KRAUCI&#43;8DOxnBjigDgVTtlCWZ9KC3oT91VYgPCFCE&#43;&#43;qsA9JzYp3VPaJHF5DAdJ1inbklgRTcQYDp4GMRGK7bRnceSLJnZekmpgVUAyDtfH0I5hkCn9UbSkuLkr0ItO52Y8oFrD94ncigKIl2L/Y3BkZDIFvxZvSBPwI8hVAz74Ud1dgueU4kbCqcoxpD2VXVwJegQyqqdsPMZ3AeOPzpz5m4xcFwBYOxpf4ewgQY91dQ7S&#43;NhMox&#43;uF&#43;0kjVoep4R969bjhJUiaXz2aZL55mDjwIKmQwYjbER8GzZKyjHdDacoVIaJCbfHUHFX3fWwcXhp67tH4FOSb2MmWBd7nBKA&#43;UZEyv9YI5727aT5dZdK0bwfxdOyraQe1xPf2V0hweJt3EJeH6mD6iPtcyR&#43;EJ4zu5R6rcSBTZGqS0pb1Cpa4p1MvMOOoUhpIwQpApJVWibIWhm8q&#43;U9hl1j&#43;f0G4mVHrCJTGuEp0Otxb31XaTFRWTd&#43;Ms&#43;7GgSUPyvZasqI5muGu8tMhPw3EHkxtB3kh53&#43;gKBa2tjIN&#43;tVFQD31AZq2LLxnFL/57UVFH411F8rb6g&#43;G/0untc6cOE5NY8qfmTDUHIi8FF0/LcSEXF/K55Rd7cSgWYkHI1FVeoDwlJkZcFoWyNIeXen1ZAmDZIc/SjGWokjPg1MNGCRODmhQI&#43;Apmx30SoB80ngo3qpSNn3&#43;FtJevySmwF6JhH4FNWns9dVTFV3bNxPLQF3A/Qojif9XFqaL6tuvE8Oe&#43;NZfFHtg6qo/vj3g7L2sXEAqoPEc9hBktilgyHBpR7bUxwtk2T9Uy/Jb4/cg57KCYs2WLR8Bk5gXi3Fc&#43;YZEmLZ4t&#43;k/LdVUrF5vRz27CPS4obL5ZiFM4z4qf6uGnEfDnrEnl5JNaS3ugj1OMciuVPV5ScJaEagdM62uhSuvyUOBRAEzEvgCBSccactj0BHGzNHeBI/osPv9FpnSYcQXOHHAaUtnJXnZiE8Tzymbec4uJtxz3b&#43;BY4mlafgKHVzyQwHd6tkWXdBd&#43;2rjPPM642In4BLEwr7iyJKggRYNQLxJGcFem3wfIAZ8EBQdY2sopzEEPI2&#43;yRtfRx43ka5qNJWI4Ql7lwJNxiOvLEUjsfrU&#43;KtRr1zcrvEa7aLcUpVLxw/mqhFtDxsXPqiQi94YbZ3ZI35gL45uT1cmu0q3RbpjO9qFYVt2rRf9D9eKqp&#43;0roxInFmitIJGeIRU&#43;pho1hBw1CHkbEf4J&#43;L22w4ThxQOqIKyJGZImYR3KvRmbf8to6W1tGQcU9AfIxXqUtkHDoam6kukUEvRRjmhWoBQYoMRWJFW&#43;OjdGftCIsQP9UdRfNw0wOuFeKj7WEhXE84Sh6KVCdTpgBrp1NhrFJetCTARmTHTYVjvfE3wVgxNeOwzjZYkv7rdob34kXHeXMnBydNuXDRn5sk4/wzRXM6JH/aF5L/6RcApUTjg&#43;Hl69dI/lefGacpp3XoLT1//QY7OdoAOJONwwjcrSuFpZ97nyNl21YatkCbYQ90IQ63rBhxrxTPWiBpA/oYi5rz35gicYuWSlhLyp2ZczHBqz50FQIR9GiXo63qwaiX2G7b4diWiqf4QfFX8PsKOIIRJX9K4kq6o&#43;RA/iRF1zeBj/zBtFT7P4W2Jr&#43;QCKIEPMZFbYFSBPOn6p3fqeA3Payqbm3trPzJZ9Z2tuZHpU9VnqodiQb5m&#43;D4ntVs5EG6tFuRD8lzg3H/A65FcFQJVVypuP&#43;nT25QS3sR7nw4anosE80&#43;xASWi32AE6GGIIHfxBmagKiikK&#43;IHxzkLqfwowSvDpiNbaS1e6mJ5rhsu4R8YS2yEKrHFptNb54hjrG6ln4xQPHE2d5s1plBfb25tzTWHGO342hejGQLsdy1RWPRxh&#43;jtb&#43;iJCf3FIStMkdR1C9EgifjvQlmZpXYT0N&#43;SzhmnMyqiDMmZDYiNiU8RQQQznhVibgWP3XLilEZrVKTLeGG456iLxmNKqIN8XF9zjDcE1CpOlJyIFGKYloEQMZLEKRIrSYvaAhVZXk9Ki/3m3GRyY433VpcR8NxsoUMrewB7KxFcLQ3REuBHHHoR4pW7znSUw0fDEcwp2PFE5AJEOx8VvUnKot//UzRCy8v0tL9tpk/XOqfOYNHlAHgcFKfLUlC&#43;BFGdjmhQXLi&#43;xk7li&#43;Tgk&#43;/kcaDT5Hev8wRzeMWzyHtsE7vLeOIK57oUvXNXaOwmOLQcR7aO&#43;9K&#43;TvvGIUMiCtUoSXk&#43;nWN9VEvMtUJfmb0RrxAPqFtj0DCtpwLx7jYJpR&#43;qlRavMcV&#43;hyYWC98h52JdcUOwoXGG8wMVOCqQJhSWx84tj&#43;BgvFxEX3VJAbu&#43;WlLSnxsV7YzpXC2E/PyCPynmvGyHVW8hkYRRZRe6E9AtrYzeVi9Z0h61CCQ5kjcUmMiD7FhaE9mf&#43;IkF003qj8Nxf0LcAQ/OtqYyedr4SgFkwgUVvW/Rub28wNKr8wj6/hJlN/ogyTUA7W/2&#43;Feg1OTUdQMu8Edj7DTzXCUfBmWgtdyPJ92HpQOeC4uEv16v16Ya5XuIAgMaSeut/7UQuy/hkQJ0DutuTjH5kv4eY&#43;&#43;/dZPvCPJK9IvJ7dvomb/xmmX9/AZv7746LLRh42RBQlxYoJrb7rgSrWSM2xr8Judk65qNo1AhN&#43;U9h7H9RA4NuwmPP&#43;Dce2CVsK/PRz7riHaWwlx0D53qMoXrgQd5o9qE6UlAgkriVPgtA2xcu8146B6ZKVB&#43;MGRlgU14lGEd8mknG09HNfGcGREqtERPKN6xvyxs5KuhmMZqQ6pZyoqhn3ZTKOqwemJuAx1DfGxjghw9Of2HBp1&#43;R6l6nrZQs1GHHZizpuPRDT9aOzZOBKrlTtjqcqhKFzLRCxbdiDLOKdWgjiUIBBxyrIh10v7J&#43;6TJhecAZtgSNY9OUFW3/WouGwJcHYDjfiBF555ViZ6GGuf19tsySuCEVmMuBbZdH3&#43;NzmXrrDWW33vUUaW7xmUszWuqSw7nq0136f9NXogYn09hfDj4MfBllLOVjwj0FQRftNG09HyiN&#43;dJcAQKLnUqcZgimeL4UfJIx1XunI848BtjZfgZY23WlERnpIbXfTz2bW9h/DckkdNiu3uw28Fpuzw1nQpmXJJDU0vBERrmccwIPyibcfR2divv802smox1vwoO6sxwKMsnLThAMRlS9NVQNwTpPjNbApZXNb2ERiC/XZcbYUDc7TAt9sEfaFqQEDgx/IkuObbnOzrrO/M8GZ/f5x34rUtInEvz3C06w8/CkQ1vh&#43;6MKphyvGbrgYhswQTjpz1JrxD8KBou1OyjhhReaGqQDG6GpkgVlv&#43;WJkG6u&#43;M8G4NFQ7PquXPbNhqHVDFB7&#43;d1o8lDMGerorwnlWCrnf9feO9mLNgdLSLYdX2m3GFEmrt16RDhYSPxJI9AKKtA6Zy27hKKuI3Xn2LbL0Z/QeTHMGKbehZCRLQnOUBiawNRiK/4iuVixyiLXbrsjxNHH9O9uLMs71IKOefiI6uXsSBBwFrGLV30YYcxJRdra62Zp03qN7rlfmoQCZvKJW7zigswFgjnNlnGpKF/fIOQIuaFyVxqr4Q3Iz2pDZI6mdeKQHXRh/gISVESpBVbdo3582DbFrwXdiqKag1TRdHk40SGDPnvssMKbJ3zoQMt&#43;bp6JMItawahO2dn5ZANEA36A/PmsC3X2oqlmiDawBAxcFAAeuHKqITc3JbRhyOQ3yhxM7lZcVdwTDAuKSf0fZL7KHIym&#43;82bWpcw3OR&#43;zFWA0A8GjToxnnNLM2KH1TbYd2WbUuUtkrdzaZpOyg1ez/2EBZgROa52MEd&#43;F7HFnFNv1ogN/p/XLefBc28F&#43;gBNqpPoGsdtSqRomXeHykkmQAp0HVEog1339HDQDYaPuk&#43;&#43;a/o0SxUvyTawCgx0mpt&#43;CoLdHWR/v7QgBeNBApDZEzv5Tuoomq7ma4qvV7DIBJCZomaHIyCJMajWyabV3EHnoaP/sOkNXbpku79bBV8/0aJokKTe/VGtYTaEU/qThiwPdP5qhY3mI18A&#43;vAYBeG2TxDQIZgI6rPOqir&#43;BJDeV5vEdgVDZA2v84&#43;02pcTjV&#43;37e3AuSbdptxWF95PfebM54V5FPKsIJ4qF5mvMRFCn1vt6J3hYS9/Lx3tybv8vJ5sSXAsnWyZr9hTwJrfLp9qo1gzHg&#43;4czVix7sRr4m2qAE3rRS7LqkzRn4jkB0xTgRSnOujRIvf8hwOwFOG5IGIyHtM2txj1t1Zy958x7Dziu5ePqEs5I7ghFpGNTzTGr/&#43;jcBeGI/IgNlj6otK2cmucsfDDB5ZcwpUuDvs&#43;57JX&#43;3td7YBPnkwg/BOFnojBN4jTbJTD1FPh07ayfKk1DBsWArz5NGwsTq4H//hrgyo2GTG4V4T1OVnCjgVpXa60tgqlaqM3Z&#43;&#43;Xmyg3OxnNpGicyYL&#43;TM&#43;H30V9Alv1J25wJzdtpCZdhAg5LliLZOG4Dn9CSdXDj83TfKz95r6w2OTk9Z&#43;g1/bwTP8bK1Fs1iVxLwAOAPrxWLxu73HtttYmt/wfWiDFxg4m9LgAAAABJRU5ErkJggg==" alt="Gobierno de Navarra · Agenda 2030"></div>
+    <div id="credLogin"></div>
+    <small>SM Sistemas Medioambientales · Diseño y desarrollo tecnológico ZUBI</small>
+  </div>
+  <div class="der" id="loginForm">
+    <h2>Iniciar sesión</h2>
+    <p>Acceso reservado a personas autorizadas.</p>
+    <label for="email">Correo electrónico</label><input id="email" type="email" placeholder="nombre@entidad.es" autocomplete="username">
+    <label for="pin">PIN de acceso</label><input id="pin" type="password" placeholder="••••••" autocomplete="current-password" onkeydown="if (event.key === 'Enter') entrar()">
+    <button class="btn" onclick="entrar()">Iniciar sesión</button>
+    <button class="btn sec" style="margin-top:14px;width:auto" onclick="verRecuperar(true)">¿Has olvidado tu PIN?</button>
+    <p id="msgLogin" class="err"></p>
+    <p class="nota">Acceso mediante cuenta autorizada: correo y PIN que facilita la administración de la herramienta.</p>
+  </div>
+  <div class="der oculto" id="recuperar">
+    <h2>Recuperar acceso</h2>
+    <p>Pide un PIN nuevo. La administración lo revisa y te contacta.</p>
+    <label for="recCorreo">Correo de la cuenta</label><input id="recCorreo" type="email" placeholder="nombre@entidad.es">
+    <label for="recNombre">Nombre</label><input id="recNombre" placeholder="Nombre y apellidos">
+    <button class="btn" onclick="pedirRecuperar()">Solicitar recuperación</button>
+    <button class="btn sec" style="margin-top:14px;width:auto" onclick="verRecuperar(false)">Volver al acceso</button>
+    <p id="msgRec" class="nota"></p>
+  </div>
+</section>
+
+<div id="app" class="oculto">
+  <nav id="menu">
+    <div class="marca">Alianza Navarra 2030<br>Espacio de trabajo</div>
+    <button data-v="panel">Panel general</button>
+    <button data-v="objetivos">Objetivos</button>
+    <button data-v="planificacion">Planificación</button>
+    <button data-v="actuaciones">Actuaciones</button>
+    <button data-v="entidades">Entidades y participación</button>
+    <button data-v="indicadores">Indicadores</button>
+    <button data-v="evaluacion">Evaluación</button>
+    <button data-v="informes">Informes y descargas</button>
+    <button data-v="administracion" data-rol="admin">Administración</button>
+    <button data-v="soporte">Soporte y contacto</button>
+    <div class="pie">SM · ZUBI / Soporte técnico<div id="credMenu"></div></div>
+    <button class="salir" onclick="salir()">Cerrar sesión</button>
+  </nav>
+  <script>
+    const LOGO_SM = '', LOGO_ZUBI = '';
+    function creditos(clase) {
+      return '<div class="creditos ' + (clase || '') + '">' + [[LOGO_SM, 'SM Sistemas Medioambientales'], [LOGO_ZUBI, 'ZUBI Asesoría y Consultoría']]
+        .map(x => x[0] ? '<img src="' + x[0] + '" alt="' + x[1] + '">' : '<span>' + x[1] + '</span>').join('') + '</div>';
+    }
+    document.getElementById('credLogin').innerHTML = creditos();
+    document.getElementById('credMenu').innerHTML = creditos('mini');
+  </script>
+  <main>
+    <div class="cabeza">
+      <div><h1 id="titulo"></h1><p id="subtitulo"></p></div>
+      <div class="acciones"><button class="btn sec" onclick="ir('notificaciones')" id="bAvisos">Avisos</button><button class="btn sec" id="bYo" onclick="ir('perfil')"></button></div>
+    </div>
+    <div id="vista"></div>
+    <div class="pie-validar"><span class="nota" id="notaPie"></span><button class="btn sec" id="bValidar" onclick="ir('validacion')">Validar propuesta</button></div>
+  </main>
+</div>
+<div id="msg"></div>
+<script>
+
+
+
+
+
+let TOKEN = sessionStorage.getItem('an_token') || '', CAT = null, YO = {}, ACTUAL = '', ARG = null, TAB = {}, CACHE = {};
+const NIVEL = { consulta: 1, edicion: 2, validacion: 3, admin: 4 };
+const puede = r => (NIVEL[YO.rol] || 0) >= NIVEL[r];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const hoy = () => new Date().toISOString().slice(0, 10);
+const fmt = d => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d || '')); return m ? m[3] + '/' + m[2] + '/' + m[1] : esc(d || '—'); };
+const lista = n => (CAT && CAT.listas[n]) || [];
+const ref = t => (CAT && CAT.ref[t]) || [];
+const nombreDe = (t, id) => { const r = ref(t).find(o => String(o.id) === String(id)); return r ? r.txt : (id || ''); };
+
+ 
+ 
+const LECTURAS = new Set(['arranque', 'catalogo', 'listar', 'panel', 'pendientesValidacion', 'resumen', 'notificaciones', 'objetivos', 'indicadores',
+  'matrizEvaluacion', 'entidadesResumen', 'actuaciones', 'fichaEntidad', 'usuarios', 'conformidad']);
+const MEMO = new Map();
+function api(fn, ...args) {
+  if (!LECTURAS.has(fn)) { MEMO.clear(); return apiServidor(fn, ...args).finally(() => MEMO.clear()); }
+  const k = fn + JSON.stringify(args), m = MEMO.get(k);
+  if (!m || Date.now() - m.t > 120000) {
+    const p = apiServidor(fn, ...args); MEMO.set(k, { t: Date.now(), p });
+    p.catch(() => { if (MEMO.get(k) && MEMO.get(k).p === p) MEMO.delete(k); });
+  }
+  return MEMO.get(k).p.then(r => JSON.parse(JSON.stringify(r)));   
+}
+function apiServidor(fn, ...args) {
+  if (window.AN_API) return fetch(window.AN_API, { method: 'POST', body: JSON.stringify({ fn, args }), credentials: 'omit' })
+    .then(r => r.json()).then(o => { if (!o.ok) throw new Error(o.error); return o.r; });
+  return new Promise((ok, ko) => google.script.run.withSuccessHandler(o => ok(JSON.parse(o))).withFailureHandler(ko).apiLocal(fn, args));
+}
+function aviso(t, error) { $('msg').innerHTML = '<div class="' + (error ? 'e' : '') + '">' + esc(t) + '</div>'; clearTimeout(aviso.t); aviso.t = setTimeout(() => $('msg').innerHTML = '', error ? 9000 : 4500); }
+function fallo(e) {
+  const m = String((e && e.message) || e);
+  if (m.indexOf('SESION_CADUCADA') > -1) { sessionStorage.removeItem('an_token'); location.reload(); return; }
+  aviso(m, true);
+}
+
+
+function entrar() {
+  $('msgLogin').textContent = 'Entrando…';
+  api('entrar', $('email').value, $('pin').value).then(r => { TOKEN = r.token; sessionStorage.setItem('an_token', TOKEN); iniciar(); })
+    .catch(e => $('msgLogin').textContent = e.message || e);
+}
+function verRecuperar(si) { $('loginForm').classList.toggle('oculto', si); $('recuperar').classList.toggle('oculto', !si); }
+function pedirRecuperar() {
+  api('enviarSoporte', '', { 'Correo': $('recCorreo').value, 'Nombre': $('recNombre').value, 'Apartado': 'Recuperar acceso', 'Descripción': 'Solicitud de PIN nuevo desde la pantalla de acceso' })
+    .then(() => $('msgRec').textContent = 'Solicitud enviada. La administración te dará un PIN nuevo.').catch(e => $('msgRec').textContent = e.message || e);
+}
+function salir() { api('salir', TOKEN).finally(() => { sessionStorage.removeItem('an_token'); location.reload(); }); }
+async function iniciar() {
+  try {
+    const a = await api('arranque', TOKEN, FILTRO), c = a.cat, s = a.yo;   
+    CAT = c; YO = s;
+    MEMO.set('resumen' + JSON.stringify([TOKEN, FILTRO]), { t: Date.now(), p: Promise.resolve(a.resumen) });
+    MEMO.set('notificaciones' + JSON.stringify([TOKEN]), { t: Date.now(), p: Promise.resolve(a.avisos) });
+    $('login').classList.add('oculto'); $('app').classList.remove('oculto');
+    $('bYo').textContent = s.nombre || s.email;
+    document.querySelectorAll('#menu [data-rol]').forEach(b => { if (!puede(b.dataset.rol)) b.remove(); });
+    document.querySelectorAll('#menu button[data-v]').forEach(b => b.onclick = () => ir(b.dataset.v));
+    $('bValidar').classList.toggle('oculto', !puede('validacion'));
+    contarAvisos();
+    ir('panel');
+  } catch (e) { sessionStorage.removeItem('an_token'); TOKEN = ''; $('msgLogin').textContent = ''; fallo(e); }
+}
+function contarAvisos() { api('notificaciones', TOKEN).then(n => { $('bAvisos').textContent = 'Avisos • ' + n.total; }).catch(() => {}); }
+async function recargarCatalogo() { CAT = await api('catalogo', TOKEN); }
+
+
+ 
+async function ir(v, arg) {
+  const def = VISTAS[v];
+  if (!def) return;
+  ACTUAL = v; ARG = arg === undefined ? null : arg;
+  document.querySelectorAll('#menu button[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === (def.menu || v)));
+  $('titulo').textContent = def.t; $('subtitulo').textContent = def.s || '';
+  $('notaPie').textContent = def.nota || '';
+  $('vista').innerHTML = '<p class="nota">Cargando…</p>';
+  window.scrollTo(0, 0);
+  try { await def.pinta(arg); } catch (e) { $('vista').innerHTML = ''; fallo(e); }
+}
+ 
+function pestanas(lista, vista) {
+  if (!TAB[vista] || !lista.some(p => p[0] === TAB[vista])) TAB[vista] = lista[0][0];
+  return '<div class="tabs">' + lista.map(p => '<button class="' + (p[0] === TAB[vista] ? 'on' : '') + '" onclick="TAB[\'' + vista + '\']=\'' + p[0] + '\';ir(\'' + vista + '\')">' + esc(p[1]) + '</button>').join('') + '</div>';
+}
+
+
+function tarjetas(arr) { return '<div class="tarjetas">' + arr.map(t => '<div class="tarjeta"><span>' + esc(t.t) + '</span><b>' + esc(t.v) + '</b><small>' + esc(t.s || '') + '</small></div>').join('') + '</div>'; }
+ 
+function tabla(cab, filas, op) {
+  op = op || {};
+  if (!filas.length) return '<div class="caja pad nota">' + esc(op.vacio || 'Todavía no hay registros.') + '</div>';
+  return '<div class="caja"' + (op.alto ? ' style="max-height:' + op.alto + 'px"' : '') + '><table><tr>' + cab.map(c => '<th>' + esc(c) + '</th>').join('') + '</tr>' +
+    filas.map((f, i) => '<tr' + (op.clic ? ' class="clic" onclick="' + op.clic(i) + '"' : '') + '>' + f.map(c => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</table></div>';
+}
+function chipEstado(e) {
+  const k = { 'Realizada': 'ok', 'Activa': 'ok', 'Activo': 'ok', 'Entregado': 'ok', 'Ejecutado': 'ok', 'Implementada': 'ok', 'Incorporada': 'ok', 'Validado SM': 'ok', 'Conforme': 'ok', 'Generado': 'ok',
+    'Pendiente': 'pend', 'En curso': 'pend', 'En ejecución': 'pend', 'Planificado': 'pend', 'Aplazada': 'pend', 'Pendiente SM': 'pend', 'Propuesta ZUBI': 'pend', 'Propuesta': 'pend',
+    'Baja': 'mal', 'Cancelada': 'mal', 'No ejecutado': 'mal', 'Descartada': 'mal', 'Rechazado SM': 'mal', 'Vencido': 'mal' }[e] || 'sin';
+  return '<span class="chip ' + k + '">' + esc(e || '—') + '</span>';
+}
+
+
+function formulario(id, campos, val, botones) {
+  val = val || {};
+  const campo = f => {
+    const v = f.v !== undefined ? f.v : (val[f.c] ?? '');
+    const cls = f.ancho ? ' class="ancho"' : f.doble ? ' class="doble"' : '';
+    const et = esc(f.l || f.c) + (f.req ? ' *' : '');
+    const comun = ' name="' + esc(f.c) + '"' + (f.req ? ' required' : '') + (f.ro ? ' readonly' : '') + (f.ph ? ' placeholder="' + esc(f.ph) + '"' : '') + (f.on ? ' onchange="' + f.on + '"' : '');
+    if (f.t === 'select') {
+      const ops = (f.o || []).map(o => Array.isArray(o) ? o : [o, o]);
+      return '<label' + cls + '>' + et + '<select' + comun + '><option value="">' + esc(f.vacio || 'Seleccionar') + '</option>' +
+        ops.map(o => '<option value="' + esc(o[0]) + '"' + (String(v) === String(o[0]) ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join('') + '</select></label>';
+    }
+    if (f.t === 'area') return '<label' + cls + '>' + et + '<textarea' + comun + '>' + esc(v) + '</textarea></label>';
+    if (f.t === 'file') return '<label' + cls + '>' + et + '<input type="file" name="' + esc(f.c) + '"></label>';
+    if (f.t === 'info') return '<label' + cls + '>' + et + '<input value="' + esc(v) + '" readonly></label>';
+    return '<label' + cls + '>' + et + '<input type="' + (f.t || 'text') + '"' + comun + ' value="' + esc(v) + '"' + (f.t === 'number' ? ' min="0" step="any"' : '') + '></label>';
+  };
+  return '<form id="' + id + '" class="form caja pad" onsubmit="return false">' + campos.map(campo).join('') +
+    '<div class="botones">' + (botones || '') + '</div></form>';
+}
+function leerForm(id) {
+  const o = {};
+  new FormData($(id)).forEach((v, k) => { if (!(v instanceof File)) o[k] = typeof v === 'string' ? v.trim() : v; });
+  return o;
+}
+function validarForm(id) { const f = $(id); if (!f.reportValidity()) throw new Error('Completa los campos obligatorios (*).'); return leerForm(id); }
+const opsRef = t => ref(t).map(o => [o.id, o.txt ? o.id + ' · ' + o.txt : o.id]);
+const opsEjes = () => ref('EJES').map(o => [o.id, o.txt]);
+function leerArchivo(f) { return new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = ko; r.readAsDataURL(f); }); }
+function descargarB64(f, mime) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([Uint8Array.from(atob(f.b64), c => c.charCodeAt(0))], { type: mime }));
+  a.download = f.nombre; document.body.appendChild(a); a.click(); a.remove();
+}
+function descargarCsv(nombre, cab, filas) {
+  const csv = [cab].concat(filas).map(f => f.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(';')).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' }));
+  a.download = nombre + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+}
+async function conBoton(btn, fn) { const t = btn.textContent; btn.disabled = true; btn.textContent = 'Guardando…'; try { await fn(); } catch (e) { fallo(e); } finally { btn.disabled = false; btn.textContent = t; } }
+
+ 
+const FILTRO = { anio: String(new Date().getFullYear()), periodo: '', eje: '', objetivo: '', responsable: '', estado: '' };
+function filtros(que, recarga) {
+  const sel = (k, ops, vacio) => '<select onchange="FILTRO.' + k + '=this.value;' + recarga + '"><option value="">' + vacio + '</option>' +
+    ops.map(o => '<option value="' + esc(o[0]) + '"' + (FILTRO[k] === String(o[0]) ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join('') + '</select>';
+  const p = [];
+  if (que.indexOf('anio') > -1) p.push(sel('anio', [['2025', 'Año 2025'], ['2026', 'Año 2026'], ['2027', 'Año 2027']], 'Todo el servicio'));
+  if (que.indexOf('periodo') > -1) p.push(sel('periodo', [['T1', '1.er trimestre'], ['T2', '2.º trimestre'], ['T3', '3.er trimestre'], ['T4', '4.º trimestre'], ['S1', '1.er semestre'], ['S2', '2.º semestre']], 'Año completo'));
+  if (que.indexOf('eje') > -1) p.push(sel('eje', opsEjes(), 'Todos los ejes'));
+  if (que.indexOf('objetivo') > -1) p.push(sel('objetivo', ref('OBJ_ESPECIFICOS').map(o => [o.id, o.id + ' · ' + String(o.txt).slice(0, 50)]), 'Todos los objetivos'));
+  if (que.indexOf('responsable') > -1) p.push(sel('responsable', opsResp(), 'Todos los responsables'));
+  if (que.indexOf('estado') > -1) p.push(sel('estado', lista('Estados actuación').map(e => [e, e]), 'Todos los estados'));
+  return '<div class="filtros">' + p.join('') + '</div>';
+}
+
+
+
+
+const opsResp = () => { const s = new Set(['Equipo técnico', 'Coordinación técnica', 'Coordinación']); ref('RESPONSABLES').forEach(o => o.txt && s.add(o.txt)); return [...s].map(x => [x, x]); };
+const opsObjetivos = eje => ref('OBJ_ESPECIFICOS').filter(o => !eje || (CACHE.oePorEje && CACHE.oePorEje[o.id] === eje)).map(o => [o.id, o.id + ' · ' + String(o.txt).slice(0, 70)]);
+
+
+const irA = idSec => "var s=document.getElementById('" + idSec + "');if(s)s.scrollIntoView({behavior:'smooth'})";
+const verOE = (id, tab) => "TAB.fichaOE='" + (tab || 'seguimiento') + "';ir('fichaOE','" + esc(id) + "')";
+function resumenOS(o, s) {
+  const hijos = s.especificos.map(i => o.oe.find(x => x.id === i)).filter(Boolean), pri = (hijos[0] || {}).id || '';
+  const metas = {}; hijos.forEach(x => x.indicadores.forEach(i => { if (i.meta) metas[i.id] = 1; }));
+  const nEvi = hijos.reduce((n, x) => n + x.evidencias.length, 0), revs = [].concat(...hijos.map(x => x.revisiones));
+  const filas = hijos.map(x => ['<a class="enl" onclick="' + verOE(x.id) + '"><b>' + esc(x.id) + '</b> ' + esc(String(x.texto).slice(0, 95)) + '</a>',
+    x.avance.previstas ? x.avance.realizadas + ' / ' + x.avance.previstas + ' actuaciones' : x.avance.indicadores + ' indicadores activos',
+    x.avance.pctActs != null ? x.avance.pctActs + ' % ejecución' : '<a class="enl" onclick="' + verOE(x.id) + '">Consultar</a>']);
+  filas.push(['<b>Resultados esperados</b>', Object.keys(metas).length + ' metas · ' + nEvi + ' evidencias', pri ? '<a class="enl" onclick="' + verOE(pri) + '">Consultar</a>' : '—']);
+  filas.push(['<b>Evaluación estratégica</b>', revs.length ? revs.length + ' revisiones' : 'Pendiente de revisión', revs.length ? chipEstado(revs[revs.length - 1].estado) : (pri ? '<a class="enl" onclick="' + verOE(pri, 'evaluacion') + '">Consultar</a>' : '—')]);
+  return tabla(['Objetivos y resultados vinculados', 'Seguimiento', 'Estado'], filas) +
+    '<div class="fila">' + (pri ? '<button class="btn" onclick="' + verOE(pri) + '">Abrir objetivo específico</button>' : '') +
+    '<button class="btn sec" onclick="TAB.objetivos=\'estructura\';ir(\'objetivos\')">Volver a objetivos</button>' +
+    (pri ? '<button class="btn sec" onclick="' + verOE(pri, 'evaluacion') + '">Ver evaluación</button>' : '') + '</div>';
+}
+function resumenOE(e, padre) {
+  const a = e.avance, filas = [['Actuaciones exigibles', a.previstas ? a.previstas + ' previstas / ' + a.realizadas + ' realizadas' : 'Sin actuaciones vinculadas', a.pctActs != null ? a.pctActs + ' % ejecución' : '—']];
+  const tipos = {}; e.actuaciones.forEach(x => { const t = x.tipo || 'Otras'; (tipos[t] = tipos[t] || { n: 0, r: 0 }); tipos[t].n++; if (x.estado === 'Realizada') tipos[t].r++; });
+  Object.keys(tipos).forEach(t => filas.push([esc(t) + ' realizadas', tipos[t].r + ' / ' + tipos[t].n, Math.round(tipos[t].r / tipos[t].n * 100) + ' % de lo previsto']));
+  const acu = e.actuaciones.reduce((n, x) => n + (Number(x.acuerdos) || 0), 0);
+  if (acu) filas.push(['Acuerdos alcanzados', String(acu), 'Meta pendiente de definir']);
+  filas.push(['Indicadores de la matriz', a.indicadores ? a.conDato + ' / ' + a.indicadores + ' con dato' : 'Sin indicadores vinculados', a.pctInds != null ? a.pctInds + ' % con dato validado' : '—']);
+  filas.push(['Evidencias', e.evidencias.length ? e.evidencias.length + ' · actas y registros' : 'Actas y registros', '<a class="enl" onclick="' + irA('sEvi') + '">Consultar origen</a>']);
+  const ult = e.revisiones[e.revisiones.length - 1];
+  filas.push(['Evaluación del objetivo', ult ? (ult.tipo || 'Revisión') + ' · ' + fmt(ult.fecha) : 'Pendiente de revisión', ult ? chipEstado(ult.estado) : '<span class="chip sin">Sin valoración</span>']);
+  return tabla(['Dimensión', 'Resultado / meta', 'Estado'], filas) +
+    '<div class="fila"><button class="btn" onclick="' + irA('sAct') + '">Actuaciones</button><button class="btn" onclick="' + irA('sInd') + '">Indicadores</button>' +
+    '<button class="btn" onclick="' + verOE(e.id, 'evaluacion') + '">Evaluación y evidencias</button>' +
+    '<button class="btn sec" onclick="' + (padre ? "ir('fichaOS','" + esc(padre.id) + "')" : "ir('objetivos')") + '">Volver</button></div>';
+}
+function evaluacionOE(e) {
+  const porCrit = {}; e.preguntas.forEach(p => { const k = p.criterio || '—'; (porCrit[k] = porCrit[k] || { nombre: p.criterioNombre, inds: 0, dato: 0 }); porCrit[k].inds += p.indicadores.length; porCrit[k].dato += p.conDato; });
+  const filas = Object.keys(porCrit).sort().map(k => { const c = porCrit[k];
+    return [esc(c.nombre || k), c.inds ? (c.dato ? c.dato + ' de ' + c.inds + ' indicadores con dato' : 'Pendiente de valorar') : 'Sin indicadores', c.dato ? 'Con evidencia' : '<span class="chip sin">Sin valoración</span>']; });
+  if (e.recomendaciones.length) e.recomendaciones.forEach(r => { filas.push(['<b>Recomendación</b>', esc(r.recomendacion), chipEstado(r.estado)]); filas.push(['<b>Responsable y plazo</b>', esc(r.responsable || '—'), fmt(r.plazo)]); });
+  else { filas.push(['<b>Recomendación</b>', 'Sin recomendaciones todavía', '—']); filas.push(['<b>Responsable y plazo</b>', '—', '—']); }
+  return tabla(['Criterio / mejora', 'Resultado', 'Evidencia / estado'], filas) +
+    '<div class="fila">' + (puede('edicion') ? '<button class="btn" onclick="ir(\'revisionForm\')">Registrar revisión</button>' : '') +
+    '<button class="btn sec" onclick="' + verOE(e.id) + '">Volver al objetivo</button><button class="btn sec" onclick="ir(\'informes\')">Preparar descarga</button></div>';
+}
+
+
+const filtroObj = () => ({ anio: FILTRO.anio, periodo: FILTRO.periodo });
+const nombreEje = (o, id) => { const e = (o.ejes || []).find(x => x.id === id); return e ? e.id + ' · ' + e.nombre : (id || '—'); };
+function barra(p, txt) { return '<div><div class="barra"><i style="width:' + (p == null ? 0 : Math.min(100, p)) + '%"></i></div><small class="nota">' + esc(txt) + '</small></div>'; }
+const txtActs = a => a.previstas ? a.realizadas + ' de ' + a.previstas + ' actuaciones realizadas' + (a.vencidas ? ' · ' + a.vencidas + ' vencidas' : '') : 'Sin actuaciones vinculadas';
+const txtInds = a => a.indicadores ? a.conDato + ' de ' + a.indicadores + ' indicadores con dato' : 'Sin indicadores vinculados';
+function filaOE(x) {
+  return '<div class="oe" onclick="ir(\'fichaOE\',\'' + esc(x.id) + '\')"><div><b>' + esc(x.id) + '</b> ' + esc(String(x.texto).slice(0, 160)) + '</div>' +
+    barra(x.avance.pctActs, txtActs(x.avance)) + barra(x.avance.pctInds, txtInds(x.avance)) + '</div>';
+}
+function bloqueOS(o, s) {
+  const hijos = s.especificos.map(i => o.oe.find(x => x.id === i)).filter(Boolean);
+  return '<div class="obj"><div class="cab" onclick="ir(\'fichaOS\',\'' + esc(s.id) + '\')"><div><b>' + esc(s.id) + '</b> · ' + esc(s.texto) +
+    '<div class="nota">' + esc(nombreEje(o, s.eje)) + ' · ' + hijos.length + ' objetivos específicos' + (s.porEje ? ' (asociados por eje)' : '') + '</div></div><button class="btn peq sec">Ver objetivo</button></div>' +
+    '<div class="avs">' + barra(s.avance.pctActs, txtActs(s.avance)) + barra(s.avance.pctInds, txtInds(s.avance)) + '</div>' +
+    hijos.map(filaOE).join('') + '</div>';
+}
+async function verActuacion(id) {
+  if (!(CACHE.acts || []).some(x => x['ID'] === id)) CACHE.acts = (await api('actuaciones', TOKEN, {})).lista;
+  ir('planForm', id);
+}
+async function planificarParaOE(eje, oe) {
+  await ir('planForm');
+  const f = $('fPlan'); if (!f) return;
+  f.querySelector('[name="ID eje"]').value = eje; refrescarObjetivos('fPlan'); f.querySelector('[name="Objetivo"]').value = oe;
+}
+
+const VISTAS = {
+  
+  panel: { t: 'Panel general', s: 'Todo el avance del proyecto, en una sola pantalla.', nota: 'Filtros comunes: año · período · eje · objetivo · estado. Los resultados se actualizan desde los registros.',
+    pinta: async () => {
+      const r = await api('resumen', TOKEN, FILTRO);
+      CACHE.resumen = r;
+      const tab = TAB.panel || 'resumen';
+      let h = pestanas([['resumen', 'Resumen'], ['objetivos', 'Por objetivos'], ['plazos', 'Próximos plazos']], 'panel') + filtros(['anio', 'periodo', 'eje', 'objetivo'], "ir('panel')");
+      h += tarjetas(r.tarjetas.map(t => ({ t: t.t, v: t.v, s: t.s })));
+      if (tab === 'objetivos') h += tabla(['Eje', 'Previstas', 'Realizadas', 'Avance'], r.porEje.map(e => [esc(e.id + ' · ' + e.nombre), e.previstas, e.realizadas,
+        '<div style="display:flex;gap:10px;align-items:center"><div class="barra" style="width:180px"><i style="width:' + e.pct + '%"></i></div><b>' + e.pct + ' %</b></div>']));
+      else {
+        const filas = (tab === 'plazos' ? r.proximas : r.proximas.slice(0, 5));
+        h += tabla(['Próximas acciones', 'Responsable', 'Fecha límite', 'Estado'], filas.map(p => [esc(p.accion), esc(p.responsable || '—'), fmt(p.fecha), chipEstado(p.estado)]),
+          { vacio: 'No hay plazos próximos. Planifica actuaciones o informes para verlos aquí.', clic: i => "ir('" + ({ 'Planificación': 'planificacion', 'Informes': 'informes', 'Evaluación': 'evaluacion' }[filas[i].origen] || 'panel') + "')" });
+      }
+      if (r.planSM.total) h += '<p class="nota">Plan operativo de SM importado de la matriz: ' + r.planSM.total + ' tareas en el período · ' + r.planSM.ejecutadas + ' ejecutadas · ' +
+        (r.planSM.vencidas ? '<b class="err">' + r.planSM.vencidas + ' con fecha vencida sin marcar</b>' : 'ninguna vencida') + ' (ver Planificación → Tareas e hitos).</p>';
+      h += '<div class="fila" style="margin-top:18px">' + (puede('edicion') ? '<button class="btn" onclick="ir(\'registrarActuacion\')">+ Registrar actuación</button><button class="btn" onclick="ir(\'altaEntidad\')">+ Alta de entidad</button>' : '') +
+        '<button class="btn sec" onclick="ir(\'notificaciones\')">Ver notificaciones</button><button class="btn sec" onclick="descargarResumen(this)">Descargar resumen</button></div>' +
+        (puede('edicion') ? '<div class="fila"><button class="btn" onclick="ir(\'registro\')">Registrar datos</button></div>' : '');
+      $('vista').innerHTML = h;
+    } },
+
+  
+  notificaciones: { t: 'Centro de notificaciones', s: 'Avisos internos de trabajo; no se envían correos automáticos.', menu: 'panel',
+    nota: 'Avisos por vencimiento, datos incompletos y revisiones. Antelación de aviso: 30 días (por validar con SM).',
+    pinta: async () => {
+      const n = await api('notificaciones', TOKEN);
+      $('bAvisos').textContent = 'Avisos • ' + n.total;
+      const tab = TAB.notificaciones || 'todos';
+      const filt = n.lista.filter(a => tab === 'todos' || a.origen.toLowerCase() === tab);
+      $('vista').innerHTML = pestanas([['todos', 'Todos'], ['planificación', 'Planificación'], ['actuaciones', 'Actuaciones'], ['informes', 'Informes'], ['evaluación', 'Evaluación']], 'notificaciones') +
+        tarjetas([{ t: 'Avisos', v: n.total, s: 'Abiertos ahora' }, { t: 'Vencidos', v: n.vencidos, s: 'Requieren revisión' }, { t: 'Próximos', v: n.proximos, s: 'Dentro del plazo de aviso' }]) +
+        tabla(['Aviso', 'Origen', 'Fecha', 'Acción'], filt.map(a => [esc(a.aviso), esc(a.origen), fmt(a.fecha), '<button class="btn peq sec">' + esc(a.accion) + '</button>']),
+          { vacio: 'Sin avisos en este apartado.', clic: i => "abrirAviso(" + i + ")" }) +
+        '<div class="fila"><button class="btn sec" onclick="ir(\'planificacion\')">Ir a planificación</button><button class="btn sec" onclick="ir(\'informes\')">Ir a informes</button><button class="btn sec" onclick="ir(\'evaluacion\')">Ir a evaluación</button></div>';
+      CACHE.avisos = filt;
+    } },
+
+  
+  objetivos: { t: 'Objetivos', s: 'Estructura estratégica: cada objetivo con sus actuaciones, indicadores y evaluación.', nota: 'Avance = actuaciones realizadas sobre las vinculadas al objetivo específico, e indicadores de la matriz con dato validado. Los objetivos siguen pendientes de validación de SM.',
+    pinta: async () => {
+      const o = await api('objetivos', TOKEN, filtroObj()); CACHE.objetivos = o;
+      const c = o.cuentas;
+      let h = pestanas([['estructura', 'Objetivos y avance'], ['ejes', 'Por ejes'], ['actuaciones', 'Actuaciones por objetivo'], ['indicadores', 'Indicadores por objetivo']], 'objetivos') +
+        filtros(['anio', 'periodo'], "ir('objetivos')") +
+        tarjetas([{ t: 'Objetivos estratégicos', v: c.estrategicos, s: 'Pendientes de validación' }, { t: 'Objetivos específicos', v: c.especificos, s: 'Pendientes de validación' },
+          { t: 'Actuaciones con objetivo', v: c.actuacionesConObjetivo, s: c.actuacionesSinObjetivo ? c.actuacionesSinObjetivo + ' sin objetivo asignado' : (c.actuacionesConObjetivo ? 'Todas vinculadas a un objetivo' : 'Aún no hay actuaciones registradas') },
+          { t: 'Ejes', v: c.ejes, s: 'Propuesta metodológica' }]);
+      const tab = TAB.objetivos;
+      if (tab === 'estructura') {
+        const colgados = {}; o.os.forEach(s => s.especificos.forEach(id => colgados[id] = 1));
+        const sueltos = o.oe.filter(x => !colgados[x.id]);
+        h += '<div class="objs">' + o.os.map(s => bloqueOS(o, s)).join('') +
+          (sueltos.length ? '<div class="obj"><div class="cab"><div><b>Objetivos específicos sin objetivo estratégico asignado</b><div class="nota">Revisar la relación «Estratégico–específico» en la matriz.</div></div></div>' + sueltos.map(filaOE).join('') + '</div>' : '') + '</div>';
+      }
+      if (tab === 'ejes') h += tabla(['Eje', 'Información disponible', 'Acceso'], o.ejes.map(e => [esc(e.id + ' · ' + e.nombre),
+        e.estrategicos.length + ' objetivos estratégicos · ' + e.especificos.length + ' específicos · ' + e.actuaciones.length + ' actuaciones · ' + e.indicadores.length + ' indicadores · ' + e.preguntas + ' preguntas',
+        '<button class="btn peq sec">Ver detalle</button>']), { clic: i => "ir('ejeDetalle'," + i + ")" });
+      if (tab === 'actuaciones') {
+        const filas = [], ids = [];
+        o.oe.forEach(x => x.actuaciones.forEach(a => { filas.push([esc(x.id), esc(a.nombre), esc(a.tipo || '—'), fmt(a.fecha), chipEstado(a.estado)]); ids.push(a.id); }));
+        h += (c.actuacionesSinObjetivo ? '<p class="nota">' + c.actuacionesSinObjetivo + ' actuaciones del período no tienen objetivo específico: edítalas en Planificación para que cuenten en el avance.</p>' : '') +
+          tabla(['Objetivo', 'Actuación', 'Tipo', 'Fecha', 'Estado'], filas, { vacio: 'Aún no hay actuaciones vinculadas a objetivos específicos.', clic: i => "verActuacion('" + ids[i] + "')" });
+      }
+      if (tab === 'indicadores') {
+        const filas = [];
+        o.oe.forEach(x => x.indicadores.forEach(i => filas.push([esc(x.id), esc(i.id), esc(i.nombre), esc(i.meta || '—'), i.resultado !== '' ? '<b>' + esc(i.resultado) + '</b> <span class="nota">' + fmt(i.fecha) + '</span>' : '<span class="chip sin">Sin datos</span>'])));
+        h += tabla(['Objetivo', 'ID', 'Indicador', 'Meta', 'Último resultado'], filas, { vacio: 'No hay indicadores vinculados a objetivos (se enlazan por las relaciones de la matriz).' });
+      }
+      $('vista').innerHTML = h;
+    } },
+  fichaOS: { t: 'Objetivo estratégico', s: 'Objetivos específicos que lo desarrollan y su avance.', menu: 'objetivos',
+    pinta: async id => {
+      const o = CACHE.objetivos || (CACHE.objetivos = await api('objetivos', TOKEN, filtroObj())), s = o.os.find(x => x.id === id);
+      if (!s) return ir('objetivos');
+      $('titulo').textContent = s.id + (s.ref ? ' · ' + s.ref : '');
+      const a = s.avance;
+      $('vista').innerHTML = '<div class="miga"><a onclick="TAB.objetivos=\'estructura\';ir(\'objetivos\')">Objetivos</a> › ' + esc(s.id) + '</div>' +
+        '<div class="caja pad"><h3>' + esc(s.texto) + '</h3><span class="nota">Eje: ' + esc(nombreEje(o, s.eje)) + (s.porEje ? ' · objetivos específicos asociados por eje (sin relación validada en la matriz)' : '') + '</span></div>' +
+        tarjetas([{ t: 'Objetivos específicos', v: s.especificos.length, s: 'Que desarrollan este objetivo' }, { t: 'Actuaciones realizadas', v: a.previstas ? a.realizadas + ' / ' + a.previstas : '0', s: a.pctActs == null ? 'Sin actuaciones vinculadas' : a.pctActs + ' % de avance' },
+          { t: 'Indicadores con dato', v: a.indicadores ? a.conDato + ' / ' + a.indicadores : '0', s: a.pctInds == null ? 'Sin indicadores vinculados' : a.pctInds + ' % con dato validado' },
+          { t: 'Actuaciones vencidas', v: a.vencidas, s: 'Fecha prevista superada sin realizar' }]) +
+        resumenOS(o, s) + '<h3>Objetivos específicos</h3><div class="obj">' + (s.especificos.map(i => o.oe.find(x => x.id === i)).filter(Boolean).map(filaOE).join('') || '<p class="nota">Sin objetivos específicos.</p>') + '</div>' +
+        '<h3>Resultados por objetivo específico</h3>' + tabla(['Objetivo', 'Actuaciones realizadas', 'Vencidas', 'Indicadores con dato', 'Preguntas', 'Recomendaciones'], s.especificos.map(i => o.oe.find(x => x.id === i)).filter(Boolean).map(x => [esc(x.id), x.avance.previstas ? x.avance.realizadas + ' / ' + x.avance.previstas : '—', x.avance.vencidas, x.avance.indicadores ? x.avance.conDato + ' / ' + x.avance.indicadores : '—', x.preguntas.length, x.recomendaciones.length]),
+          { clic: i => "ir('fichaOE','" + s.especificos[i] + "')" });
+    } },
+  fichaOE: { t: 'Objetivo específico', s: 'Seguimiento y evaluación individualizada del objetivo.', menu: 'objetivos',
+    nota: 'Todo se alimenta de los registros de los demás módulos: actuaciones (campo «Objetivo específico»), mediciones, evidencias, revisiones y recomendaciones. Indicadores y preguntas se enlazan con las relaciones de la matriz metodológica.',
+    pinta: async id => {
+      const o = CACHE.objetivos || (CACHE.objetivos = await api('objetivos', TOKEN, filtroObj())), e = o.oe.find(x => x.id === id);
+      if (!e) return ir('objetivos');
+      const padre = o.os.find(s => s.especificos.indexOf(id) > -1), a = e.avance, acts = e.actuaciones;
+      const tab = TAB.fichaOE === 'evaluacion' ? 'evaluacion' : 'seguimiento';
+      const sinDato = '<span class="chip sin">Sin datos</span>';
+      const res = i => i.resultado !== '' ? '<b>' + esc(i.resultado) + '</b> <span class="nota">' + fmt(i.fecha) + '</span>' : sinDato;
+      const enlace = v => /^https?:\/\//.test(v.enlace) ? '<a href="' + esc(v.enlace) + '" target="_blank">Abrir</a>' : esc(v.enlace || '—');
+      $('titulo').textContent = e.id + (e.ref ? ' · ' + e.ref : '');
+      let h = '<div class="miga"><a onclick="TAB.objetivos=\'estructura\';ir(\'objetivos\')">Objetivos</a> › ' +
+          (padre ? '<a onclick="ir(\'fichaOS\',\'' + esc(padre.id) + '\')">' + esc(padre.id) + '</a> › ' : '') + esc(e.id) + '</div>' +
+        '<div class="caja pad"><h3>' + esc(e.texto) + '</h3><span class="nota">Eje: ' + esc(nombreEje(o, e.eje)) + (padre ? ' · Objetivo estratégico: ' + esc(padre.id + ' · ' + String(padre.texto).slice(0, 110)) : '') + '</span></div>' +
+        tarjetas([{ t: 'Actuaciones realizadas', v: a.previstas ? a.realizadas + ' / ' + a.previstas : '0', s: a.pctActs == null ? 'Sin actuaciones vinculadas' : a.pctActs + ' % de avance' },
+          { t: 'Actuaciones vencidas', v: a.vencidas, s: 'Fecha prevista superada sin realizar' },
+          { t: 'Indicadores con dato', v: a.indicadores ? a.conDato + ' / ' + a.indicadores : '0', s: a.pctInds == null ? 'Sin indicadores vinculados' : a.pctInds + ' % con dato validado' },
+          { t: 'Recomendaciones', v: e.recomendaciones.length, s: e.revisiones.length + ' revisiones relacionadas' }]) +
+        '<div class="tabs">' + [['seguimiento', 'Seguimiento'], ['evaluacion', 'Evaluación y mejora']].map(p => '<button class="' + (p[0] === tab ? 'on' : '') + '" onclick="TAB.fichaOE=\'' + p[0] + '\';ir(\'fichaOE\',\'' + esc(e.id) + '\')">' + p[1] + '</button>').join('') + '</div>';
+      if (tab === 'seguimiento') {
+        h += resumenOE(e, padre) + (puede('edicion') ? '<div class="fila"><button class="btn" onclick="planificarParaOE(\'' + esc(e.eje) + '\',\'' + esc(e.id) + '\')">+ Planificar actuación para este objetivo</button></div>' : '') +
+          '<h3 id="sAct">Actuaciones vinculadas</h3>' + tabla(['Actuación', 'Tipo', 'Responsable', 'Fecha', 'Estado'], acts.map(x => [esc(x.nombre), esc(x.tipo || '—'), esc(x.responsable || '—'), fmt(x.fecha), chipEstado(x.estado)]),
+            { vacio: 'Ninguna actuación del período tiene este objetivo específico.', clic: i => "verActuacion('" + acts[i].id + "')" }) +
+          (e.actividades.length ? '<h3>Plan operativo · actividades</h3>' + tabla(['ID', 'Actividad'], e.actividades.map(x => [esc(x.id), esc(x.nombre)])) : '') +
+          '<h3 id="sInd">Indicadores, metas y resultados</h3>' + tabla(['ID', 'Indicador', 'Línea base', 'Meta', 'Frecuencia', 'Último resultado'], e.indicadores.map(i => [esc(i.id), esc(i.nombre), esc(i.lineaBase || '—'), esc(i.meta || '—'), esc(i.frecuencia || '—'), res(i)]), { vacio: 'Sin indicadores vinculados en la matriz.' }) +
+          '<h3 id="sEvi">Evidencias</h3>' + tabla(['Referencia', 'Tipo', 'Descripción', 'Fecha', 'Validación', 'Enlace'], e.evidencias.map(v => [esc(v.ref || v.id), esc(v.tipo || '—'), esc(v.descripcion || '—'), fmt(v.fecha), v.validacion ? chipEstado(v.validacion) : '—', enlace(v)]), { vacio: 'Aún no hay evidencias registradas para las actuaciones o indicadores de este objetivo.' }) +
+          (e.proyectos.length ? '<h3>Proyectos transformadores</h3>' + tabla(['ID', 'Proyecto', 'Estado'], e.proyectos.map(p => [esc(p.id), esc(p.nombre), chipEstado(p.estado)])) : '');
+      } else {
+        const porCrit = {}; e.preguntas.forEach(p => { const k = p.criterio || '—'; (porCrit[k] = porCrit[k] || { nombre: p.criterioNombre, preg: 0, inds: 0, dato: 0 }); porCrit[k].preg++; porCrit[k].inds += p.indicadores.length; porCrit[k].dato += p.conDato; });
+        h += evaluacionOE(e) + '<h3>Valoración por criterio de evaluación</h3>' + tabla(['Criterio', 'Preguntas', 'Indicadores', 'Con dato', 'Valoración'], Object.keys(porCrit).sort().map(k => { const c = porCrit[k];
+            return [esc(k + (c.nombre ? ' · ' + c.nombre : '')), c.preg, c.inds, c.dato, c.inds ? barra(Math.round(c.dato / c.inds * 100), c.dato ? 'Con evidencia parcial' : 'Pendiente de datos') : '<span class="nota">Sin indicadores</span>']; }), { vacio: 'Sin preguntas de evaluación vinculadas.' }) +
+          '<h3>Preguntas de evaluación</h3>' + tabla(['ID', 'Criterio', 'Pregunta', 'Indicadores'], e.preguntas.map(p => [esc(p.id), esc(p.criterioNombre || p.criterio || '—'), esc(p.texto), esc(p.indicadores.join(', ') || '—')]), { vacio: 'Sin preguntas de evaluación vinculadas.' }) +
+          '<h3>Revisiones</h3>' + tabla(['ID', 'Tipo', 'Fecha', 'Estado'], e.revisiones.map(r => [esc(r.id), esc(r.tipo || '—'), fmt(r.fecha), chipEstado(r.estado)]), { vacio: 'Aún no hay revisiones relacionadas con los indicadores de este objetivo.' }) +
+          '<h3>Recomendaciones de mejora</h3>' + tabla(['ID', 'Recomendación', 'Prioridad', 'Responsable', 'Plazo', 'Estado'], e.recomendaciones.map(r => [esc(r.id), esc(r.recomendacion), esc(r.prioridad || '—'), esc(r.responsable || '—'), fmt(r.plazo), chipEstado(r.estado)]), { vacio: 'Sin recomendaciones: se generan desde las revisiones del módulo Evaluación.' }) +
+          (puede('edicion') ? '<div class="fila"><button class="btn sec" onclick="ir(\'revisionForm\')">+ Registrar revisión</button></div>' : '');
+      }
+      $('vista').innerHTML = h;
+    } },
+  ejeDetalle: { t: 'Detalle del eje', s: 'Objetivos, actuaciones e indicadores del eje.', menu: 'objetivos',
+    pinta: async i => {
+      const o = CACHE.objetivos || await api('objetivos', TOKEN), e = o.ejes[i];
+      $('titulo').textContent = e.id + ' · ' + e.nombre;
+      $('vista').innerHTML = '<div class="fila"><button class="btn sec" onclick="ir(\'objetivos\')">← Volver a objetivos</button></div>' +
+        '<h3>Objetivos estratégicos</h3>' + tabla(['ID', 'Referencia', 'Objetivo'], e.estrategicos.map(x => [esc(x.id), esc(x.ref), esc(x.texto)])) +
+        '<h3>Objetivos específicos</h3>' + tabla(['ID', 'Referencia', 'Objetivo'], e.especificos.map(x => [esc(x.id), esc(x.ref), esc(x.texto)])) +
+        '<h3>Actuaciones</h3>' + tabla(['Actuación', 'Tipo', 'Fecha', 'Estado'], e.actuaciones.map(a => [esc(a.nombre), esc(a.tipo), fmt(a.fecha), chipEstado(a.estado)]), { vacio: 'Sin actuaciones vinculadas.' }) +
+        '<h3>Indicadores de la matriz</h3>' + tabla(['ID', 'Indicador', 'Activo'], e.indicadores.map(x => [esc(x.id), esc(x.nombre), x.activo ? 'Sí' : 'No']));
+    } },
+
+  
+  planificacion: { t: 'Planificación y calendario', s: 'Organiza actuaciones, tareas, hitos y fechas previstas.', nota: 'Filtros: año, eje, objetivo, responsable y estado. Lista, cronograma por meses y exportación a Excel (CSV).',
+    pinta: async () => {
+      const tab = TAB.planificacion || 'plan';
+      let h = pestanas([['plan', 'Plan anual'], ['crono', 'Cronograma'], ['tareas', 'Tareas e hitos'], ['plazos', 'Plazos']], 'planificacion');
+      if (tab === 'tareas') { $('vista').innerHTML = h + await vistaTareasSM(); return; }
+      if (tab === 'plazos') {
+        const r = CACHE.resumen || await api('resumen', TOKEN, FILTRO);
+        $('vista').innerHTML = h + tabla(['Acción', 'Origen', 'Responsable', 'Fecha límite', 'Estado'], r.proximas.map(p => [esc(p.accion), esc(p.origen), esc(p.responsable || '—'), fmt(p.fecha), chipEstado(p.estado)]), { vacio: 'Sin plazos próximos.' });
+        return;
+      }
+      const a = await api('actuaciones', TOKEN, FILTRO); CACHE.acts = a.lista;
+      const prev = a.lista.slice().sort((x, y) => String(x['Fin previsto'] || x['Inicio previsto']).localeCompare(String(y['Fin previsto'] || y['Inicio previsto'])));
+      h += filtros(['anio', 'eje', 'objetivo', 'responsable', 'estado'], "ir('planificacion')") + (puede('edicion') ? '<div class="fila"><button class="btn" onclick="ir(\'planForm\')">+ Nueva planificación</button><button class="btn sec" onclick="exportarPlan()">Exportar a Excel</button></div>' : '');
+      if (tab === 'plan') h += tabla(['Actuación / tarea', 'Tipo', 'Eje', 'Responsable', 'Fecha', 'Estado'], prev.map(x => [esc(x['Nombre']), esc(x['Tipo'] || '—'), esc(nombreDe('EJES', x['ID eje']) || '—'), esc(x['Responsable'] || '—'), fmt(x['Fin previsto'] || x['Inicio previsto']), chipEstado(x['Estado'])]),
+        { vacio: 'Todavía no hay actuaciones planificadas. Usa «+ Nueva planificación».', clic: i => "ir('planForm','" + prev[i]['ID'] + "')" });
+      if (tab === 'crono') {
+        const meses = {}; prev.forEach(x => { const m = String(x['Fin previsto'] || x['Inicio previsto'] || 'Sin fecha').slice(0, 7); (meses[m] = meses[m] || []).push(x); });
+        h += Object.keys(meses).sort().map(m => '<div class="caja pad"><h3>' + esc(m === 'Sin fecha' ? m : new Date(m + '-01T12:00').toLocaleDateString('es-ES', { month: 'long', year: 'numeric' })) + '</h3>' +
+          meses[m].map(x => '<div class="fila" style="margin:6px 0;justify-content:space-between"><span>' + fmt(x['Fin previsto'] || x['Inicio previsto']) + ' · <b>' + esc(x['Nombre']) + '</b> · ' + esc(x['Responsable'] || '') + '</span>' + chipEstado(x['Estado']) + '</div>').join('') + '</div>').join('') || '<div class="caja pad nota">Sin actuaciones en el período.</div>';
+      }
+      $('vista').innerHTML = h;
+    } },
+  planForm: { t: 'Nueva planificación', s: 'Campos que se solicitan al organizar una actuación.', menu: 'planificacion', nota: 'Al registrar la ejecución solo se completa lo realizado: la ficha recupera estos datos.',
+    pinta: async id => {
+      const a = id ? (CACHE.acts || []).find(x => x['ID'] === id) || {} : {};
+      if (id) { $('titulo').textContent = 'Editar planificación'; }
+      await cargarOEPorEje();
+      $('vista').innerHTML = formulario('fPlan', [
+        { c: 'Nombre', req: 1, ph: 'Encuentro de coordinación territorial' },
+        { c: 'Tipo', l: 'Tipo de actuación', t: 'select', o: lista('Tipos actuación'), req: 1 },
+        { c: 'ID eje', l: 'Eje', t: 'select', o: opsEjes(), req: 1, on: "refrescarObjetivos('fPlan')" },
+        { c: 'Objetivo', l: 'Objetivo específico', t: 'select', o: opsObjetivos(a['ID eje']) },
+        { c: 'Responsable', t: 'select', o: opsResp(), req: 1 },
+        { c: 'Estado', t: 'select', o: lista('Estados actuación'), req: 1, v: a['Estado'] || 'Pendiente' },
+        { c: 'Inicio previsto', t: 'date', req: 1 }, { c: 'Fin previsto', t: 'date', req: 1 },
+        { c: 'Periodicidad', t: 'select', o: lista('Periodicidades actuación'), v: a['Periodicidad'] || 'Puntual' },
+        { c: 'Descripción', t: 'area', doble: 1, ph: 'Encuentro con entidades locales' }, { c: 'Resultado esperado', t: 'area', ph: 'Acuerdos de colaboración' },
+        { c: 'Observaciones', t: 'area', doble: 1, ph: 'Pendiente de confirmar espacio' }, { c: 'Motivo de retraso', t: 'area', ph: 'Solo si se retrasa' }
+      ], a, '<button class="btn sec" onclick="ir(\'planificacion\')">Cancelar</button>' + (id ? '<button class="btn sec" onclick="ir(\'registrarActuacion\',\'' + id + '\')">Registrar ejecución</button>' : '') + '<button class="btn" onclick="guardarPlan(this,\'' + (id || '') + '\')">Guardar planificación</button>');
+    } },
+
+  
+  actuaciones: { t: 'Actuaciones', s: 'Registra lo realizado y consulta resultados sin duplicar información.', nota: 'Filtros: fechas, tipo, eje, objetivo, responsable y estado. Evidencias mediante archivo o enlace a Teams.',
+    pinta: async () => {
+      const tab = TAB.actuaciones || 'todas';
+      let h = pestanas([['todas', 'Todas'], ['registrar', 'Registrar'], ['tipos', 'Tipos de actuación'], ['proyectos', 'Proyectos']], 'actuaciones');
+      if (tab === 'registrar') { $('vista').innerHTML = h; return ir('registrarActuacion'); }
+      if (tab === 'tipos') {
+        const T = { 'Reuniones y encuentros': 'Órgano / espacio, entidades, asistencia, género, perfil, acuerdos, compromisos, acta', 'Asesoramiento': 'Entidad, temática, duración, necesidad, orientación, resultado, seguimiento',
+          'Proyectos transformadores': 'Promotor, territorio, ODS, identificación, estado, selección, acompañamiento', 'Comunicación': 'Tipo, título, canal, público, fecha, alcance disponible, enlace',
+          'Formación': 'Temática, horas, modalidad, entidades, asistencia, género, satisfacción, materiales', 'Sensibilización': 'Tipo, temática, público, entidades, asistencia, género, alcance, valoración',
+          'Otras actuaciones': 'Finalidad, entidades, resultado e indicadores relacionados' };
+        $('vista').innerHTML = h + tabla(['Tipo', 'Campos específicos que se solicitan'], Object.keys(T).map(k => ['<b>' + esc(k) + '</b>', esc(T[k])]), { clic: i => "ir('registrarActuacion',{tipo:'" + Object.keys(T)[i] + "'})" }) +
+          '<p class="nota">Siete categorías; en cada ficha solo se muestran los campos pertinentes. Pulsa un tipo para abrir su formulario.</p>';
+        return;
+      }
+      const a = await api('actuaciones', TOKEN, Object.assign({}, FILTRO, { tipo: CACHE.tipoAct || '' }));
+      CACHE.acts = a.lista; CACHE.proy = a.proyectos;
+      if (tab === 'proyectos') { $('vista').innerHTML = h + vistaProyectos(a.proyectos); return; }
+      h += filtros(['anio', 'eje', 'objetivo', 'responsable', 'estado'], "ir('actuaciones')") +
+        '<div class="fila"><select onchange="CACHE.tipoAct=this.value;ir(\'actuaciones\')"><option value="">Todos los tipos</option>' + lista('Tipos actuación').map(t => '<option' + (CACHE.tipoAct === t ? ' selected' : '') + '>' + esc(t) + '</option>').join('') + '</select>' +
+        (puede('edicion') ? '<button class="btn" onclick="ir(\'registrarActuacion\')">+ Registrar actuación</button>' : '') + '</div>';
+      const res = x => x['Resultado obtenido'] || (x._participaciones ? x._participaciones + ' participaciones' : x['Acuerdos'] ? x['Acuerdos'] + ' acuerdos' : '—');
+      h += tabla(['Actuación', 'Tipo', 'Fecha', 'Resultado', 'Estado'], a.lista.map(x => [esc(x['Nombre']), esc(x['Tipo'] || '—'), fmt(x['Fecha real'] || x['Fin previsto']), esc(res(x)), chipEstado(x['Estado'])]),
+        { vacio: 'Aún no hay actuaciones registradas.', clic: i => "ir('registrarActuacion','" + a.lista[i]['ID'] + "')" });
+      $('vista').innerHTML = h;
+    } },
+  registrarActuacion: { t: 'Registrar actuación', s: 'La ficha recupera los datos de planificación; solo se completa lo realizado.', menu: 'actuaciones',
+    nota: 'Los campos específicos dependen del tipo de actuación. Todos comparten fecha, responsable, objetivo, resultado y evidencia.',
+    pinta: async arg => {
+      if (!CACHE.acts) CACHE.acts = (await api('actuaciones', TOKEN, {})).lista;
+      await cargarOEPorEje();
+      const id = typeof arg === 'string' ? arg : '';
+      const base = id ? CACHE.acts.find(x => x['ID'] === id) || {} : { 'Tipo': (arg && arg.tipo) || '', 'Estado': 'Realizada', 'Fecha real': hoy(), 'Responsable': 'Equipo técnico' };
+      if (id && base['Estado'] !== 'Realizada') { base['Estado'] = 'Realizada'; base['Fecha real'] = base['Fecha real'] || hoy(); }
+      const tipo = base['Tipo'] || '';
+      const titulos = { 'Reuniones y encuentros': 'Registrar reunión y acuerdos', 'Asesoramiento': 'Registrar asesoramiento', 'Comunicación': 'Registrar comunicación', 'Formación': 'Registrar formación', 'Sensibilización': 'Registrar sensibilización', 'Otras actuaciones': 'Registrar otra actuación', 'Proyectos transformadores': 'Registrar actuación de proyecto' };
+      $('titulo').textContent = titulos[tipo] || 'Registrar actuación';
+      const pend = CACHE.acts.filter(x => x['Estado'] !== 'Realizada' && x['Estado'] !== 'Cancelada');
+      const campos = [
+        { c: '_prevista', l: 'Actuación prevista', t: 'select', o: pend.map(x => [x['ID'], x['Nombre'] + ' · ' + fmt(x['Fin previsto'])]), v: id, vacio: 'Nueva, no planificada', on: "ir('registrarActuacion', this.value || {tipo: document.querySelector('#fAct [name=Tipo]').value})" },
+        { c: 'Nombre', req: 1, v: base['Nombre'] || '' },
+        { c: 'Tipo', t: 'select', o: lista('Tipos actuación'), req: 1, on: "ir('registrarActuacion', document.querySelector('#fAct [name=_prevista]').value || {tipo:this.value})" },
+        { c: 'Fecha real', t: 'date', req: 1 }, { c: 'Lugar / modalidad', ph: 'Pamplona · presencial' },
+        { c: 'Responsable', t: 'select', o: opsResp(), req: 1 },
+        { c: 'ID eje', l: 'Eje', t: 'select', o: opsEjes(), on: "refrescarObjetivos('fAct')" }, { c: 'Objetivo', l: 'Objetivo específico', t: 'select', o: opsObjetivos(base['ID eje']) },
+        { c: 'Estado', t: 'select', o: lista('Estados actuación'), req: 1 }
+      ];
+      const esp = (CAT_TIPOS[tipo] || []);
+      const def = {
+        'Espacio de coordinación': { c: 'Espacio de coordinación', ph: 'Mesa de trabajo, Consejo Multiagente…' },
+        'Entidades': { c: 'Entidades', l: 'Entidades (ID separados por coma)', ph: 'ENT-0001, ENT-0007', doble: 1 },
+        'Acuerdos': { c: 'Acuerdos', l: 'Acuerdos alcanzados (nº)', t: 'number' }, 'Compromisos': { c: 'Compromisos', l: 'Compromisos y responsables', t: 'area', doble: 1 },
+        'Temática': { c: 'Temática', ph: 'Agenda 2030' }, 'Duración (h)': { c: 'Duración (h)', t: 'number' },
+        'Tipo de comunicación': { c: 'Tipo de comunicación', t: 'select', o: lista('Tipos comunicación') }, 'Canal': { c: 'Canal', ph: 'Correo / web' },
+        'Público': { c: 'Público', l: 'Público destinatario', ph: 'Entidades de la Alianza' }, 'Alcance': { c: 'Alcance', l: 'Alcance (si se conoce)', t: 'number' },
+        'Unidad alcance': { c: 'Unidad alcance', t: 'select', o: lista('Unidades alcance') }, 'ID indicador': { c: 'ID indicador', l: 'Indicador relacionado', t: 'select', o: opsRef('INDICADORES') }
+      };
+      esp.forEach(k => def[k] && campos.push(def[k]));
+      campos.push({ c: 'Descripción', l: 'Descripción de lo realizado', t: 'area', doble: 1 }, { c: 'Resultado obtenido', t: 'area', ph: '3 acuerdos alcanzados' },
+        { c: 'Evidencia', l: 'Evidencia (enlace a Teams o Drive)', ph: 'https://…', doble: 1 }, { c: '_archivo', l: '…o subir archivo (máx. 10 MB)', t: 'file' },
+        { c: 'Observaciones', t: 'area', ancho: 1, ph: 'Próximos pasos acordados' });
+      const vinc = ['Reuniones y encuentros', 'Formación', 'Sensibilización'].indexOf(tipo) > -1;
+      $('vista').innerHTML = formulario('fAct', campos, base, '<button class="btn sec" onclick="history.length;ir(\'actuaciones\')">Volver</button>' +
+        (vinc ? '<button class="btn sec" onclick="guardarAct(this,\'participacion\')">Guardar y añadir participación</button>' : '') +
+        (['Formación', 'Sensibilización'].indexOf(tipo) > -1 ? '<button class="btn sec" onclick="guardarAct(this,\'satisfaccion\')">Guardar y registrar satisfacción</button>' : '') +
+        '<button class="btn" onclick="guardarAct(this)">Guardar actuación</button>') +
+        '<p class="nota">Alimenta: ' + esc({ 'Reuniones y encuentros': 'Reuniones, coordinación, acuerdos y participación.', 'Asesoramiento': 'Sesiones de asesoramiento y entidades atendidas.', 'Comunicación': 'Acciones de comunicación, publicaciones y alcance.', 'Formación': 'Formaciones, horas, participaciones y satisfacción.', 'Sensibilización': 'Actividades de sensibilización, participación y alcance.', 'Otras actuaciones': 'Ejecución y resultados específicos.' }[tipo] || 'Ejecución y cumplimiento de la planificación.') + '</p>';
+    } },
+  proyectoForm: { t: 'Registrar proyecto transformador', s: 'Ficha básica de seguimiento: no es un gestor independiente de proyectos.', menu: 'actuaciones',
+    nota: 'Alimenta: proyectos identificados, seleccionados y acompañados; se cuentan proyectos únicos.',
+    pinta: async id => {
+      const p = id ? ((CACHE.proy && CACHE.proy.lista) || []).find(x => x['ID'] === id) || {} : { 'Fecha identificación': hoy(), 'Territorio': 'Navarra' };
+      $('vista').innerHTML = formulario('fProy', [
+        { c: 'Nombre', l: 'Nombre del proyecto', req: 1, doble: 1 }, { c: 'ID entidad promotora', l: 'Entidad promotora', t: 'select', o: opsRef('ENTIDADES') },
+        { c: 'Territorio' }, { c: 'ODS', ph: 'ODS 11, ODS 17' }, { c: 'Objetivo', l: 'Objetivo específico', t: 'select', o: opsObjetivos('') },
+        { c: 'Fecha identificación', t: 'date', req: 1 }, { c: 'Estado', t: 'select', o: lista('Estados proyecto'), req: 1, v: p['Estado'] || 'Identificado' },
+        { c: 'Tractor', l: 'Seleccionado como tractor', t: 'select', o: lista('Sí/No/Pendiente'), v: p['Tractor'] || 'Pendiente' },
+        { c: 'Acompañamiento', l: 'Acompañamiento (fecha, acción y resultado)', t: 'area', doble: 1 }, { c: 'Evidencia', l: 'Evidencia / avances (enlace)' },
+        { c: 'Observaciones', t: 'area', ancho: 1 }
+      ], p, '<button class="btn sec" onclick="TAB.actuaciones=\'proyectos\';ir(\'actuaciones\')">Volver</button><button class="btn" onclick="guardarProy(this,\'' + (id || '') + '\')">Guardar ficha</button>');
+    } },
+
+  
+  entidades: { t: 'Entidades y participación', s: 'Directorio vivo de la Alianza: altas, bajas, reactivaciones e histórico.', nota: 'La baja no elimina registros ni participaciones. Reactivar conserva el identificador y todo el historial.',
+    pinta: async () => {
+      const tab = TAB.entidades || 'directorio';
+      const e = await api('entidadesResumen', TOKEN, FILTRO); CACHE.ent = e;
+      let h = pestanas([['directorio', 'Directorio'], ['historico', 'Histórico'], ['sectores', 'Sectores'], ['participacion', 'Participación'], ['satisfaccion', 'Satisfacción']], 'entidades');
+      if (tab === 'directorio') {
+        h += tarjetas([{ t: 'Registradas históricas', v: e.cuentas.registradas, s: 'Entidades únicas' }, { t: 'Activas', v: e.cuentas.activas, s: 'Actualmente' }, { t: 'De baja', v: e.cuentas.baja, s: 'Actualmente' }, { t: 'Altas del período', v: e.cuentas.altas, s: FILTRO.anio ? 'Año ' + FILTRO.anio : 'Todo el servicio' }]) +
+          '<div class="filtros"><input id="bEnt" placeholder="Buscar por nombre…" oninput="pintarDirectorio()" value="' + esc(CACHE.bEnt || '') + '"><select id="fSector" onchange="pintarDirectorio()"><option value="">Todos los sectores</option>' + lista('Sectores').map(s => '<option>' + esc(s) + '</option>').join('') + '</select>' +
+          '<select id="fEstEnt" onchange="pintarDirectorio()"><option value="">Todos los estados</option><option>Activa</option><option>Baja</option></select>' + (puede('edicion') ? '<button class="btn" onclick="ir(\'altaEntidad\')">+ Alta de entidad</button>' : '') + '</div><div id="dirTabla"></div>';
+        $('vista').innerHTML = h; pintarDirectorio(); return;
+      }
+      if (tab === 'historico') h += filtros(['anio', 'periodo'], "ir('entidades')") + tarjetas([{ t: 'Entidades únicas', v: e.cuentas.registradas, s: 'Histórico' }, { t: 'Altas', v: e.cuentas.altas, s: 'Período' }, { t: 'Bajas', v: e.cuentas.bajas, s: 'Período' }, { t: 'Reactivaciones', v: e.cuentas.reactivaciones, s: 'Período' }]) +
+        tabla(['Entidad', 'Movimiento', 'Fecha efectiva', 'Motivo'], e.historico.map(m => [esc(m.entidad), chipEstado(m.movimiento === 'Baja' ? 'Baja' : 'Activa').replace(/>[^<]*</, '>' + esc(m.movimiento) + '<'), fmt(m.fecha), esc(m.motivo || '—')]), { vacio: 'Sin movimientos registrados.' }) +
+        '<div class="fila"><button class="btn sec" onclick="descargarCsv(\'Historico_entidades\',[\'Entidad\',\'Movimiento\',\'Fecha efectiva\',\'Motivo\'],CACHE.ent.historico.map(m=>[m.entidad,m.movimiento,m.fecha,m.motivo]))">Exportar histórico</button></div>' +
+        '<p class="nota">Los movimientos no equivalen a entidades únicas.</p>';
+      if (tab === 'sectores') { const max = Math.max(1, ...e.sectores.map(s => s.n)); h += '<div class="caja pad">' + e.sectores.map(s => '<div class="sector"><span>' + esc(s.sector) + '</span><div class="barra"><i style="width:' + (s.n / max * 100) + '%"></i></div><b>' + s.n + '</b></div>').join('') + '</div><p class="nota">Total activo: ' + e.cuentas.activas + '. Clasificación del listado web de la Alianza hasta que SM confirme cambios.</p>'; }
+      if (tab === 'participacion') { $('vista').innerHTML = h + await formParticipacion(); return; }
+      if (tab === 'satisfaccion') { $('vista').innerHTML = h + await formSatisfaccion(); return; }
+      $('vista').innerHTML = h;
+    } },
+  altaEntidad: { t: 'Alta de entidad', s: 'Registrar una entidad una sola vez; se comprueban posibles duplicados.', menu: 'entidades',
+    nota: 'La fecha de registro y el identificador se generan solos. Adhesión y registro pueden ser fechas distintas.',
+    pinta: async id => {
+      const e = id ? (await api('fichaEntidad', TOKEN, id)).entidad : { 'Estado': 'Activa', 'Localidad': 'Navarra', 'Vínculo': 'Adherida a la Alianza' };
+      if (id) $('titulo').textContent = 'Editar datos de la entidad';
+      $('vista').innerHTML = '<div id="dupl"></div>' + formulario('fEnt', [
+        { c: 'Nombre', l: 'Nombre oficial', req: 1, doble: 1 }, { c: 'Sector', t: 'select', o: lista('Sectores'), req: 1 },
+        { c: 'Tipo de entidad', t: 'select', o: lista('Tipos entidad') }, { c: 'Localidad', l: 'Localidad / territorio' }, { c: 'Fecha adhesión', l: 'Fecha de adhesión', t: 'date' },
+        { c: 'Estado', t: 'select', o: lista('Estados entidad'), req: 1, ro: !!id }, { c: 'Vínculo', t: 'select', o: lista('Vínculos entidad') }, { c: 'Web', ph: 'https://…' },
+        { c: 'Documento de adhesión', l: 'Documento de adhesión (enlace a Teams)', doble: 1 }, { c: 'Contacto', l: 'Contacto institucional (opcional, solo si SM lo autoriza)' },
+        { c: 'Comentarios', l: 'Observaciones', t: 'area', ancho: 1 }
+      ], e, '<button class="btn sec" onclick="ir(\'entidades\')">Cancelar</button><button class="btn" onclick="guardarEntidad(this,\'' + (id || '') + '\')">' + (id ? 'Guardar cambios' : 'Guardar alta') + '</button>');
+    } },
+  fichaEntidad: { t: 'Ficha de entidad', s: 'Datos generales, movimientos y participación.', menu: 'entidades', nota: 'La baja no elimina registros ni participaciones. Reactivar conserva el identificador y todo el historial.',
+    pinta: async id => {
+      const f = await api('fichaEntidad', TOKEN, id), e = f.entidad; CACHE.ficha = f;
+      const tab = TAB.fichaEntidad || 'datos';
+      $('titulo').textContent = e['Nombre'];
+      let h = '<div class="fila"><button class="btn sec" onclick="ir(\'entidades\')">← Directorio</button></div>' +
+        '<div class="tabs">' + [['datos', 'Datos generales'], ['mov', 'Movimientos'], ['part', 'Participación']].map(p => '<button class="' + (p[0] === tab ? 'on' : '') + '" onclick="TAB.fichaEntidad=\'' + p[0] + '\';ir(\'fichaEntidad\',\'' + id + '\')">' + p[1] + '</button>').join('') + '</div>';
+      if (tab === 'datos') h += tarjetas([{ t: 'Sector', v: e['Sector'] || '—' }, { t: 'Estado actual', v: e['Estado'] || '—' }, { t: 'Fecha de adhesión', v: e['Fecha adhesión'] ? fmt(e['Fecha adhesión']) : '—' }, { t: 'Participaciones', v: f.participacion.length }]).replace(/<b>/g, '<b style="font-size:22px">') +
+        tabla(['Campo', 'Valor'], [['Identificador', esc(e['ID'])], ['Tipo de entidad', esc(e['Tipo de entidad'] || '—')], ['Localidad', esc(e['Localidad'] || '—')], ['Web', e['Web'] ? '<a href="' + esc(e['Web']) + '" target="_blank">' + esc(e['Web']) + '</a>' : '—'],
+          ['Documento de adhesión', e['Documento de adhesión'] ? '<a href="' + esc(e['Documento de adhesión']) + '" target="_blank">Abrir</a>' : '—'], ['Proyectos promovidos', esc(f.proyectos.map(p => p.nombre).join(', ') || '—')], ['Observaciones', esc(e['Comentarios'] || '—')]]);
+      if (tab === 'mov') h += tabla(['Movimiento', 'Fecha efectiva', 'Motivo', 'Documento', 'Registrado por'], f.movimientos.map(m => [esc(m['Movimiento']), fmt(m['Fecha efectiva']), esc(m['Motivo'] || '—'), m['Documento'] ? '<a href="' + esc(m['Documento']) + '" target="_blank">Abrir</a>' : '—', esc(m['Registrado por'] || '')]), { vacio: 'Sin movimientos.' });
+      if (tab === 'part') h += tabla(['Actuación', 'Fecha', 'Participaciones'], f.participacion.map(p => [esc(p.actuacion), fmt(p.fecha), esc(p.total)]), { vacio: 'Sin participación registrada.' });
+      if (puede('edicion')) h += '<div class="fila"><button class="btn sec" onclick="ir(\'altaEntidad\',\'' + id + '\')">Editar datos</button>' +
+        (e['Estado'] === 'Baja' ? '<button class="btn" onclick="ir(\'movEntidad\',{id:\'' + id + '\',mov:\'Reactivación\'})">Reactivar entidad</button>' : '<button class="btn no" onclick="ir(\'movEntidad\',{id:\'' + id + '\',mov:\'Baja\'})">Registrar baja</button>') +
+        '<button class="btn sec" onclick="TAB.fichaEntidad=\'mov\';ir(\'fichaEntidad\',\'' + id + '\')">Ver histórico</button></div>';
+      $('vista').innerHTML = h;
+    } },
+  movEntidad: { t: 'Alta, baja o reactivación', s: 'Registrar el cambio de estado sin borrar el historial.', menu: 'entidades', nota: 'Se actualiza el estado actual y se añade un movimiento al histórico. No se elimina la ficha.',
+    pinta: async a => {
+      const nom = nombreDe('ENTIDADES', a.id);
+      $('vista').innerHTML = formulario('fMov', [
+        { c: '_ent', l: 'Entidad', t: 'info', v: nom }, { c: 'Movimiento', t: 'select', o: [a.mov], v: a.mov, req: 1 }, { c: 'Fecha efectiva', t: 'date', req: 1, v: hoy() },
+        { c: 'Motivo', ph: a.mov === 'Baja' ? 'Solicitud de la entidad' : 'Reincorporación' }, { c: 'Documento', l: 'Documento de referencia (enlace opcional)', doble: 1 },
+        { c: 'Observaciones', t: 'area', ancho: 1 }
+      ], {}, '<button class="btn sec" onclick="ir(\'fichaEntidad\',\'' + a.id + '\')">Cancelar</button><button class="btn" onclick="guardarMov(this,\'' + a.id + '\')">Confirmar movimiento</button>');
+    } },
+
+  
+  indicadores: { t: 'Indicadores', s: 'Qué medimos, de dónde procede y cómo evoluciona.', nota: 'Metas, unidades, periodicidad y selección definitiva pendientes de SM. «Sin datos» no equivale a cero.',
+    pinta: async () => {
+      const tab = TAB.indicadores || 'resumen';
+      const r = await api('indicadores', TOKEN, FILTRO); CACHE.ind = r;
+      let h = pestanas([['resumen', 'Resumen'], ['catalogo', 'Catálogo completo'], ['matriz', 'Matriz metodológica (45)'], ['origen', 'Origen de los datos']], 'indicadores') + filtros(['anio', 'periodo', 'eje'], "ir('indicadores')");
+      if (tab === 'resumen') {
+        const act = r.agrupados.filter(a => a.activo);
+        h += tarjetas([{ t: 'Definidos', v: r.definidos, s: 'Agrupaciones propuestas' }, { t: 'Activos', v: r.activos, s: 'Se calculan y salen en informes' }, { t: 'Sin datos', v: r.sinDatos, s: 'No equivale a cero' }]) +
+          tabla(['Indicador', 'Resultado', 'Detalle', 'Fuente', 'Estado'], act.map(a => ['<b>' + esc(a.nombre) + '</b>', '<b>' + esc(a.texto) + '</b>', '<span class="nota">' + esc(a.detalle) + '</span>', esc(a.fuente), a.sinDatos ? '<span class="chip sin">Sin datos</span>' : chipEstado('Activo')])) +
+          '<div class="fila"><button class="btn sec" onclick="TAB.indicadores=\'catalogo\';ir(\'indicadores\')">Ver los ' + r.definidos + ' indicadores</button>' + (puede('edicion') ? '<button class="btn" onclick="ir(\'medicion\')">Registrar medición manual</button>' : '') + '<button class="btn sec" onclick="TAB.indicadores=\'origen\';ir(\'indicadores\')">Origen de indicadores</button></div>';
+      }
+      if (tab === 'catalogo') h += '<p class="nota">' + r.definidos + ' agrupaciones sencillas; la matriz metodológica conserva los 45 indicadores. ' + (puede('admin') ? 'Pulsa «Activo» para activar o desactivar.' : '') + '</p><div class="catalogo">' +
+        r.agrupados.map(a => '<div class="' + (a.activo ? '' : 'off') + '"><span><b>' + esc(a.nombre.split(' · ')[0]) + '</b> · ' + esc(a.nombre.split(' · ')[1] || '') + '<br><span class="nota">' + esc(a.texto) + '</span></span>' +
+          (puede('admin') ? '<button class="btn peq ' + (a.activo ? '' : 'sec') + '" onclick="activar(\'IND_AGRUPADOS\',\'' + a.id + '\',' + !a.activo + ')">' + (a.activo ? 'Activo' : 'Inactivo') + '</button>' : chipEstado(a.activo ? 'Activo' : 'Inactivo')) + '</div>').join('') + '</div>' +
+        '<p class="nota pie">Cada ficha: nombre, grupo, unidad, fuente, meta, frecuencia, valor y estado activo/inactivo. Las metas se completan en la hoja IND_AGRUPADOS.</p>';
+      if (tab === 'matriz') h += tabla(['ID', 'Eje', 'Indicador', 'Modelo', 'Meta', 'Frecuencia', 'Estado SM', 'Activo'], r.matriz.map(i => [esc(i.id), esc(i.eje), esc(i.nombre), esc(i.modelo), esc(i.meta), esc(i.frecuencia), chipEstado(i.estado),
+          puede('admin') ? '<button class="btn peq ' + (i.activo ? '' : 'sec') + '" onclick="event.stopPropagation();activar(\'INDICADORES\',\'' + i.id + '\',' + !i.activo + ')">' + (i.activo ? 'Activo' : 'Inactivo') + '</button>' : (i.activo ? 'Sí' : 'No')]), { alto: 600 });
+      if (tab === 'origen') h += tabla(['Indicadores agrupados', 'Dónde se rellenan', 'Actualización'], [
+          ['Planificación, ejecución, cumplimiento', 'Planificación / actuación', 'Automática'], ['Indicadores definidos y activos', 'Catálogo / configuración', 'Automática'],
+          ['Informes, mejora continua', 'Entrega de informes / revisión y mejoras', 'Automática'], ['Reuniones, coordinación, acuerdos', 'Ficha de reunión', 'Automática'],
+          ['Participación, entidades, adhesiones', 'Participación / alta y movimientos', 'Automática'], ['Asesoramiento, proyectos, selección, acompañamiento', 'Fichas específicas', 'Automática'],
+          ['Comunicación, publicaciones, formación, sensibilización', 'Fichas específicas', 'Automática'], ['Alcance, satisfacción', 'Ficha específica / medición', 'Dato manual; cálculo según unidad']].map(f => f.map(esc))) +
+        '<p class="nota">Correspondencia con los 45 indicadores de la matriz: columna «Indicadores matriz» de la hoja IND_AGRUPADOS (pendiente de validar con SM). Los indicadores automáticos no se sobrescriben: se corrige el registro de origen.</p>' +
+        (puede('edicion') ? '<div class="fila"><button class="btn" onclick="ir(\'registro\')">Ir a registro de datos</button></div>' : '');
+      $('vista').innerHTML = h;
+    } },
+  medicion: { t: 'Registrar medición de indicador', s: 'Para los indicadores de la matriz que no salen solos de los registros.', menu: 'indicadores',
+    nota: 'Los indicadores automáticos no se sobrescriben: se corrige el registro de origen. La medición queda pendiente de validar por SM.',
+    pinta: async () => {
+      $('vista').innerHTML = formulario('fMed', [
+        { c: 'ID indicador', l: 'Indicador', t: 'select', o: (CAT.indicadores || []).map(i => [i.id, i.id + ' · ' + i.txt]), req: 1, doble: 1, on: 'ayudaMedicion()' },
+        { c: 'Periodo', l: 'Período', ph: 'Diciembre 2026', req: 1 }, { c: 'Numerador / valor', l: 'Valor obtenido', req: 1 }, { c: 'Denominador', l: 'Denominador (solo porcentajes)' },
+        { c: 'Fecha corte', l: 'Fecha de medición', t: 'date', v: hoy(), req: 1 }, { c: 'evidencia', l: 'Fuente / evidencia (enlace)', req: 1, ph: 'https://…' },
+        { c: 'Responsable', t: 'select', o: opsResp(), v: 'Equipo técnico' }, { c: 'Justificación', l: 'Observaciones', t: 'area', doble: 1 }
+      ], {}, '<button class="btn sec" onclick="ir(\'indicadores\')">Volver</button><button class="btn" onclick="guardarMedicion(this)">Guardar registro</button>') + '<p id="ayudaMed" class="nota"></p>';
+    } },
+
+  
+  evaluacion: { t: 'Evaluación y mejora continua', s: 'Relaciona preguntas, indicadores, evidencias y decisiones.', nota: 'Revisión mensual técnica, semestral estratégica; consolidación trimestral. Se distingue recomendación incorporada de ejecutada.',
+    pinta: async () => {
+      const tab = TAB.evaluacion || 'matriz';
+      let h = pestanas([['matriz', 'Matriz'], ['revisiones', 'Revisiones'], ['recomendaciones', 'Recomendaciones'], ['validaciones', 'Validaciones SM']], 'evaluacion');
+      if (tab === 'validaciones') { $('vista').innerHTML = h + '<div id="valCont"></div>'; return verValidacion(); }
+      const m = await api('matrizEvaluacion', TOKEN, FILTRO); CACHE.eval = m;
+      if (puede('edicion')) h += '<div class="fila"><button class="btn" onclick="ir(\'revisionForm\')">+ Nueva revisión</button></div>';
+      if (tab === 'matriz') h += tabla(['Pregunta de evaluación', 'Indicador', 'Resultado', 'Evidencia'], m.filas.map(f => ['<b>' + esc(f.id) + '</b> ' + esc(f.pregunta),
+        f.indicadores.map(i => esc(i.id + ' · ' + i.nombre)).join('<br>') || '<span class="nota">Sin indicador activo</span>', f.indicadores.map(i => esc(i.resultado)).join('<br>') || '—',
+        f.indicadores.map(i => esc(i.evidencia || '—')).join('<br>') || '—']), { alto: 650 }) + '<p class="nota">' + m.filas.length + ' preguntas y ' + m.criterios.length + ' criterios de la matriz metodológica.</p>';
+      if (tab === 'revisiones') h += tabla(['Revisión', 'Período', 'Fecha', 'Criterio', 'Resultado', 'Estado'], m.revisiones.map(r => [esc((r.id || '') + ' · ' + (r.tipo || '')), esc(r.periodo || '—'), fmt(r.fecha), esc(r.criterio || '—'), esc(r.resultado || '—'), chipEstado(r.estado)]),
+        { vacio: 'Sin revisiones.', clic: i => "ir('revisionForm','" + m.revisiones[i].id + "')" });
+      if (tab === 'recomendaciones') h += tabla(['Recomendación', 'Responsable', 'Prioridad', 'Plazo', 'Estado', 'Decisión / ejecución'], m.recomendaciones.map(r => [esc(r.recomendacion), esc(r.responsable || '—'), esc(r.prioridad || '—'), fmt(r.plazo), chipEstado(r.estado), esc([r.decision, r.ejecucion].filter(String).join(' · ') || '—')]),
+        { vacio: 'Sin recomendaciones.', clic: i => "ir('recomendacionForm','" + m.recomendaciones[i].id + "')" });
+      $('vista').innerHTML = h;
+    } },
+  revisionForm: { t: 'Revisión y recomendaciones', s: 'Valorar resultados y asignar mejoras con responsable y plazo.', menu: 'evaluacion', nota: 'Los plazos de las recomendaciones generan avisos internos.',
+    pinta: async id => {
+      const r = id ? (await api('listar', TOKEN, 'REVISIONES')).find(x => x['ID'] === id) || {} : { 'Fecha': hoy(), 'Estado': 'Realizada' };
+      const preg = ref('PREGUNTAS').map(p => [p.id + ' · ' + String(p.txt).slice(0, 80), p.id + ' · ' + String(p.txt).slice(0, 80)]).concat(ref('CRITERIOS').map(c => [c.id + ' · ' + c.txt, c.id + ' · ' + c.txt]));
+      $('vista').innerHTML = formulario('fRev', [
+        { c: 'Tipo', l: 'Tipo de revisión', t: 'select', o: ['Mensual técnica', 'Semestral estratégica', 'Consolidación trimestral', 'Revisión de cierre'], req: 1 },
+        { c: 'Período', l: 'Período / fecha', ph: 'Diciembre 2026', req: 1 }, { c: 'Fecha', t: 'date', req: 1 },
+        { c: 'Pregunta / criterio', t: 'select', o: preg, doble: 1 }, { c: 'Responsable', t: 'select', o: opsResp() },
+        { c: 'Resultado y evidencia', t: 'area', ph: '9 de 12 reuniones · actas' }, { c: 'Valoración / dificultades', t: 'area', ph: 'Tres reuniones aplazadas' },
+        { c: 'Estado', t: 'select', o: lista('Estados revisión') }, { c: 'Enlace acta', l: 'Acta (enlace)' }, { c: 'Participantes', t: 'area' }
+      ], r, '') + (id ? '' : '<h3>Recomendación (opcional)</h3>' + formulario('fRec', [
+        { c: 'Recomendación', t: 'area', doble: 1, ph: 'Convocar con más antelación' }, { c: 'Hallazgo', t: 'area' },
+        { c: 'Responsable', t: 'select', o: opsResp() }, { c: 'Prioridad', t: 'select', o: lista('Prioridades') }, { c: 'Plazo', l: 'Fecha límite', t: 'date' },
+        { c: 'Estado', t: 'select', o: lista('Estados recomendación'), v: 'Pendiente' }, { c: 'Decisión / incorporación', ph: 'Pendiente de valorar' }
+      ], {}, '')) + '<div class="fila" style="justify-content:flex-end"><button class="btn sec" onclick="TAB.evaluacion=\'revisiones\';ir(\'evaluacion\')">Cancelar</button><button class="btn" onclick="guardarRev(this,\'' + (id || '') + '\')">Guardar revisión</button></div>';
+    } },
+  recomendacionForm: { t: 'Seguimiento de recomendación', s: 'Decisión, incorporación y ejecución de la mejora.', menu: 'evaluacion',
+    pinta: async id => {
+      const r = (await api('listar', TOKEN, 'RECOMENDACIONES')).find(x => x['ID'] === id) || {};
+      $('vista').innerHTML = formulario('fRec2', [
+        { c: 'Recomendación', t: 'area', doble: 1 }, { c: 'Responsable', t: 'select', o: opsResp() }, { c: 'Prioridad', t: 'select', o: lista('Prioridades') },
+        { c: 'Plazo', l: 'Fecha límite', t: 'date' }, { c: 'Estado', t: 'select', o: lista('Estados recomendación'), req: 1 },
+        { c: 'Decisión / incorporación', t: 'area' }, { c: 'Ejecución / resultado', t: 'area', doble: 1 }, { c: 'Evidencia implementación', l: 'Evidencia (ID de evidencia)', t: 'select', o: opsRef('EVIDENCIAS') }
+      ], r, '<button class="btn sec" onclick="TAB.evaluacion=\'recomendaciones\';ir(\'evaluacion\')">Volver</button><button class="btn" onclick="guardarRec(this,\'' + id + '\')">Guardar</button>');
+    } },
+
+  
+  informes: { t: 'Informes y descargas', s: 'Seleccionar datos y preparar exportaciones para reuniones e informes.', nota: 'SM redacta los informes institucionales; la herramienta prepara los datos en Excel editable y en presentación.',
+    pinta: async () => {
+      const tab = TAB.informes || 'calendario';
+      let h = pestanas([['calendario', 'Calendario'], ['descarga', 'Preparar descarga']], 'informes');
+      if (tab === 'descarga') { $('vista').innerHTML = h + vistaDescarga(); return; }
+      const inf = (await api('listar', TOKEN, 'INFORMES')).sort((a, b) => String(a['Fecha prevista'] || '9').localeCompare(String(b['Fecha prevista'] || '9'))); CACHE.inf = inf;
+      h += tabla(['Informe', 'Período', 'Fecha límite', 'Entrega', 'Estado'], inf.map(r => [esc(r['Tipo']), esc(r['Periodo']), fmt(r['Fecha prevista']), r['Fecha entrega'] ? fmt(r['Fecha entrega']) : '—', chipEstado(r['Estado'])]),
+        { vacio: 'Sin informes en el calendario.', clic: i => puede('edicion') ? "ir('entregaForm','" + inf[i]['ID'] + "')" : '' }) +
+        '<div class="fila">' + (puede('edicion') ? '<button class="btn" onclick="ir(\'entregaForm\')">Registrar entrega</button>' : '') + '<button class="btn sec" onclick="TAB.informes=\'descarga\';ir(\'informes\')">Preparar descarga</button></div>' +
+        (puede('edicion') ? '<div class="caja pad"><h3>Informe de indicadores (Excel + PowerPoint + PDF)</h3><div class="fila"><select id="iTipo" onchange="$(\'iTri\').disabled=this.value===\'Anual\'"><option>Trimestral</option><option>Anual</option></select>' +
+          '<select id="iAnio">' + ['2025', '2026', '2027'].map(a => '<option' + (a === String(new Date().getFullYear()) ? ' selected' : '') + '>' + a + '</option>').join('') + '</select>' +
+          '<select id="iTri"><option value="1">1.er trimestre</option><option value="2">2.º trimestre</option><option value="3">3.er trimestre</option><option value="4">4.º trimestre</option></select>' +
+          '<button class="btn" onclick="generarInf(this)">Generar</button></div><div id="iRes" class="fila"></div><p class="nota">Una copia queda en la carpeta 04.2_Informes del Drive del proyecto.</p></div>' : '');
+      $('vista').innerHTML = h;
+    } },
+  entregaForm: { t: 'Registrar entrega de informe', s: 'Fecha de entrega, estado y documento definitivo.', menu: 'informes', nota: 'Alimenta: informes entregados y cumplimiento de plazos.',
+    pinta: async id => {
+      const r = id ? (CACHE.inf || []).find(x => x['ID'] === id) || {} : { 'Responsable': 'Equipo técnico', 'Estado': 'Entregado' };
+      $('vista').innerHTML = formulario('fInf', [
+        { c: 'Tipo', l: 'Informe', t: 'select', o: ['Seguimiento trimestral', 'Informe anual', 'Informe final'].concat(r['Tipo'] && ['Seguimiento trimestral', 'Informe anual', 'Informe final'].indexOf(r['Tipo']) < 0 ? [r['Tipo']] : []), req: 1 },
+        { c: 'Periodo', l: 'Período', ph: 'T4 2026', req: 1 }, { c: 'Responsable', t: 'select', o: opsResp() }, { c: 'Fecha prevista', l: 'Fecha límite', t: 'date' },
+        { c: 'Fecha entrega', l: 'Fecha de entrega', t: 'date', v: r['Fecha entrega'] || hoy() }, { c: 'Estado', t: 'select', o: lista('Estados informe'), req: 1, v: id ? 'Entregado' : r['Estado'] },
+        { c: 'Documento', l: 'Documento definitivo (enlace a Teams)', doble: 1 }, { c: 'Observaciones', t: 'area' }
+      ], r, '<button class="btn sec" onclick="ir(\'informes\')">Volver</button><button class="btn" onclick="guardarEntrega(this,\'' + (id || '') + '\')">Guardar registro</button>');
+    } },
+
+  
+  registro: { t: 'Registro de datos', s: 'Elige qué quieres registrar. Cada ficha alimenta los indicadores correspondientes.', menu: 'panel', nota: 'No se introduce de nuevo un dato que ya existe en otra ficha.',
+    pinta: async () => {
+      $('vista').innerHTML = tabla(['Qué quieres registrar', 'Qué resultados alimenta'], [
+          ['Planificación y ejecución', 'Previstas, realizadas, cumplimiento'], ['Reuniones, acuerdos y coordinación', 'Reuniones, acuerdos, espacios activos'],
+          ['Entidades y participación', 'Altas, activas, participaciones, satisfacción'], ['Proyectos y asesoramiento', 'Identificados, seleccionados, acompañados, sesiones'],
+          ['Comunicación y formación', 'Publicaciones, acciones, alcance, sensibilización'], ['Informes, revisiones y mediciones', 'Entregas en plazo, mejoras, resultados manuales']].map(f => ['<b>' + esc(f[0]) + '</b>', esc(f[1])])) +
+        '<div class="fila"><button class="btn" onclick="ir(\'planForm\')">Planificar</button><button class="btn" onclick="ir(\'registrarActuacion\')">Registrar actuación</button><button class="btn" onclick="ir(\'altaEntidad\')">Alta de entidad</button><button class="btn" onclick="ir(\'medicion\')">Medición manual</button><button class="btn sec" onclick="ir(\'formularios\')">Ver formularios</button></div>';
+    } },
+  formularios: { t: 'Formularios por tipo de actuación', s: 'Selecciona el formulario adecuado al trabajo realizado.', menu: 'panel', nota: 'Todos los formularios comparten fecha, responsable, objetivo, resultado y evidencia cuando corresponda.',
+    pinta: async () => {
+      const b = (t, js) => '<button class="btn sec" onclick="' + js + '">' + t + '</button>';
+      $('vista').innerHTML = '<div class="rejilla">' + b('Reunión y acuerdos', "ir('registrarActuacion',{tipo:'Reuniones y encuentros'})") + b('Asesoramiento', "ir('registrarActuacion',{tipo:'Asesoramiento'})") + b('Proyecto tractor', "ir('proyectoForm')") +
+        b('Comunicación', "ir('registrarActuacion',{tipo:'Comunicación'})") + b('Formación', "ir('registrarActuacion',{tipo:'Formación'})") + b('Sensibilización', "ir('registrarActuacion',{tipo:'Sensibilización'})") +
+        b('Otra actuación', "ir('registrarActuacion',{tipo:'Otras actuaciones'})") + b('Participación', "TAB.entidades='participacion';ir('entidades')") + b('Satisfacción', "TAB.entidades='satisfaccion';ir('entidades')") + '</div>';
+    } },
+
+  
+  administracion: { t: 'Administración', s: 'Configuración reservada a personas autorizadas.', nota: 'Perfiles: administración, validación (SM), edición y consulta.',
+    pinta: async () => {
+      $('vista').innerHTML = tabla(['Apartado', 'Información / acciones'], [
+          ['<b>Usuarios y permisos</b>', 'Nombre, correo, entidad, perfil, estado y fecha de alta'], ['<b>Categorías e indicadores</b>', 'Nombre, grupo, descripción, orden, estado y activación'],
+          ['<b>Datos históricos</b>', 'Matriz metodológica importada: ' + (CAT.indicadores || []).length + ' indicadores activos. Plan de SM y relaciones en el back office.'],
+          ['<b>Seguridad y mantenimiento</b>', 'Copia de seguridad automática el día 1 de cada mes (carpeta 06_Copias_seguridad) · historial de cambios campo a campo'],
+          ['<b>Solicitudes de soporte</b>', 'Mensajes de contacto y peticiones de recuperar acceso']],
+        { clic: i => ["ir('usuarios')", "TAB.indicadores='catalogo';ir('indicadores')", "TAB.indicadores='matriz';ir('indicadores')", "ir('tablaAdmin','HISTORIAL')", "ir('tablaAdmin','SOPORTE')"][i] }) +
+        '<div class="fila"><button class="btn" onclick="ir(\'usuarios\')">Gestionar usuarios</button><button class="btn sec" onclick="TAB.usuarios=\'permisos\';ir(\'usuarios\')">Perfiles y permisos</button><button class="btn sec" onclick="ir(\'tablaAdmin\',\'HISTORIAL\')">Historial de cambios</button><button class="btn sec" onclick="ir(\'tablaAdmin\',\'SOPORTE\')">Solicitudes de soporte</button></div>';
+    } },
+  usuarios: { t: 'Gestión de usuarios', s: 'Altas, bajas, reactivaciones y permisos de las personas autorizadas.', menu: 'administracion', nota: 'No se guardan contraseñas: cada persona entra con su correo y un PIN que genera la herramienta.',
+    pinta: async () => {
+      const tab = TAB.usuarios || 'usuarios';
+      let h = pestanas([['usuarios', 'Usuarios'], ['historico', 'Histórico'], ['permisos', 'Permisos']], 'usuarios');
+      if (tab === 'permisos') {
+        $('vista').innerHTML = h + tabla(['Acción', 'Administración', 'Validación (SM)', 'Edición', 'Consulta'], [['Consultar resultados', 'Sí', 'Sí', 'Sí', 'Sí'], ['Registrar actuaciones y mediciones', 'Sí', 'Sí', 'Sí', 'No'],
+          ['Validar indicadores, mediciones y propuesta', 'Sí', 'Sí', 'No', 'No'], ['Modificar configuración', 'Sí', 'No', 'No', 'No'], ['Gestionar usuarios', 'Sí', 'No', 'No', 'No'], ['Exportar datos', 'Sí', 'Sí', 'Sí', 'Solo CSV de consulta']].map(f => f.map(esc)));
+        return;
+      }
+      const u = await api('usuarios', TOKEN); CACHE.usr = u;
+      if (tab === 'historico') { $('vista').innerHTML = h + tabla(['Usuario', 'Movimiento', 'Fecha', 'Realizado por', 'Detalle'], u.historico.map(m => [esc(m['Email']), esc(m['Movimiento']), fmt(m['Fecha']), esc(m['Realizado por']), esc(m['Detalle'] || '')]), { vacio: 'Sin movimientos.' }); return; }
+      const nombres = { admin: 'Administración', validacion: 'Validación (SM)', edicion: 'Edición', consulta: 'Consulta' };
+      h += tarjetas([{ t: 'Registrados', v: u.lista.length, s: 'Histórico' }, { t: 'Activos', v: u.lista.filter(x => x.activo).length, s: 'Acceso habilitado' }, { t: 'De baja', v: u.lista.filter(x => !x.activo).length, s: 'Sin acceso' }]) +
+        tabla(['Usuario', 'Correo', 'Perfil', 'Estado', 'Último acceso'], u.lista.map(x => [esc(x.nombre), esc(x.email), esc(nombres[x.rol] || x.rol), chipEstado(x.activo ? 'Activo' : 'Baja'), esc(x.acceso || '—')]), { clic: i => "ir('usuarioForm','" + u.lista[i].email + "')" }) +
+        '<div class="fila"><button class="btn" onclick="ir(\'usuarioForm\')">+ Alta de usuario</button><button class="btn sec" onclick="TAB.usuarios=\'historico\';ir(\'usuarios\')">Ver histórico</button></div>';
+      $('vista').innerHTML = h;
+    } },
+  usuarioForm: { t: 'Ficha de usuario', s: 'Crear o modificar una cuenta sin eliminar su historial.', menu: 'administracion', nota: 'El PIN se muestra una sola vez al crearlo: comunícalo a la persona por un canal seguro.',
+    pinta: async email => {
+      const x = email ? (CACHE.usr.lista.find(u => u.email === email) || {}) : { activo: true, rol: 'edicion', entidad: 'SM Sistemas Medioambientales' };
+      $('vista').innerHTML = '<div id="pinNuevo"></div>' + formulario('fUsr', [
+        { c: 'Nombre', l: 'Nombre y apellidos', req: 1, v: x.nombre || '' }, { c: 'Email', l: 'Correo autorizado', t: 'email', req: 1, v: x.email || '', ro: !!email },
+        { c: 'Entidad', v: x.entidad || '' }, { c: 'Rol', l: 'Perfil', t: 'select', o: [['admin', 'Administración'], ['validacion', 'Validación (SM)'], ['edicion', 'Edición'], ['consulta', 'Consulta']], req: 1, v: x.rol },
+        { c: 'Activo', l: 'Estado', t: 'select', o: [['Sí', 'Activo'], ['No', 'Baja']], req: 1, v: x.activo ? 'Sí' : 'No' }, { c: 'Motivo', l: 'Motivo del cambio', ph: 'Alta / baja / reactivación' },
+        { c: 'Observaciones', t: 'area', doble: 1 }
+      ], {}, '<button class="btn sec" onclick="ir(\'usuarios\')">Cancelar</button>' + (email ? '<button class="btn sec" onclick="guardarUsr(this,true)">Generar PIN nuevo</button>' : '') + '<button class="btn" onclick="guardarUsr(this,false)">Guardar usuario</button>');
+    } },
+  tablaAdmin: { t: 'Registro', s: '', menu: 'administracion',
+    pinta: async t => {
+      $('titulo').textContent = { HISTORIAL: 'Historial de cambios', SOPORTE: 'Solicitudes de soporte' }[t] || t;
+      const f = (await api('listar', TOKEN, t)).reverse().slice(0, 500), cols = CAT.esquema[t].cols;
+      $('vista').innerHTML = '<div class="fila"><button class="btn sec" onclick="ir(\'administracion\')">← Administración</button><button class="btn sec" onclick="descargarCsv(\'' + t + '\',CAT.esquema[\'' + t + '\'].cols,CACHE.adm.map(r=>CAT.esquema[\'' + t + '\'].cols.map(c=>r[c])))">Exportar</button></div>' +
+        tabla(cols, f.map(r => cols.map(c => esc(r[c]))), { alto: 650, vacio: 'Sin registros.' });
+      CACHE.adm = f;
+    } },
+
+  
+  soporte: { t: 'Soporte y contacto', s: 'Ayuda para utilizar la herramienta y comunicar incidencias.', nota: 'SM Sistemas Medioambientales · Diseño y desarrollo tecnológico por ZUBI Asesoría y Consultoría S.L.',
+    pinta: async () => {
+      const faq = [['¿Dónde registro una reunión?', 'Actuaciones → + Registrar actuación → tipo «Reuniones y encuentros». Si estaba planificada, elígela en «Actuación prevista» y solo completas lo realizado.'],
+        ['¿Cómo doy de baja una entidad?', 'Entidades → Directorio → Ver ficha → Registrar baja. No se borra nada: queda en el histórico y puede reactivarse.'],
+        ['¿Por qué un indicador dice «Sin datos»?', 'Porque todavía no hay registros de los que calcularlo. Sin datos no equivale a cero.'],
+        ['¿Cómo saco los datos para el informe trimestral?', 'Informes y descargas → Preparar descarga (Excel) o el bloque «Informe de indicadores» (PowerPoint y PDF).'],
+        ['He olvidado mi PIN', 'En la pantalla de acceso, «¿Has olvidado tu PIN?». La administración te dará uno nuevo.']];
+      $('vista').innerHTML = tabla(['Apartado', 'Contenido'], [['<b>Manual de uso</b>', 'Instrucciones por módulo (en preparación; versión y fecha en la carpeta 00_LEEME)'], ['<b>Preguntas frecuentes</b>', 'Consultas habituales y respuestas (abajo)'], ['<b>Contacto</b>', 'Nombre, correo, apartado afectado, descripción y evidencia opcional']]) +
+        '<h3>Preguntas frecuentes</h3>' + tabla(['Pregunta', 'Respuesta'], faq.map(f => ['<b>' + esc(f[0]) + '</b>', esc(f[1])])) +
+        '<h3>Contacto</h3>' + formulario('fSop', [{ c: 'Nombre', v: YO.nombre || '', req: 1 }, { c: 'Correo', t: 'email', v: YO.email || '', req: 1 },
+          { c: 'Apartado', l: 'Apartado afectado', t: 'select', o: ['Panel general', 'Objetivos', 'Planificación', 'Actuaciones', 'Entidades y participación', 'Indicadores', 'Evaluación', 'Informes y descargas', 'Administración', 'Acceso', 'Otro'], req: 1 },
+          { c: 'Descripción', t: 'area', ancho: 1, req: 1 }, { c: 'Evidencia', l: 'Evidencia opcional (enlace a captura)', doble: 1 }],
+          {}, '<button class="btn" onclick="enviarSop(this)">Enviar</button>') +
+        '<h3>Quién está detrás</h3>' + creditos() +
+        '<p class="nota">SM Sistemas Medioambientales · ZUBI Asesoría y Consultoría S.L. (diseño y desarrollo tecnológico) · <a href="https://zubiasesoriayconsultoria.es" target="_blank">zubiasesoriayconsultoria.es</a></p>';
+    } },
+
+  
+  validacion: { t: 'Validación de SM', s: 'Confirmar el funcionamiento antes de iniciar el uso definitivo.', menu: 'panel', nota: 'Propuesta funcional pendiente de validación de SM y viabilidad técnica de ZUBI.',
+    pinta: async () => {
+      const c = await api('conformidad', TOKEN);
+      $('vista').innerHTML = '<div class="caja"><table><tr><th>Aspecto</th><th>Conformidad / cambios</th><th>Observaciones</th></tr>' + c.map((x, i) => '<tr><td><b>' + esc(x.aspecto) + '</b>' + (x.por ? '<br><span class="nota">' + esc(x.por + ' · ' + x.fecha) + '</span>' : '') + '</td><td>' +
+        ['Conforme', 'Cambios / observaciones'].map(o => '<label style="display:block;margin:4px 0"><input type="radio" name="conf' + i + '" value="' + o + '"' + (x.conforme === o ? ' checked' : '') + '> ' + o + '</label>').join('') +
+        '</td><td><textarea id="obs' + i + '" style="width:100%">' + esc(x.observaciones) + '</textarea></td></tr>').join('') + '</table></div>' +
+        '<div class="fila" style="justify-content:flex-end"><button class="btn sec" onclick="ir(\'panel\')">Volver al panel</button><button class="btn" onclick="guardarConf(this,' + c.length + ')">Guardar validación</button></div>';
+      CACHE.conf = c;
+    } },
+  perfil: { t: 'Mi cuenta', s: '', menu: '',
+    pinta: async () => { $('vista').innerHTML = tabla(['Campo', 'Valor'], [['Nombre', esc(YO.nombre)], ['Correo', esc(YO.email)], ['Perfil', esc(YO.rol)]]) + '<div class="fila"><button class="btn sec" onclick="salir()">Cerrar sesión</button></div>'; } }
+};
+const CAT_TIPOS = {
+  'Reuniones y encuentros': ['Espacio de coordinación', 'Entidades', 'Acuerdos', 'Compromisos'], 'Asesoramiento': ['Entidades', 'Temática', 'Duración (h)'],
+  'Proyectos transformadores': ['Entidades'], 'Comunicación': ['Tipo de comunicación', 'Canal', 'Público', 'Alcance', 'Unidad alcance'],
+  'Formación': ['Temática', 'Duración (h)', 'Entidades'], 'Sensibilización': ['Temática', 'Público', 'Entidades', 'Alcance', 'Unidad alcance'], 'Otras actuaciones': ['Entidades', 'ID indicador']
+};
+
+
+
+
+async function cargarOEPorEje() {
+  if (CACHE.oePorEje) return;
+  const oe = await api('listar', TOKEN, 'OBJ_ESPECIFICOS');
+  CACHE.oePorEje = {}; oe.forEach(o => CACHE.oePorEje[o['ID']] = o['ID eje']);
+}
+function refrescarObjetivos(idForm) {
+  const f = $(idForm), eje = f.querySelector('[name="ID eje"]').value, s = f.querySelector('[name="Objetivo"]');
+  s.innerHTML = '<option value="">Seleccionar</option>' + opsObjetivos(eje).map(o => '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>').join('');
+}
+function abrirAviso(i) {
+  const a = CACHE.avisos[i];
+  if (a.id === 'TAREAS_SM') { TAB.planificacion = 'tareas'; return ir('planificacion'); }
+  if (a.vista === 'planificacion') return ir('planForm', a.id);
+  if (a.vista === 'actuaciones') return ir('registrarActuacion', a.id);
+  if (a.vista === 'informes') return ir('entregaForm', a.id);
+  if (a.vista === 'evaluacion') return String(a.id).indexOf('REC') === 0 ? ir('recomendacionForm', a.id) : ir('revisionForm', a.id);
+  ir(a.vista);
+}
+async function descargarResumen(btn) {
+  await conBoton(btn, async () => {
+    const f = await api('prepararDescarga', TOKEN, { desde: FILTRO.anio ? FILTRO.anio + '-01-01' : '', hasta: FILTRO.anio ? FILTRO.anio + '-12-31' : '', eje: FILTRO.eje,
+      apartados: ['planificacion', 'actuaciones', 'entidades', 'participacion', 'indicadores', 'evaluacion'] });
+    descargarB64(f, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'); aviso('Resumen descargado en Excel.');
+  });
+}
+
+
+async function guardarPlan(btn, id) {
+  await conBoton(btn, async () => {
+    const r = validarForm('fPlan');
+    if (r['Fin previsto'] < r['Inicio previsto']) throw new Error('El fin previsto no puede ser anterior al inicio.');
+    if (id) r['ID'] = id;
+    await api('guardarActuacion', TOKEN, r); await recargarCatalogo(); CACHE.acts = null;
+    aviso('Planificación guardada.'); contarAvisos(); ir('planificacion');
+  });
+}
+function exportarPlan() {
+  const c = ['ID', 'Nombre', 'Tipo', 'ID eje', 'Objetivo', 'Responsable', 'Inicio previsto', 'Fin previsto', 'Estado', 'Fecha real', 'Resultado obtenido'];
+  descargarCsv('Planificacion', c, (CACHE.acts || []).map(a => c.map(k => a[k])));
+}
+async function vistaTareasSM() {
+  const ts = (await api('listar', TOKEN, 'TAREAS_SM')).filter(t => t['Versión'] === 'Principal provisional' && t['Es grupo'] !== 'Sí');
+  CACHE.tareas = ts;
+  const hitos = [...new Set(ts.map(t => t['ID hito']).filter(String))].sort();
+  const f = CACHE.fTareas || { hito: '', estado: '', texto: '', vencidas: '' };
+  const hoyS = hoy();
+  const lista = ts.filter(t => (!f.hito || t['ID hito'] === f.hito) && (!f.estado || t['Estado'] === f.estado) &&
+    (!f.vencidas || (t['Fin previsto'] && t['Fin previsto'] < hoyS && ['Ejecutado', 'Continuo'].indexOf(t['Estado']) < 0)) &&
+    (!f.texto || (t['Descripción'] + ' ' + t['ID']).toLowerCase().indexOf(f.texto.toLowerCase()) > -1));
+  CACHE.tareasF = lista;
+  const sel = (k, ops, v) => '<select onchange="CACHE.fTareas=Object.assign(CACHE.fTareas||{},{' + k + ':this.value});ir(\'planificacion\')"><option value="">' + v + '</option>' + ops.map(o => '<option' + (f[k] === o ? ' selected' : '') + '>' + esc(o) + '</option>').join('') + '</select>';
+  return '<div class="filtros">' + sel('hito', hitos, 'Todos los hitos') + sel('estado', lista_('Estados'), 'Todos los estados') +
+    '<select onchange="CACHE.fTareas=Object.assign(CACHE.fTareas||{},{vencidas:this.value});ir(\'planificacion\')"><option value="">Todas</option><option value="1"' + (f.vencidas ? ' selected' : '') + '>Solo vencidas</option></select>' +
+    '<input placeholder="Buscar…" value="' + esc(f.texto) + '" onchange="CACHE.fTareas=Object.assign(CACHE.fTareas||{},{texto:this.value});ir(\'planificacion\')"></div>' +
+    '<p class="nota">' + lista.length + ' tareas del plan operativo de SM (versión principal). Pulsa una para actualizar su estado o el motivo de retraso.</p>' +
+    tabla(['Tarea', 'Hito', 'Responsable', 'Fin previsto', 'Estado'], lista.slice(0, 400).map(t => [esc(t['ID'] + ' · ' + t['Descripción']), esc(t['ID hito']), esc(t['Responsable explícito'] || '—'),
+      fmt(t['Fin previsto']) + (t['Fin previsto'] && t['Fin previsto'] < hoyS && ['Ejecutado', 'Continuo'].indexOf(t['Estado']) < 0 ? ' <span class="chip mal">vencida</span>' : ''), chipEstado(t['Estado'] || '—')]),
+      { alto: 600, clic: i => puede('edicion') ? "ir('tareaForm','" + lista[i]['ID'] + "')" : '' });
+}
+const lista_ = n => lista(n);
+VISTAS.tareaForm = { t: 'Tarea del plan de SM', s: 'Estado, fecha real y motivo de retraso.', menu: 'planificacion', nota: 'Tareas e hitos: actuación principal, responsable, fecha límite, estado y motivo de retraso.',
+  pinta: async id => {
+    const t = (CACHE.tareas || []).find(x => x['ID'] === id) || {};
+    $('titulo').textContent = t['ID'] + ' · ' + String(t['Descripción'] || '').slice(0, 70);
+    $('vista').innerHTML = formulario('fTar', [
+      { c: '_d', l: 'Descripción', t: 'info', v: t['Descripción'], doble: 1 }, { c: '_h', l: 'Hito', t: 'info', v: t['ID hito'] },
+      { c: '_p', l: 'Fin previsto', t: 'info', v: fmt(t['Fin previsto']) }, { c: 'Estado', t: 'select', o: lista('Estados'), req: 1 },
+      { c: 'Fin real', t: 'date' }, { c: 'Responsable explícito', l: 'Responsable' }, { c: 'Motivo de retraso', t: 'area', doble: 1 }, { c: 'Comentarios', t: 'area', ancho: 1 }
+    ], t, '<button class="btn sec" onclick="TAB.planificacion=\'tareas\';ir(\'planificacion\')">Volver</button><button class="btn" onclick="guardarTarea(this,\'' + id + '\')">Guardar</button>');
+  } };
+async function guardarTarea(btn, id) {
+  await conBoton(btn, async () => {
+    const r = validarForm('fTar'); ['_d', '_h', '_p'].forEach(k => delete r[k]); r['ID'] = id;
+    if (r['Estado'] === 'Ejecutado' && !r['Fin real']) r['Fin real'] = hoy();
+    await api('guardar', TOKEN, 'TAREAS_SM', r); aviso('Tarea actualizada.'); contarAvisos(); TAB.planificacion = 'tareas'; ir('planificacion');
+  });
+}
+
+
+async function guardarAct(btn, despues) {
+  await conBoton(btn, async () => {
+    const r = validarForm('fAct'), arch = document.querySelector('#fAct [name=_archivo]').files[0];
+    const id = r['_prevista']; delete r['_prevista']; delete r['_archivo'];
+    if (id) r['ID'] = id;
+    if (arch) {
+      if (arch.size > 10 * 1024 * 1024) throw new Error('El archivo supera 10 MB. Déjalo en Teams y pega el enlace.');
+      const ev = await api('subirEvidencia', TOKEN, { nombre: arch.name, mime: arch.type, base64: await leerArchivo(arch), tipo: r['Tipo'] || 'Evidencia', descripcion: r['Nombre'], tabla: 'ACTUACIONES', idRef: id || '' });
+      r['Evidencia'] = ev['Enlace'];
+    }
+    const a = await api('guardarActuacion', TOKEN, r); await recargarCatalogo(); CACHE.acts = null;
+    aviso('Actuación ' + a['ID'] + ' guardada.'); contarAvisos();
+    if (despues === 'participacion') { TAB.entidades = 'participacion'; CACHE.actSel = a['ID']; return ir('entidades'); }
+    if (despues === 'satisfaccion') { TAB.entidades = 'satisfaccion'; CACHE.actSel = a['ID']; return ir('entidades'); }
+    TAB.actuaciones = 'todas'; ir('actuaciones');
+  });
+}
+function vistaProyectos(p) {
+  return tarjetas([{ t: 'Identificados', v: p.identificados, s: 'Proyectos únicos' }, { t: 'Seleccionados', v: p.seleccionados, s: 'Tractores' }, { t: 'Acompañados', v: p.acompanados, s: 'Con acompañamiento' }]) +
+    tabla(['Proyecto', 'Entidad promotora', 'Identificación', 'Estado', 'Tractor'], p.lista.map(x => [esc(x['Nombre']), esc(nombreDe('ENTIDADES', x['ID entidad promotora']) || '—'), fmt(x['Fecha identificación']), chipEstado(x['Estado']), esc(x['Tractor'] || '—')]),
+      { vacio: 'Sin proyectos registrados.', clic: i => "ir('proyectoForm','" + p.lista[i]['ID'] + "')" }) +
+    (puede('edicion') ? '<div class="fila"><button class="btn" onclick="ir(\'proyectoForm\')">Registrar proyecto</button></div>' : '') +
+    '<p class="nota">Ficha básica de seguimiento, no un gestor independiente de proyectos.</p>';
+}
+async function guardarProy(btn, id) {
+  await conBoton(btn, async () => {
+    const r = validarForm('fProy'); if (id) r['ID'] = id;
+    await api('guardarProyecto', TOKEN, r); await recargarCatalogo(); aviso('Proyecto guardado.'); TAB.actuaciones = 'proyectos'; ir('actuaciones');
+  });
+}
+
+
+function pintarDirectorio() {
+  const q = ($('bEnt').value || '').toLowerCase(), s = $('fSector').value, e = $('fEstEnt').value;
+  CACHE.bEnt = $('bEnt').value;
+  const l = CACHE.ent.directorio.filter(x => (!q || x.nombre.toLowerCase().indexOf(q) > -1) && (!s || x.sector === s) && (!e || x.estado === e));
+  $('dirTabla').innerHTML = tabla(['Entidad', 'Sector', 'Localidad', 'Estado', 'Acción'], l.map(x => [esc(x.nombre), esc(x.sector || '—'), esc(x.localidad || '—'), chipEstado(x.estado), '<button class="btn peq sec">Ver ficha</button>']),
+    { vacio: 'No hay entidades con ese filtro. Da de alta las entidades adheridas a la Alianza.', clic: i => "ir('fichaEntidad','" + l[i].id + "')", alto: 620 });
+}
+async function guardarEntidad(btn, id, forzar) {
+  await conBoton(btn, async () => {
+    const r = validarForm('fEnt');
+    if (id) { r['ID'] = id; delete r['Estado']; await api('guardar', TOKEN, 'ENTIDADES', r); await recargarCatalogo(); aviso('Datos guardados.'); return ir('fichaEntidad', id); }
+    const e = await api('altaEntidad', TOKEN, r, !!forzar);
+    if (e.duplicadas) {
+      $('dupl').innerHTML = '<div class="aviso-caja"><b>Posible duplicado.</b> Ya existe: ' + e.duplicadas.map(d => '<a href="#" onclick="ir(\'fichaEntidad\',\'' + d.id + '\');return false">' + esc(d.nombre) + '</a> (' + esc(d.estado) + ')').join(', ') +
+        '. Si es otra entidad distinta, <button class="btn peq" onclick="guardarEntidad(this,\'\',true)">guardar igualmente</button>.</div>';
+      window.scrollTo(0, 0); return;
+    }
+    await recargarCatalogo(); aviso('Alta registrada: ' + e['ID'] + '.'); ir('fichaEntidad', e['ID']);
+  });
+}
+async function guardarMov(btn, id) {
+  await conBoton(btn, async () => {
+    const r = validarForm('fMov');
+    await api('moverEntidad', TOKEN, id, r['Movimiento'], r['Fecha efectiva'], r['Motivo'], r['Documento'], r['Observaciones']);
+    aviso(r['Movimiento'] + ' registrada.'); ir('fichaEntidad', id);
+  });
+}
+async function formParticipacion() {
+  if (!CACHE.acts) CACHE.acts = (await api('actuaciones', TOKEN, {})).lista;
+  const acts = CACHE.acts.filter(a => a['Estado'] === 'Realizada').map(a => [a['ID'], a['Nombre'] + ' · ' + fmt(a['Fecha real'])]);
+  const cats = ['Mujeres', 'Hombres', 'Personas no binarias', 'Otra identidad', 'Prefiere no responder', 'No consta'];
+  return (puede('edicion') ? formulario('fPart', [{ c: 'ID actuación', l: 'Actuación', t: 'select', o: acts, req: 1, v: CACHE.actSel || '', doble: 1 },
+      { c: 'ID entidad', l: 'Entidad (opcional)', t: 'select', o: opsRef('ENTIDADES') }, { c: 'Perfil / cargo', l: 'Perfil / cargo (opcional)' }]
+      .concat(cats.map(c => ({ c: c, t: 'number', v: 0, on: 'sumarPart()' })), [{ c: '_total', l: 'Total participaciones (suma automática)', t: 'info', v: 0 }]),
+    {}, '<button class="btn" onclick="guardarPart(this)">Guardar participación</button>') : '') +
+    '<p class="nota">Categorías de género por validar con SM. No confundir asistencias acumuladas con personas únicas.</p>' +
+    tabla(['Actuación', 'Entidad', 'Mujeres', 'Hombres', 'Total'], CACHE.ent.participacion.map(p => [esc(nombreDe('ACTUACIONES', p.actuacion)), esc(p.entidad || '—'), esc(p.mujeres), esc(p.hombres), '<b>' + esc(p.total) + '</b>']), { vacio: 'Sin participación registrada.' });
+}
+function sumarPart() {
+  const f = $('fPart'); let t = 0;
+  ['Mujeres', 'Hombres', 'Personas no binarias', 'Otra identidad', 'Prefiere no responder', 'No consta'].forEach(c => t += Number(f.querySelector('[name="' + c + '"]').value) || 0);
+  f.querySelector('[name=_total]').value = t;
+}
+async function guardarPart(btn) {
+  await conBoton(btn, async () => { const r = validarForm('fPart'); delete r._total; const p = await api('guardarParticipacion', TOKEN, r); CACHE.actSel = ''; aviso('Participación guardada: ' + p.Total + '.'); ir('entidades'); });
+}
+async function formSatisfaccion() {
+  if (!CACHE.acts) CACHE.acts = (await api('actuaciones', TOKEN, {})).lista;
+  const acts = CACHE.acts.filter(a => a['Estado'] === 'Realizada').map(a => [a['ID'], a['Nombre'] + ' · ' + fmt(a['Fecha real'])]);
+  return (puede('edicion') ? formulario('fSat', [{ c: 'ID actuación', l: 'Actuación', t: 'select', o: acts, req: 1, v: CACHE.actSel || '', doble: 1 },
+      { c: 'Respuestas', l: 'Número de respuestas', t: 'number', req: 1 }, { c: 'Escala', t: 'select', o: lista('Escalas satisfacción'), v: '1 a 5', req: 1 },
+      { c: 'Resultado', l: 'Resultado (media)', ph: '4,6', req: 1 }, { c: 'Comentarios', l: 'Comentarios (resumen de valoraciones)', t: 'area', doble: 1 },
+      { c: 'Fuente', l: 'Fuente (enlace al formulario de Teams o Google)', ancho: 1 }], {}, '<button class="btn" onclick="guardarSat(this)">Guardar resultado</button>') : '') +
+    '<p class="nota">Escala y método de cálculo por validar; no se mezclan escalas incompatibles (el indicador usa la escala 1 a 5).</p>' +
+    tabla(['Actuación', 'Respuestas', 'Escala', 'Resultado'], CACHE.ent.satisfaccion.map(s => [esc(nombreDe('ACTUACIONES', s.actuacion)), esc(s.respuestas), esc(s.escala), '<b>' + esc(s.resultado) + '</b>']), { vacio: 'Sin valoraciones registradas.' });
+}
+async function guardarSat(btn) {
+  await conBoton(btn, async () => { const r = validarForm('fSat'); r['Resultado'] = String(r['Resultado']).replace(',', '.'); await api('guardarSatisfaccion', TOKEN, r); CACHE.actSel = ''; aviso('Resultado guardado.'); ir('entidades'); });
+}
+
+
+async function activar(tabla, id, si) {
+  try { await api('activarIndicador', TOKEN, tabla, id, si); await recargarCatalogo(); aviso(id + (si ? ' activado.' : ' desactivado.')); ir('indicadores'); } catch (e) { fallo(e); }
+}
+function ayudaMedicion() {
+  const id = document.querySelector('#fMed [name="ID indicador"]').value, i = (CAT.indicadores || []).find(x => x.id === id);
+  $('ayudaMed').textContent = !i ? '' : 'Modelo ' + i.modelo + (i.unidad ? ' · unidad: ' + i.unidad : '') + (i.num ? ' · qué se cuenta: ' + i.num : '') + (i.den ? ' · sobre: ' + i.den : '');
+}
+async function guardarMedicion(btn) {
+  await conBoton(btn, async () => { const r = validarForm('fMed'); const m = await api('medicionManual', TOKEN, r); aviso('Medición ' + m['ID'] + ' guardada · ' + m['Control']); ir('indicadores'); });
+}
+
+
+async function guardarRev(btn, id) {
+  await conBoton(btn, async () => {
+    const rev = validarForm('fRev'); if (id) rev['ID'] = id;
+    const rec = $('fRec') ? leerForm('fRec') : null;
+    await api('guardarRevision', TOKEN, rev, rec); await recargarCatalogo(); aviso('Revisión guardada.'); contarAvisos(); TAB.evaluacion = 'revisiones'; ir('evaluacion');
+  });
+}
+async function guardarRec(btn, id) {
+  await conBoton(btn, async () => { const r = validarForm('fRec2'); r['ID'] = id; await api('guardarRecomendacion', TOKEN, r); aviso('Recomendación actualizada.'); contarAvisos(); TAB.evaluacion = 'recomendaciones'; ir('evaluacion'); });
+}
+
+
+let VAL = null;
+function verValidacion() {
+  $('valCont').innerHTML = '<p class="nota">Cargando…</p>';
+  api('pendientesValidacion', TOKEN).then(v => {
+    VAL = v;
+    const btns = (t, k) => puede('validacion') ? '<div class="fila" style="margin:0"><input id="n_' + esc(t + k) + '" placeholder="Respuesta / motivo" style="flex:1;min-width:150px"><button class="btn peq" onclick="decidir(\'' + t + '\',\'' + esc(k) + '\',\'Validado SM\')">Validar</button><button class="btn peq no" onclick="decidir(\'' + t + '\',\'' + esc(k) + '\',\'Rechazado SM\')">Rechazar</button></div>' : '';
+    $('valCont').innerHTML = (puede('validacion') ? '' : '<p class="nota">Solo las personas de SM con perfil de validación pueden validar.</p>') +
+      '<h3>Decisiones pendientes de SM (' + v.validaciones.length + ')</h3>' + tabla(['ID', 'Tema', 'Decisión pendiente', ''], v.validaciones.map(x => [esc(x.ID), esc(x.Tema), esc(x['Decisión pendiente']), btns('VALIDACIONES', x.ID)])) +
+      '<h3>Indicadores de la matriz: metas y responsables (' + v.indicadores.length + ')</h3>' + tabla(['ID', 'Indicador', 'Meta', 'Frecuencia', ''], v.indicadores.map(x => [esc(x.ID), esc(x.Nombre), esc(x.Meta), esc(x.Frecuencia), btns('INDICADORES', x.ID)])) +
+      '<h3>Mediciones por validar (' + v.mediciones.length + ')</h3>' + tabla(['ID', 'Indicador', 'Corte', 'Valor', 'Control', ''], v.mediciones.map(x => [esc(x.ID), esc(x['ID indicador']), fmt(x['Fecha corte']), esc(x['Numerador / valor']), esc(x.Control), btns('MEDICIONES', x.ID)]), { vacio: 'No hay mediciones esperando validación.' }) +
+      '<h3>Relaciones propuestas (' + v.relaciones.length + ')</h3>' + (puede('validacion') ? '<div class="fila"><button class="btn peq" onclick="relTodas(\'Validado SM\')">Validar todas las mostradas</button><input id="relNota" placeholder="Comentario (obligatorio al rechazar)"></div>' : '') +
+      tabla(['Tipo', 'Origen', 'Destino', 'Estado'], v.relaciones.slice(0, 200).map(r => [esc(r.Tipo), esc(r.Origen), esc(r.Destino), chipEstado(r.Estado)]), { alto: 400 });
+  }).catch(fallo);
+}
+function decidir(t, k, d) { const n = ($('n_' + t + k) || {}).value || ''; api('validar', TOKEN, t, k, d, n).then(() => { aviso('Hecho.'); verValidacion(); }).catch(fallo); }
+function relTodas(d) {
+  const sel = VAL.relaciones.slice(0, 200).map(r => ({ Tipo: r.Tipo, Origen: r.Origen, Destino: r.Destino }));
+  if (!sel.length || !confirm('¿Validar ' + sel.length + ' relaciones?')) return;
+  api('validar', TOKEN, 'RELACIONES', sel, d, $('relNota').value).then(r => { aviso(r.hechas + ' relaciones actualizadas.'); verValidacion(); }).catch(fallo);
+}
+
+
+async function guardarEntrega(btn, id) {
+  await conBoton(btn, async () => { const r = validarForm('fInf'); if (id) r['ID'] = id; await api('registrarEntrega', TOKEN, r); aviso('Informe registrado.'); contarAvisos(); ir('informes'); });
+}
+async function generarInf(btn) {
+  await conBoton(btn, async () => {
+    $('iRes').innerHTML = '<span class="nota">Generando… puede tardar un minuto.</span>';
+    const r = await api('generarInforme', TOKEN, $('iTipo').value, $('iAnio').value, $('iTri').value);
+    $('iRes').innerHTML = '';
+    [['excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'Descargar Excel'], ['pptx', 'application/vnd.openxmlformats-officedocument.presentationml.presentation', 'Descargar PowerPoint'], ['pdf', 'application/pdf', 'Descargar PDF']]
+      .forEach(x => { const b = document.createElement('button'); b.className = 'btn sec'; b.textContent = x[2]; b.onclick = () => descargarB64(r[x[0]], x[1]); $('iRes').appendChild(b); });
+    aviso(r.nombre + ' listo (' + r.indicadores + ' indicadores de la matriz activos).');
+  });
+}
+function vistaDescarga() {
+  const ap = [['planificacion', 'Planificación'], ['actuaciones', 'Actuaciones'], ['entidades', 'Entidades e histórico'], ['participacion', 'Participación'], ['indicadores', 'Indicadores'], ['evaluacion', 'Evaluación y mejoras']];
+  const y = FILTRO.anio || String(new Date().getFullYear());
+  return '<form id="fDesc" class="form caja pad" onsubmit="return false">' +
+    '<label>Desde<input type="date" name="desde" value="' + y + '-01-01"></label><label>Hasta<input type="date" name="hasta" value="' + y + '-12-31"></label>' +
+    '<label>Eje / objetivo<select name="eje"><option value="">Todos</option>' + opsEjes().map(o => '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>').join('') + '</select></label>' +
+    '<label class="ancho">Apartados incluidos<span style="display:flex;flex-wrap:wrap;gap:8px 26px;font-weight:400;color:var(--tinta);margin-top:6px">' +
+    ap.map(a => '<span><input type="checkbox" name="ap" value="' + a[0] + '" checked style="box-shadow:none"> ' + a[1] + '</span>').join('') + '</span></label>' +
+    '<div class="botones"><button class="btn sec" onclick="TAB.informes=\'calendario\';ir(\'informes\')">Volver</button><button class="btn" onclick="descargaExcel(this)">Excel editable</button>' +
+    '<button class="btn" onclick="TAB.informes=\'calendario\';ir(\'informes\')">PDF o PowerPoint</button></div></form>' +
+    '<p class="nota">El Excel lleva una pestaña por apartado. El PDF y el PowerPoint se generan en el bloque «Informe de indicadores» del calendario.</p>';
+}
+async function descargaExcel(btn) {
+  await conBoton(btn, async () => {
+    const f = $('fDesc'), ap = [...f.querySelectorAll('[name=ap]:checked')].map(x => x.value);
+    if (!ap.length) throw new Error('Marca al menos un apartado.');
+    const r = await api('prepararDescarga', TOKEN, { desde: f.desde.value, hasta: f.hasta.value, eje: f.eje.value, apartados: ap });
+    descargarB64(r, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'); aviso('Descarga lista: ' + r.nombre);
+  });
+}
+
+
+async function guardarUsr(btn, nuevoPin) {
+  await conBoton(btn, async () => {
+    const r = validarForm('fUsr');
+    const x = await api('guardarUsuario', TOKEN, r, nuevoPin);
+    if (x.pin) { $('pinNuevo').innerHTML = '<div class="aviso-caja"><b>PIN de ' + esc(x.email) + ': ' + esc(x.pin) + '</b><br>Se muestra solo esta vez. Comunícalo a la persona por un canal seguro.</div>'; window.scrollTo(0, 0); aviso(x.movimiento + ' registrada.'); return; }
+    aviso(x.movimiento + ' registrada.'); ir('usuarios');
+  });
+}
+async function enviarSop(btn) {
+  await conBoton(btn, async () => { const r = validarForm('fSop'); await api('enviarSoporte', TOKEN, r); aviso('Mensaje enviado. ZUBI lo revisará.'); ir('soporte'); });
+}
+async function guardarConf(btn, n) {
+  await conBoton(btn, async () => {
+    const filas = CACHE.conf.map((x, i) => { const r = document.querySelector('[name=conf' + i + ']:checked'); return { aspecto: x.aspecto, conforme: r ? r.value : '', observaciones: $('obs' + i).value }; }).filter(f => f.conforme);
+    if (!filas.length) throw new Error('Marca al menos un aspecto.');
+    await api('guardarConformidad', TOKEN, filas); aviso('Validación guardada.'); ir('validacion');
+  });
+}
+
+if (TOKEN) iniciar();
+</script>
+</body>
+</html>
